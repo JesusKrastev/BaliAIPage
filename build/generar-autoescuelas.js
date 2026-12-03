@@ -30,7 +30,7 @@ const mensaje = 'Para practicar el teórico entre clases, sin crear cuenta: tema
 const enlace = `<a href="${site.url}/aprendizaje.html">Temario del teórico DGT con test gratis</a>`;
 
 const faq = [
-  { q: '¿Cuánto cuesta Bali AI para una autoescuela?', a: 'Depende de cómo quieras ofrecérselo a tus alumnos, así que lo hablamos por correo. Para el alumno, la app es de descarga gratuita con compras dentro de la aplicación.' },
+  { q: '¿Cuánto cuesta Bali AI para una autoescuela?', a: 'Depende de cómo quieras ofrecérselo a tus alumnos, así que lo hablamos por correo.' },
   { q: '¿Sustituye Bali AI a las clases de la autoescuela?', a: 'No. Es práctica entre clases: tests, simulacros y repaso de fallos en el móvil del alumno. Las clases, el seguimiento y la preparación del práctico siguen siendo cosa de la autoescuela.' },
   { q: '¿Funciona en iPhone?', a: 'Todavía no. La app está en Android, en Google Play, y la versión para iPhone llegará muy pronto. Mientras tanto, el temario, el mini test y el simulacro de esta web funcionan en cualquier navegador.' },
   { q: '¿Puedo usar el temario web en mis clases?', a: 'Sí. Es gratis y no pide cuenta: puedes proyectarlo en clase o enviar los enlaces a tus alumnos.' },

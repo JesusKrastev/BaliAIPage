@@ -98,7 +98,7 @@ function ctaHtml() {
     '        <img src="../img/happy_bali.webp" alt="Bali te espera" class="cta-mascot">\n' +
     '        <h2>Tu siguiente sesión de estudio empieza en Bali AI</h2>\n' +
     '        <p class="cta-subtexto">Practica con tests, repasa tus fallos con IA y sigue tu progreso desde el móvil.</p>\n' +
-    '        <p class="cta-social-proof">Android hoy, iPhone muy pronto · Descarga gratuita · Compras dentro de la aplicación</p>\n' +
+    '        <p class="cta-social-proof">Android hoy, iPhone muy pronto · Descarga gratuita</p>\n' +
     '        <div class="store-buttons">\n' +
     '          <a href="' + playHref('cta-final') + '" class="store-btn no-ios" target="_blank" rel="noopener">\n' +
     '            ' + PLAY_ICON + '\n' +

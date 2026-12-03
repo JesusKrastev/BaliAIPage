@@ -404,7 +404,7 @@ Lo que sí funciona hoy: migas de pan (ya las tienen el mini test y los temas), 
   "inLanguage": "es-ES",
   "countriesSupported": "ES",
   "publisher": { "@id": "https://apruebaconbali.app/#organization" },
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Descarga gratuita con compras dentro de la aplicación" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Descarga gratuita" },
   "featureList": [
     "Tests del permiso B con explicación",
     "Simulacros de 30 preguntas en 30 minutos",
@@ -458,7 +458,7 @@ la duda y vender en el resultado. Las popups a pantalla completa en móvil penal
 Con paywall duro, cada instalación que se sorprende con el precio es una desinstalación y quizá una
 reseña de 1 estrella. **La suscripción no tiene periodo de prueba** (confirmado), así que ningún botón
 puede decir «Pruébala gratis». La nota del héroe se queda como está
-(`Android · Descarga gratuita · Compras dentro de la app`): no se menciona la suscripción en la web.
+(`Android · Descarga gratuita`): la web no menciona la suscripción ni las compras dentro de la app.
 Lo gratis es la web: mini test, simulacro, calculadora y temario.
 
 (La pregunta «¿Bali AI es gratis?» la quitaste de la FAQ. Es la duda nº 1 de quien busca una app;

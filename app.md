@@ -13,7 +13,7 @@ Revisión: 10 de octubre de 2026.
 
 La ficha no permite verificar cifras de aprobados, usuarios activos ni valoración media. Se han retirado de la portada y del CTA compartido. No se ha confirmado una versión iOS.
 
-Dominio principal confirmado por el propietario: `https://baliaipage.vercel.app`. Se configura en `data/site.js` y se aplica a canonical, schema, sitemap y tarjetas sociales del HTML publicado.
+Dominio principal confirmado por el propietario: `https://apruebaconbali.app`. Se configura en `data/site.js` y se aplica a canonical, schema, sitemap y tarjetas sociales del HTML publicado.
 
 La portada se centra en la descarga de la app: tests, repaso adaptado a los fallos, simulacros cronometrados, estadísticas, práctica por bloques y Bali Drive. El CTA principal y los de las funciones llevan a Google Play. Las guías, el temario web y el mini test aparecen como recursos secundarios al final y conservan sus páginas indexables.
 
@@ -64,4 +64,4 @@ Se conservan las URLs existentes para aprovechar los contenidos publicados y evi
 
 Ejecutar `npm ci` y `npm run build`. Usar `npm run seo:check` para repetir la comprobación del resultado publicado. Vercel debe servir `dist/`.
 
-Tras desplegar, enviar `https://baliaipage.vercel.app/sitemap.xml` a Google Search Console. Seguir revisando el temario cuando cambie la normativa. La optimización de metadatos no certifica la exactitud de todo el temario ni garantiza una posición en buscadores.
+Tras desplegar, enviar `https://apruebaconbali.app/sitemap.xml` a Google Search Console. Seguir revisando el temario cuando cambie la normativa. La optimización de metadatos no certifica la exactitud de todo el temario ni garantiza una posición en buscadores.

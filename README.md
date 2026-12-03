@@ -48,7 +48,7 @@ La raíz no tiene código fuente propio. Contiene:
 
 - La app manda: si la web promete algo que la app no hace, se corrige la web.
 - El origen del sitio sale de `data/site.js`: `SITE_URL` o, por defecto,
-  `https://baliaipage.vercel.app`. `verificar-seo.js` rechaza cualquier `https://baliai.es`
+  `https://apruebaconbali.app`. `verificar-seo.js` rechaza cualquier `https://baliai.es`
   que quede en `dist/`.
 - La URL de Google Play está en `site.playUrl`, y los botones usan `site.playLink(campaign)` (o
   `plantillas.playHref`), que añade los UTM de cada ubicación. También está fija en
