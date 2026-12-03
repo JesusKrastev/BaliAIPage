@@ -136,7 +136,7 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 <h1>Tests DGT con IA para preparar el <span class="fuego">teórico del permiso&nbsp;B.</span></h1>
 <p class="inicio-sub">Simulacros de 30 preguntas, repaso de tus fallos y un tutor con IA para tus dudas. Rachas, monedas y premios para que estudiar un poco cada día se convierta en costumbre.</p>
 <div class="inicio-botones">${playButton}${appleButton}</div>
-<p class="inicio-nota">Android · Suscripción dentro de la app · Practica gratis en la web</p>
+<p class="inicio-nota">Android · Descarga gratuita · Compras dentro de la app</p>
 <a class="inicio-test no-ios" href="test-dgt-gratis.html">¿Aún no? <strong>Haz el test DGT gratis</strong>: 10 preguntas sin cuenta <span aria-hidden="true">→</span></a>
 <a class="inicio-escuelas" href="#autoescuelas"><strong>¿Tienes una autoescuela?</strong> Ofrécesela a tus alumnos <span aria-hidden="true">→</span></a>
 </div>

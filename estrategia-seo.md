@@ -75,7 +75,7 @@ Las secciones 2, 4, 5 y 6 describen estos cambios como pendientes; ya están hec
 | `og:image` grande (1200×630) y `summary_large_image` en el índice del temario | `aprendizaje.html` |
 | Meta de Search Console opcional con la variable `GOOGLE_SITE_VERIFICATION` | `data/site.js`, `build/generar-home.js` |
 | **Dominio propio**: canonical, sitemap, `robots.txt`, Open Graph y JSON-LD apuntan a `https://apruebaconbali.app`, y `baliaipage.vercel.app` redirige con 301 a la misma ruta del dominio | `data/site.js`, `vercel.json` |
-| Sin periodo de prueba: la nota del héroe deja claro el modelo (`Android · Suscripción dentro de la app · Practica gratis en la web`) y ningún botón promete una prueba gratis | `build/generar-home.js` |
+| Sin periodo de prueba: ningún botón promete una prueba gratis | — |
 | **Correcciones del temario**: límite de 100 km/h en convencional con arcén (derogado en 2019: es 90), «Paso de peatones» (señal azul de indicación) estaba entre las de peligro, «Curva peligrosa» era la de curvas peligrosas, autovía con caption «Verde = vía rápida» y bicicletas en autovía (pueden ir por el arcén, con condiciones) | `data/aprendizaje.js` |
 
 Pendiente de revisar a mano en el temario: marcas viales y adelantamientos dicen que la línea
@@ -457,9 +457,9 @@ la duda y vender en el resultado. Las popups a pantalla completa en móvil penal
 
 Con paywall duro, cada instalación que se sorprende con el precio es una desinstalación y quizá una
 reseña de 1 estrella. **La suscripción no tiene periodo de prueba** (confirmado), así que ningún botón
-puede decir «Pruébala gratis». La nota del héroe deja claro el modelo:
-`Android · Suscripción dentro de la app · Practica gratis en la web` (aplicado). Lo gratis es la web:
-mini test, simulacro, calculadora y temario.
+puede decir «Pruébala gratis». La nota del héroe se queda como está
+(`Android · Descarga gratuita · Compras dentro de la app`): no se menciona la suscripción en la web.
+Lo gratis es la web: mini test, simulacro, calculadora y temario.
 
 (La pregunta «¿Bali AI es gratis?» la quitaste de la FAQ. Es la duda nº 1 de quien busca una app;
 si la vuelves a poner, la respuesta honesta es: descarga gratuita, para usarla hace falta la
