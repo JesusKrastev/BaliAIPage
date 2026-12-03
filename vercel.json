@@ -1,6 +1,12 @@
 {
   "outputDirectory": "dist",
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "baliaipage.vercel.app" }],
+      "destination": "https://apruebaconbali.app/:path*",
+      "permanent": true
+    },
     { "source": "/blog", "destination": "/", "permanent": true },
     { "source": "/blog/:path*", "destination": "/", "permanent": true }
   ],

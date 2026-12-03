@@ -1,4 +1,4 @@
-const url = (process.env.SITE_URL || 'https://baliaipage.vercel.app').replace(/\/$/, '');
+const url = (process.env.SITE_URL || 'https://apruebaconbali.app').replace(/\/$/, '');
 if (!/^https:\/\/[^/]+$/.test(url)) throw new Error('SITE_URL debe ser un origen HTTPS sin ruta');
 const playUrl = 'https://play.google.com/store/apps/details?id=com.jesuskrastev.bali';
 // Enlace a Google Play etiquetado con el sitio de la web desde el que se pulsa. Play Console agrupa las visitas

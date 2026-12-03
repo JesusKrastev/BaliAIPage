@@ -74,6 +74,8 @@ Las secciones 2, 4, 5 y 6 describen estos cambios como pendientes; ya están hec
 | Cada página de tema lleva en línea solo los datos de su tema, no los 82 KB de `data/aprendizaje.js`; el índice carga un resumen | `build/generar-paginas-aprendizaje.js`, `build/generar-seo.js` |
 | `og:image` grande (1200×630) y `summary_large_image` en el índice del temario | `aprendizaje.html` |
 | Meta de Search Console opcional con la variable `GOOGLE_SITE_VERIFICATION` | `data/site.js`, `build/generar-home.js` |
+| **Dominio propio**: canonical, sitemap, `robots.txt`, Open Graph y JSON-LD apuntan a `https://apruebaconbali.app`, y `baliaipage.vercel.app` redirige con 301 a la misma ruta del dominio | `data/site.js`, `vercel.json` |
+| Sin periodo de prueba: la nota del héroe deja claro el modelo (`Android · Suscripción dentro de la app · Practica gratis en la web`) y ningún botón promete una prueba gratis | `build/generar-home.js` |
 | **Correcciones del temario**: límite de 100 km/h en convencional con arcén (derogado en 2019: es 90), «Paso de peatones» (señal azul de indicación) estaba entre las de peligro, «Curva peligrosa» era la de curvas peligrosas, autovía con caption «Verde = vía rápida» y bicicletas en autovía (pueden ir por el arcén, con condiciones) | `data/aprendizaje.js` |
 
 Pendiente de revisar a mano en el temario: marcas viales y adelantamientos dicen que la línea
@@ -166,20 +168,19 @@ Y un `lastmod` real por URL en el sitemap (hoy solo lo tienen 2 de 18). Fecha de
 bloque en `data/aprendizaje.js` (`revisado: '2026-12-03'`) y en `generar-seo.js`:
 `dated.set('/aprendizaje/' + b.id + '.html', b.revisado)`.
 
-### 2.4 Dominio propio antes de cualquier link building
+### 2.4 Dominio propio antes de cualquier link building (hecho)
 
-`baliaipage.vercel.app` es un subdominio compartido: cada enlace que consigas se queda en un
-dominio que no es tuyo y la marca no aparece en la URL. Un `.es` o `.app` cuesta ~10 €/año
-(comprueba disponibilidad; `baliai.es` aparece vetado en `verificar-seo.js`, así que probablemente
-no es tuyo). El cambio en el código es una variable:
+El sitio vive en **`https://apruebaconbali.app`**. Es el valor por defecto de `SITE_URL` en
+`data/site.js`, así que canonical, sitemap, `robots.txt`, Open Graph y JSON-LD ya salen con él.
+`vercel.json` redirige con un 301 cualquier ruta de `baliaipage.vercel.app` a la misma ruta del
+dominio, para que los enlaces viejos no dividan la autoridad. Queda en tu lado:
 
-```bash
-SITE_URL=https://tudominio.es npm run build
-```
-
-En Vercel: *Settings → Domains*, añade el dominio y marca `baliaipage.vercel.app` como
-*Redirect to* el dominio nuevo (301). En Search Console, crea la propiedad nueva y usa
-*Cambio de dirección*. Hazlo **ahora**: cuantos menos enlaces tenga el dominio viejo, menos pierdes.
+- En Vercel, *Settings → Domains*: que `apruebaconbali.app` sea el dominio de producción y, si
+  añadiste `www.apruebaconbali.app`, que redirija al dominio sin `www` (no al revés: el canonical
+  es sin `www`). Si tienes la variable `SITE_URL` en Vercel, bórrala o ponle este dominio.
+- En Search Console, propiedad de **dominio** `apruebaconbali.app` (verificación por TXT en el DNS)
+  y envía `https://apruebaconbali.app/sitemap.xml`. Si llegaste a dar de alta
+  `baliaipage.vercel.app`, usa *Cambio de dirección* hacia la nueva.
 
 ---
 
@@ -292,13 +293,13 @@ Schema de la calculadora:
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Calculadora: ¿estoy preparado para el teórico DGT?",
-  "url": "https://baliaipage.vercel.app/estoy-preparado-teorico.html",
+  "url": "https://apruebaconbali.app/estoy-preparado-teorico.html",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web",
   "inLanguage": "es-ES",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "publisher": { "@id": "https://baliaipage.vercel.app/#organization" }
+  "publisher": { "@id": "https://apruebaconbali.app/#organization" }
 }
 ```
 
@@ -382,27 +383,27 @@ Lo que sí funciona hoy: migas de pan (ya las tienen el mini test y los temas), 
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "@id": "https://baliaipage.vercel.app/#app",
+  "@id": "https://apruebaconbali.app/#app",
   "name": "Bali AI",
   "alternateName": "Bali AI: Test DGT con IA",
-  "url": "https://baliaipage.vercel.app/",
+  "url": "https://apruebaconbali.app/",
   "description": "Prepara el teórico DGT en el móvil: simulacros de 30 preguntas, repaso de tus fallos con IA y un tutor para tus dudas. Haz antes el test gratis en la web.",
   "operatingSystem": "Android",
   "applicationCategory": "EducationalApplication",
   "applicationSubCategory": "Preparación del examen teórico de conducir (DGT, permiso B)",
-  "image": "https://baliaipage.vercel.app/img/bali.png",
+  "image": "https://apruebaconbali.app/img/bali.png",
   "screenshot": [
-    "https://baliaipage.vercel.app/img/app/pantallas/test.webp",
-    "https://baliaipage.vercel.app/img/app/pantallas/chat.webp",
-    "https://baliaipage.vercel.app/img/app/pantallas/resultado.webp",
-    "https://baliaipage.vercel.app/img/app/pantallas/racha-iniciada.webp"
+    "https://apruebaconbali.app/img/app/pantallas/test.webp",
+    "https://apruebaconbali.app/img/app/pantallas/chat.webp",
+    "https://apruebaconbali.app/img/app/pantallas/resultado.webp",
+    "https://apruebaconbali.app/img/app/pantallas/racha-iniciada.webp"
   ],
   "installUrl": "https://play.google.com/store/apps/details?id=com.jesuskrastev.bali",
   "downloadUrl": "https://play.google.com/store/apps/details?id=com.jesuskrastev.bali",
   "sameAs": ["https://play.google.com/store/apps/details?id=com.jesuskrastev.bali"],
   "inLanguage": "es-ES",
   "countriesSupported": "ES",
-  "publisher": { "@id": "https://baliaipage.vercel.app/#organization" },
+  "publisher": { "@id": "https://apruebaconbali.app/#organization" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Descarga gratuita con compras dentro de la aplicación" },
   "featureList": [
     "Tests del permiso B con explicación",
@@ -455,14 +456,14 @@ la duda y vender en el resultado. Las popups a pantalla completa en móvil penal
 ### 6.2 Expectativas: lo que más mueve tu ranking en Play
 
 Con paywall duro, cada instalación que se sorprende con el precio es una desinstalación y quizá una
-reseña de 1 estrella. Revisa en Play Console/RevenueCat si la oferta tiene **periodo de prueba**:
-
-- **Si lo tiene**, es tu mejor CTA y es verdad: `Pruébala gratis {N} días` en el héroe, la barra fija
-  y el CTA final, y en la nota: `Prueba gratis de {N} días · Después, suscripción · Cancela cuando quieras`.
-- **Si no lo tiene**, deja claro el modelo en la nota del héroe: `Android · Suscripción dentro de la app · Practica gratis en la web`.
+reseña de 1 estrella. **La suscripción no tiene periodo de prueba** (confirmado), así que ningún botón
+puede decir «Pruébala gratis». La nota del héroe deja claro el modelo:
+`Android · Suscripción dentro de la app · Practica gratis en la web` (aplicado). Lo gratis es la web:
+mini test, simulacro, calculadora y temario.
 
 (La pregunta «¿Bali AI es gratis?» la quitaste de la FAQ. Es la duda nº 1 de quien busca una app;
-cuando tengas clara la oferta, vuelve a ponerla con la respuesta honesta.)
+si la vuelves a poner, la respuesta honesta es: descarga gratuita, para usarla hace falta la
+suscripción y en la web puedes practicar gratis sin cuenta.)
 
 ### 6.3 Android: botón del iPhone fuera del primer pantallazo
 
@@ -546,9 +547,9 @@ Desde esta rama, cada botón a Play lleva `utm_source=web` y un `utm_campaign` p
 - **Firebase Analytics** (ya integrado en la app): el `referrer` llega por Install Referrer y debería
   aparecer como campaña en `first_open`. Compruébalo con una instalación de prueba desde un enlace
   etiquetado; si llega, puedes medir por campaña cuántos pasan el paywall.
-- **Search Console**: da de alta la propiedad (prefijo de URL, verificación por meta: añade
-  `<meta name="google-site-verification" content="…">` al `<head>` de `build/generar-home.js`) y envía
-  `sitemap.xml`. Revisa cada semana: consultas por página, CTR y posición media de cada clúster de la sección 3.
+- **Search Console**: da de alta la propiedad de dominio `apruebaconbali.app` (verificación por TXT
+  en el DNS; si prefieres prefijo de URL con etiqueta HTML, pon el token en la variable
+  `GOOGLE_SITE_VERIFICATION` de Vercel) y envía `https://apruebaconbali.app/sitemap.xml`. Revisa cada semana: consultas por página, CTR y posición media de cada clúster de la sección 3.
 
 ---
 
@@ -577,8 +578,8 @@ En orden de retorno por hora invertida:
    desde su web como recurso para sus alumnos. Código para pegar:
 
    ```html
-   <p><a href="https://baliaipage.vercel.app/test-dgt-gratis.html">Test DGT gratis de 10 preguntas</a>
-   y <a href="https://baliaipage.vercel.app/aprendizaje.html">temario del permiso B</a>, de Bali AI.</p>
+   <p><a href="https://apruebaconbali.app/test-dgt-gratis.html">Test DGT gratis de 10 preguntas</a>
+   y <a href="https://apruebaconbali.app/aprendizaje.html">temario del permiso B</a>, de Bali AI.</p>
    ```
 
 5. **Datos propios para prensa (el mayor imán de enlaces)**: los medios de motor publican sobre el
@@ -601,8 +602,8 @@ En orden de retorno por hora invertida:
 
 | Cuándo | Qué | Esfuerzo |
 | --- | --- | --- |
-| Esta semana | Revisar y fusionar la Fase 1 · Search Console + sitemap · Sitio web en Play Console · Comprobar el periodo de prueba (6.2) | 2 h |
-| Semana 2 | Dominio propio (2.4) · Títulos de tema y H2 del test (2.1) · Android/iPhone en el héroe (6.3, 6.4) · FAQ del mini test (5.2) | 1 día |
+| Esta semana | Revisar y fusionar las fases 1 y 2 · Search Console del dominio + sitemap · Sitio web en Play Console (`https://apruebaconbali.app`) | 2 h |
+| Semana 2 | Títulos de tema y H2 del test (2.1) · Android/iPhone en el héroe (6.3, 6.4) · FAQ del mini test (5.2) | 1 día |
 | Semanas 3–4 | Calculadora (4.2) · Simulacro de 30 preguntas (4.1) · Font Awesome a SVG y datos por bloque (2.2) | 3–4 días |
 | Mes 2 | Señales programáticas, primero las 15 más buscadas (4.3) · `/autoescuelas.html` (4.4) · Outreach a listas (8.3) | 1 semana |
 | Mes 3 | Estudio de datos para prensa (8.5) · Página de novedades del examen · Vídeos cortos | continuo |

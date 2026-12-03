@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://baliaipage.vercel.app/sitemap.xml
+Sitemap: https://apruebaconbali.app/sitemap.xml

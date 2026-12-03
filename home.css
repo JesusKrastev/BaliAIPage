@@ -173,6 +173,8 @@
   .paradas::before { display: none; }
   .parada { grid-template-columns: 1fr; gap: 28px; }
   .parada-visual, .parada-invertida .parada-visual { order: 2; min-height: 460px; }
+  /* El halo de 440 px no cabe en un móvil: más ancho que la pantalla, Chrome aleja la página */
+  .parada-halo { width: 100%; max-width: 440px; height: auto; aspect-ratio: 1; }
   .drive-grid, .escuelas-grid { grid-template-columns: 1fr; gap: 56px; }
   .escuelas-visual { padding-top: 60px; }
   .drive-visual { min-height: 520px; }
