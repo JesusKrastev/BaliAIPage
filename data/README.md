@@ -17,7 +17,7 @@ del temario se cambia aquí, nunca en el HTML generado.
 
 | Archivo | Exporta | Forma |
 | --- | --- | --- |
-| `site.js` | `{ url, name, reviewed, playUrl }` | `url` sale de `process.env.SITE_URL` (por defecto `https://baliaipage.vercel.app`) sin `/` final |
+| `site.js` | `{ url, name, reviewed, playUrl, playLink(campaign) }` | `url` sale de `process.env.SITE_URL` (por defecto `https://baliaipage.vercel.app`) sin `/` final. `playLink` añade a la ficha de Google Play `utm_source=web`, `utm_campaign` y un `referrer` con los mismos UTM para medir qué botón trae cada instalación |
 | `seo.js` | `{ title, description, faq[] }` | Portada: `<title>`, meta description y FAQ (`{ pregunta, respuesta }`) |
 | `aprendizaje.js` | `APRENDIZAJE_BLOQUES` (array) | 12 bloques. Campos: `id`, `titulo`, `icono`, `color`, `resumenCorto`, `disponible`, `ilustracionHeader`, `ilustracionSecundaria`, `pasosVisuales`, `esquema`, `comparativa`, `trucos`, `confusionesTipicas`, `quiz`. Opcionales: `calculadora`, `diagrama` |
 | `test.js` | `questions` (array) | 10 preguntas del mini test (`pregunta`, `opciones`, `correcta`, `explicacion`, `topic`) tomadas del `quiz` de `senales-verticales` e `intersecciones` |

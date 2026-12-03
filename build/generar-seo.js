@@ -26,7 +26,7 @@ home = home.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
 home = home.replace(/<h4>/g, '<h3>').replace(/<\/h4>/g, '</h3>');
 const schemas = {
   '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebSite', '@id': site + '/#website', name: 'Bali AI', url: site + '/', inLanguage: 'es-ES' },
+    { '@type': 'WebSite', '@id': site + '/#website', name: 'Bali AI', alternateName: ['BaliAI', 'Bali AI Test DGT'], url: site + '/', inLanguage: 'es-ES', publisher: { '@id': site + '/#organization' } },
     { '@type': 'FAQPage', '@id': site + '/#faq', mainEntity: seo.faq.map(f => ({ '@type': 'Question', name: f.pregunta, acceptedAnswer: { '@type': 'Answer', text: f.respuesta } })) }
   ]
 };
@@ -72,7 +72,9 @@ for (const file of [...new Set(routes.map(r => r === '/' ? 'index.html' : r.slic
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   if (file.endsWith('.html')) {
     let html = fs.readFileSync(path.join(root, file), 'utf8').replace(/https:\/\/baliai\.es/g, site);
-    html = html.replace('</head>', '<link rel="preload" href="' + (file.includes('/') ? '../' : '') + 'img/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>\n</head>');
+    // Las dos fuentes: Nunito (títulos) y Nunito Sans (texto). Sin la segunda, el cambio de fuente mueve el contenido (CLS).
+    const fonts = ['nunito-latin', 'nunito-sans-latin'].map(name => '<link rel="preload" href="' + (file.includes('/') ? '../' : '') + 'img/fonts/' + name + '.woff2" as="font" type="font/woff2" crossorigin>').join('\n');
+    html = html.replace('</head>', () => fonts + '\n</head>');
     html = html.replace(/<a href="#" class="footer-link">(?:Instagram|Twitter \/ X)<\/a>/g, '');
     html = html.replace(/(?:index\.html)?#opiniones/g, 'index.html#juegos');
     fs.writeFileSync(destination, html);

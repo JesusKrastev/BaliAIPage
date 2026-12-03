@@ -5,6 +5,7 @@ const site = require('../data/site');
 const seo = require('../data/seo');
 const assets = require('../data/app-assets');
 const screens = require('../data/app-screens');
+const bloques = require('../data/aprendizaje');
 const templates = require('./plantillas');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const alt = name => esc(assets.find(a => a.name === name).alt);
@@ -27,14 +28,14 @@ const perks = [
 const stops = [
   {
     id: 'funciones', screen: 'test', tag: 'Tests de cada día',
-    title: 'Responde, comprueba y <span>entiende el porqué.</span>',
+    title: 'Tests del permiso B: responde y <span>entiende el porqué.</span>',
     text: 'Responde preguntas del permiso B, comprueba la respuesta y lee por qué es esa. Avanzas por un camino de lecciones, sección a sección, empezando por El Conductor.',
     chips: ['Camino de lecciones', 'Explicación en cada pregunta', 'Ayudas: pista y 50/50'],
     props: [image('lesson_test', 'objeto objeto-a', true), image('shop_hint', 'objeto objeto-b', true), '<span class="ficha ficha-ok objeto-c"><b>✓</b>¡Correcto!</span>']
   },
   {
     id: 'como-funciona', screen: 'chat', tag: 'Pregunta a Bali',
-    title: '¿Algo no te cuadra? <span>Pregúntaselo a Bali.</span>',
+    title: 'Tutor con IA: ¿algo no te cuadra? <span>Pregúntaselo a Bali.</span>',
     text: 'El chat de la app es un tutor con IA. Pregunta tus dudas sobre señales, prioridades, normas de circulación y seguridad vial, y vuelve a tu práctica con la duda resuelta.',
     steps: [['Haz una sesión.', 'Tus respuestas forman tu historial de práctica.'], ['Vuelve a tus fallos.', 'El repaso da más peso a las preguntas que fallas.'], ['Pregunta lo que no entiendas.', 'El chat te responde y las estadísticas te enseñan cómo avanzas.']],
     note: 'Las respuestas de la IA pueden contener errores. Contrasta tus dudas con la normativa y la información oficial de la DGT.',
@@ -42,7 +43,7 @@ const stops = [
   },
   {
     id: 'repaso', screen: 'resultado', tag: 'Repaso con IA y simulacros',
-    title: 'Tus fallos se convierten en <span>tu siguiente repaso.</span>',
+    title: 'Repaso de fallos y simulacros: <span>tus fallos, tu siguiente repaso.</span>',
     text: 'Tu historial de respuestas orienta las siguientes sesiones: Bali da más atención a las preguntas que te cuestan. Y cuando quieras medirte, el modo examen te pone 30 preguntas, 30 minutos y tu resultado al terminar.',
     chips: ['Repaso de fallos', 'Modo examen con cronómetro', 'Estadísticas de progreso'],
     props: [image('lesson_review', 'objeto objeto-a', true), image('exam_new_record_trophy', 'objeto objeto-b', true), '<span class="ficha ficha-reloj objeto-c"><b>30</b>preguntas · 30 min</span>']
@@ -72,6 +73,23 @@ const schoolPoints = [
   ['onboarding_gift', 'A la medida de tu autoescuela', 'Hablamos de cómo ofrecérselo a tus alumnos según cómo trabajes.']
 ];
 
+// Temas del temario web, enlazados desde la portada con el nombre con el que se buscan.
+const topicAnchors = {
+  'senales-verticales': 'Señales de tráfico verticales',
+  'velocidad-distancias': 'Velocidad y distancia de seguridad',
+  'senales-horizontales': 'Marcas viales y líneas',
+  'normas-generales': 'Normas generales de circulación',
+  'adelantamientos': 'Dónde está prohibido adelantar',
+  'intersecciones': 'Prioridad de paso en cruces y rotondas',
+  'autopistas': 'Autopistas y autovías',
+  'alcohol-drogas-fatiga': 'Tasas de alcohol y drogas',
+  'vehiculo-mantenimiento': 'Mantenimiento y baliza V16',
+  'accidentes-primeros-auxilios': 'Accidentes y protocolo PAS',
+  'sanciones-puntos': 'Puntos del carnet y sanciones',
+  'casos-especiales': 'Ciclistas, peatones y niebla'
+};
+const topics = bloques.filter(b => b.disponible).map(b => `<li><a href="aprendizaje/${b.id}.html">${esc(topicAnchors[b.id] || b.titulo)}<span aria-hidden="true">→</span></a></li>`).join('');
+
 const stopHtml = (s, i) => `
 <article class="parada${i % 2 ? ' parada-invertida' : ''}" id="${s.id}">
 <div class="parada-visual reveal">
@@ -90,7 +108,7 @@ ${s.note ? `<p class="aviso">${s.note}</p>` : ''}
 </div>
 </article>`;
 
-const playButton = `<a class="boton boton-naranja boton-grande" href="${site.playUrl}" target="_blank" rel="noopener">${templates.PLAY_ICON}<span>Descargar gratis</span></a>`;
+const playButton = `<a class="boton boton-naranja boton-grande" href="${esc(site.playLink('home-hero'))}" target="_blank" rel="noopener">${templates.PLAY_ICON}<span>Descargar en Google Play</span></a>`;
 const appleButton = `<span class="boton boton-pizarra boton-grande boton-pronto" role="note" aria-label="App Store: muy pronto">${templates.APPLE_ICON}<span>iPhone, muy pronto</span></span>`;
 
 const html = `<!DOCTYPE html>
@@ -102,21 +120,22 @@ const html = `<!DOCTYPE html>
 <meta property="og:title" content="${esc(seo.title)}"><meta property="og:description" content="${esc(seo.description)}"><meta property="og:image" content="${site.url}/img/og-bali.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bali, la baliza naranja de Bali AI, con el texto Practica el teórico DGT con Bali de copiloto">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(seo.title)}"><meta name="twitter:description" content="${esc(seo.description)}"><meta name="twitter:image" content="${site.url}/img/og-bali.jpg">
 <link rel="icon" href="img/bali.png"><link rel="apple-touch-icon" href="img/bali.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': site.url + '/#app', name: site.name, url: site.url + '/', description: seo.description, operatingSystem: 'Android', applicationCategory: 'EducationalApplication', image: site.url + '/img/bali.png', installUrl: site.playUrl, inLanguage: 'es-ES', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Descarga gratuita con compras dentro de la aplicación' }, featureList: ['Tests adaptados a tus respuestas', 'Repaso de fallos', 'Simulacros del teórico', 'Tutor con IA para dudas', 'Práctica por temas'] })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': site.url + '/#app', name: site.name, alternateName: 'Bali AI: Test DGT con IA', url: site.url + '/', description: seo.description, operatingSystem: 'Android', applicationCategory: 'EducationalApplication', applicationSubCategory: 'Preparación del examen teórico de conducir (DGT, permiso B)', image: site.url + '/img/bali.png', screenshot: ['test', 'chat', 'resultado', 'racha-iniciada'].map(name => site.url + '/img/app/pantallas/' + name + '.webp'), installUrl: site.playUrl, downloadUrl: site.playUrl, sameAs: [site.playUrl], inLanguage: 'es-ES', countriesSupported: 'ES', publisher: { '@id': site.url + '/#organization' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Descarga gratuita con compras dentro de la aplicación' }, featureList: ['Tests del permiso B con explicación', 'Simulacros de 30 preguntas en 30 minutos', 'Repaso de fallos adaptado a tu historial', 'Estimación de preparación a partir de 3 simulacros', 'Tutor con IA para dudas del teórico', 'Rachas, niveles y monedas', 'Juego Bali Drive'] })}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': site.url + '/#organization', name: site.name, url: site.url + '/', logo: site.url + '/img/bali.png', email: 'appbaliai@gmail.com' })}</script>
 </head><body class="home">
 <a class="skip-link" href="#contenido">Ir al contenido</a>
-${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="#como-funciona">Pregunta a Bali</a></li><li><a href="aprendizaje.html">Temario gratis</a></li><li><a href="test-dgt-gratis.html">Test gratis</a></li><li><a href="#autoescuelas">Autoescuelas</a></li><li><a class="btn-cta" href="' + site.playUrl + '" target="_blank" rel="noopener">Descargar</a></li></ul>')}
+${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="#como-funciona">Pregunta a Bali</a></li><li><a href="aprendizaje.html">Temario gratis</a></li><li><a href="test-dgt-gratis.html">Test gratis</a></li><li><a href="#autoescuelas">Autoescuelas</a></li><li><a class="btn-cta" href="' + esc(site.playLink('home-menu')) + '" target="_blank" rel="noopener">Descargar</a></li></ul>')}
 <main id="contenido">
 
 <section class="inicio">
 <div class="container inicio-grid">
 <div class="inicio-texto">
-<p class="etiqueta">${FLAME}App para el teórico del permiso B</p>
-<h1>Practica el <span class="fuego">teórico DGT</span> con Bali de copiloto.</h1>
-<p class="inicio-sub">Tests, simulacros y un tutor con IA para tus dudas. Rachas, monedas y premios para que estudiar un poco cada día se convierta en costumbre.</p>
+<p class="etiqueta">${FLAME}Con Bali de copiloto</p>
+<h1>Tests DGT con IA para preparar el <span class="fuego">teórico del permiso&nbsp;B.</span></h1>
+<p class="inicio-sub">Simulacros de 30 preguntas, repaso de tus fallos y un tutor con IA para tus dudas. Rachas, monedas y premios para que estudiar un poco cada día se convierta en costumbre.</p>
 <div class="inicio-botones">${playButton}${appleButton}</div>
 <p class="inicio-nota">Android · Descarga gratuita · Compras dentro de la app</p>
+<a class="inicio-test" href="test-dgt-gratis.html">¿Aún no? <strong>Haz el test DGT gratis</strong>: 10 preguntas sin cuenta <span aria-hidden="true">→</span></a>
 <a class="inicio-escuelas" href="#autoescuelas"><strong>¿Tienes una autoescuela?</strong> Ofrécesela a tus alumnos <span aria-hidden="true">→</span></a>
 </div>
 <div class="inicio-escena">
@@ -156,7 +175,7 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 <h2>Bali Drive, para cuando <span>toca un descanso.</span></h2>
 <p>Controla el coche con un dedo, frena, cede el paso y esquiva obstáculos. Cambia de actividad entre tus sesiones de tests y repaso.</p>
 <p>Bali Drive forma parte de Bali AI, así que las partidas y la teoría viven en la misma app.</p>
-<a class="boton boton-naranja" href="${site.playUrl}" target="_blank" rel="noopener">Descargar y jugar <span aria-hidden="true">↗</span></a>
+<a class="boton boton-naranja" href="${esc(site.playLink('home-drive'))}" target="_blank" rel="noopener">Descargar y jugar <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -175,11 +194,19 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 </div>
 </section>
 
+<section class="temas" id="temario" aria-labelledby="temas-titulo">
+<div class="container">
+<div class="cabecera"><p class="etiqueta">Gratis en la web, sin cuenta</p><h2 id="temas-titulo">Practica el teórico por temas <span>antes de descargar.</span></h2><p>Esquemas, trucos y un test con explicación en cada tema del permiso B.</p></div>
+<ul class="temas-lista">${topics}</ul>
+<p class="temas-mas"><a class="boton boton-pizarra" href="test-dgt-gratis.html">Hacer el test DGT gratis</a><a class="temas-todos" href="aprendizaje.html">Ver todo el temario <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
 <!-- SEO:content:start --><!-- SEO:content:end -->
 ${templates.ctaHtml().replace(/\.\.\//g, '')}
 </main>
 ${templates.footerHtml().replace(/\.\.\//g, '')}
-<a class="mobile-download" href="${site.playUrl}" target="_blank" rel="noopener">${templates.PLAY_ICON}Descargar Bali AI gratis</a>
+<a class="mobile-download" href="${esc(site.playLink('home-barra-movil'))}" target="_blank" rel="noopener">${templates.PLAY_ICON}Descargar Bali AI en Google Play</a>
 <script src="js/nav.js" defer></script><script src="js/home.js" defer></script><script defer src="/_vercel/insights/script.js"></script>
 </body></html>`;
 fs.writeFileSync(path.join(__dirname, '../index.html'), html);

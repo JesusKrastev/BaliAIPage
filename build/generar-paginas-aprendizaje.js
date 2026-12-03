@@ -194,7 +194,7 @@ function paginaHtml(bloque, todos) {
 '  ' + footerHtml() + '\n\n' +
 '  <!-- Widget flotante: aparece tras hacer scroll, fijo -->\n' +
 '  <div class="widget-flotante" id="widgetFlotante">\n' +
-'    <a href="https://play.google.com/store/apps/details?id=com.jesuskrastev.bali" target="_blank" rel="noopener">\n' +
+'    <a href="' + Plantillas.playHref('temario-widget') + '" target="_blank" rel="noopener">\n' +
 '      <i class="fab fa-google-play"></i> <span>¡No pierdas tu progreso! Sigue en la app</span>\n' +
 '    </a>\n' +
 '  </div>\n\n' +

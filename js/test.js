@@ -20,6 +20,12 @@
       feedback.textContent = correct ? 'Respuesta correcta' : 'Respuesta incorrecta. Revisa la explicación.';
     });
     document.getElementById('practice-score').textContent = score + ' de ' + questions.length + ' respuestas correctas. Este es un ejercicio de práctica, no una nota de examen.';
+    // El examen real son 30 preguntas con un máximo de 3 fallos: traduce el resultado a esa escala.
+    var fallos = questions.length - score;
+    var enExamen = Math.round(fallos * 30 / questions.length);
+    document.getElementById('practice-exam').textContent = fallos === 0
+      ? 'Sin fallos. Ahora toca comprobarlo con un simulacro completo: 30 preguntas, 30 minutos y un máximo de 3 fallos.'
+      : 'Has fallado ' + fallos + ' de ' + questions.length + '. A ese ritmo, en un examen de 30 preguntas serían unos ' + enExamen + ' fallos, y el máximo para aprobar es 3.';
     result.hidden = false;
     result.focus({ preventScroll: true });
     result.scrollIntoView({ behavior: 'smooth', block: 'center' });

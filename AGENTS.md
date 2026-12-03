@@ -39,6 +39,6 @@ python -m http.server 8899 -d dist   # servidor local con lo que se publica
   `build/plantillas.js`. Los textos de la portada y del mini test, en `build/generar-home.js` y
   `build/generar-test.js`. Editar el HTML generado es trabajo que se pierde en la siguiente build.
 - La URL de Google Play está repetida a mano en varios archivos (ver `README.md`). Si cambia,
-  actualízala en todos.
+  actualízala en todos. Cada botón lleva su `utm_campaign` (`site.playLink`): no enlaces a la ficha sin etiquetar.
 - No publiques cifras ni promesas que no puedas verificar en el repo de la app.
 - No declares en las legales ninguna herramienta que la app no tenga integrada todavía.

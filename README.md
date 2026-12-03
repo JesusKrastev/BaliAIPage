@@ -50,8 +50,9 @@ La raíz no tiene código fuente propio. Contiene:
 - El origen del sitio sale de `data/site.js`: `SITE_URL` o, por defecto,
   `https://baliaipage.vercel.app`. `verificar-seo.js` rechaza cualquier `https://baliai.es`
   que quede en `dist/`.
-- La URL de Google Play está en `site.playUrl`, pero también fija en
-  `js/aprendizaje-detalle.js`, `build/plantillas.js` y `build/generar-paginas-aprendizaje.js`.
+- La URL de Google Play está en `site.playUrl`, y los botones usan `site.playLink(campaign)` (o
+  `plantillas.playHref`), que añade los UTM de cada ubicación. También está fija en
+  `js/aprendizaje-detalle.js` (con su propio `playHref`) y en el widget de `aprendizaje.html`.
   Si cambia, hay que actualizarla en todos.
 - Cada página publicada está en `sitemap.xml`, se puede alcanzar desde la portada y tiene
   un solo `<h1>`, canonical propio y un título que no se repite.

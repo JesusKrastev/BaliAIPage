@@ -12,6 +12,10 @@
   var RACHA_KEY = 'baliAprendizajeRacha';
   var MICRO_LOGRO_KEY = 'baliAprendizajeMicroLogro';
   var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.jesuskrastev.bali';
+  // Misma etiqueta que site.playLink en data/site.js: Play Console agrupa por utm_campaign.
+  function playHref(campaign) {
+    return PLAY_STORE_URL + '&amp;utm_source=web&amp;utm_campaign=' + campaign + '&amp;referrer=' + encodeURIComponent('utm_source=web&utm_medium=organic&utm_campaign=' + campaign);
+  }
 
   // ---------- Escapado (sin `document`, funciona igual en Node) ----------
   function esc(str) {
@@ -300,8 +304,8 @@
             '<div class="post-quiz-preview-blur"><div class="ppv-bar" style="width:72%"></div><div class="ppv-bar" style="width:48%"></div><div class="ppv-bar" style="width:86%"></div></div>' +
             '<span class="post-quiz-preview-label"><i class="fas fa-lock"></i> Así se verían tus estadísticas de fallos reales (ejemplo ilustrativo)</span>' +
           '</div>' +
-          '<div class="post-quiz-cta-stats">+1.000 conductores ya han aprobado con Bali AI · 95.2% de aprobados</div>' +
-          '<a href="' + PLAY_STORE_URL + '" class="post-quiz-cta-btn" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Seguir en Google Play</a>' +
+          '<div class="post-quiz-cta-stats">Simulacros de 30 preguntas · Repaso de tus fallos con IA · Tutor para tus dudas</div>' +
+          '<a href="' + playHref('temario-quiz') + '" class="post-quiz-cta-btn" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Seguir en Google Play</a>' +
         '</div>';
       resultadoEl.insertAdjacentElement('afterend', postQuizCta);
     });
@@ -451,16 +455,16 @@
       } else if (completados === disponibles.length) {
         zeigarnik.hidden = false;
         zeigarnik.innerHTML = '🎉 Has terminado todo el repaso gratuito disponible. La preparación completa para el examen real está en la app. ' +
-          '<a href="' + PLAY_STORE_URL + '" target="_blank" rel="noopener">Descargar app <i class="fas fa-arrow-right"></i></a>';
+          '<a href="' + playHref('temario-progreso') + '" target="_blank" rel="noopener">Descargar app <i class="fas fa-arrow-right"></i></a>';
       } else if (disponibles.length > 1 && completados === disponibles.length - 1) {
         zeigarnik.hidden = false;
         zeigarnik.innerHTML = '🔥 Estás a un bloque de terminar todo lo gratuito. Sigue en la app sin cortes. ' +
-          '<a href="' + PLAY_STORE_URL + '" target="_blank" rel="noopener">Abrir Google Play <i class="fas fa-arrow-right"></i></a>';
+          '<a href="' + playHref('temario-progreso') + '" target="_blank" rel="noopener">Abrir Google Play <i class="fas fa-arrow-right"></i></a>';
       } else {
         var rachaTxt = racha >= 2 ? ' y tu racha de ' + racha + ' días' : '';
         zeigarnik.hidden = false;
         zeigarnik.innerHTML = 'Vas camino de aprobar a la primera. Si cambias de navegador o dispositivo sin la app, pierdes tu progreso' + rachaTxt + '. ' +
-          '<a href="' + PLAY_STORE_URL + '" target="_blank" rel="noopener">Continuar en la app <i class="fas fa-arrow-right"></i></a>';
+          '<a href="' + playHref('temario-progreso') + '" target="_blank" rel="noopener">Continuar en la app <i class="fas fa-arrow-right"></i></a>';
       }
     }
   }

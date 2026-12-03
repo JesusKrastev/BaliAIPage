@@ -36,7 +36,8 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
 
 Módulos compartidos:
 
-- `plantillas.js`: `{ navbarHtml(activo), footerHtml(), ctaHtml(), PLAY_ICON, APPLE_ICON }`. Los iconos
+- `plantillas.js`: `{ navbarHtml(activo), footerHtml(), ctaHtml(), playHref(campaign), PLAY_ICON, APPLE_ICON }`.
+  `playHref` es `site.playLink` escapado para un atributo HTML. Los iconos
   de tienda son SVG propios porque la portada no carga Font Awesome. El CTA incluye el botón de
   App Store como «Muy pronto» (un `<span>`, no un enlace).
 

@@ -138,7 +138,13 @@ footer { position: relative; background: var(--noche-2); border-top: 1px solid r
 .footer-link { display: block; color: var(--texto-3); font-size: .92rem; font-weight: 700; margin-bottom: 11px; transition: color .2s; }
 .footer-link:hover { color: var(--naranja-claro); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .06); margin-top: 44px; padding-top: 24px; text-align: center; color: var(--texto-3); font-size: .82rem; }
-.mobile-download { display: none; }
+/* Barra fija de descarga en móvil (portada y mini test) */
+.mobile-download { display: none; align-items: center; justify-content: center; gap: 10px; background: var(--boton); color: #fff; font-family: var(--display); font-weight: 900; font-size: 1.05rem; box-shadow: 0 -10px 30px rgba(0, 0, 0, .4); }
+.mobile-download svg { width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 640px) {
+  .mobile-download { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 900; padding: 16px 12px calc(16px + env(safe-area-inset-bottom)); }
+  .con-barra-descarga { padding-bottom: 68px; }
+}
 
 /* ===== Temario: portada ===== */
 .aprendizaje-portada { padding: 24px 0 96px; }
