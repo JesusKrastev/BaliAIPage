@@ -18,19 +18,20 @@
   <meta property="og:title" content="Temario DGT del permiso B: teoría y mini tests | Bali AI">
   <meta property="og:description"
     content="Repasa el temario del examen teórico de la DGT con esquemas interactivos, trucos nemotécnicos y mini tests por bloque, explicado por Bali.">
-  <meta property="og:image" content="https://baliai.es/img/bali.png">
+  <meta property="og:image" content="https://baliai.es/img/og-bali.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Temario DGT del permiso B: teoría y mini tests | Bali AI">
   <meta name="twitter:description"
     content="Repasa el temario del examen teórico de la DGT con esquemas interactivos, trucos nemotécnicos y mini tests por bloque, explicado por Bali.">
-  <meta name="twitter:image" content="https://baliai.es/img/bali.png">
+  <meta name="twitter:image" content="https://baliai.es/img/og-bali.jpg">
 
   <link rel="icon" type="image/png" href="img/bali.png">
   <link rel="apple-touch-icon" href="img/bali.png">
   <link rel="stylesheet" href="styles.css">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -43,11 +44,11 @@
         Bali<span>AI</span>
       </a>
       <ul class="nav-links">
-        <li><a href="index.html#funciones">Qué incluye</a></li>
-        <li><a href="index.html#como-funciona">Pregunta a Bali</a></li>
         <li><a href="aprendizaje.html" class="nav-link-active">Temario gratis</a></li>
+        <li><a href="senales-de-trafico.html">Señales</a></li>
         <li><a href="test-dgt-gratis.html">Test gratis</a></li>
-        <li><a href="index.html#autoescuelas">Autoescuelas</a></li>
+        <li><a href="simulacro-examen-teorico-dgt.html">Simulacro</a></li>
+        <li><a href="autoescuelas.html">Autoescuelas</a></li>
         <li><a href="index.html#descargar" class="btn-cta">Descargar</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Menú">
@@ -111,7 +112,7 @@
         <p class="cta-subtexto">Practica con tests, repasa tus fallos con IA y sigue tu progreso desde el móvil.</p>
         <p class="cta-social-proof">Android hoy, iPhone muy pronto · Descarga gratuita · Compras dentro de la aplicación</p>
         <div class="store-buttons">
-          <a href="https://play.google.com/store/apps/details?id=com.jesuskrastev.bali&amp;utm_source=web&amp;utm_campaign=cta-final&amp;referrer=utm_source%3Dweb%26utm_medium%3Dorganic%26utm_campaign%3Dcta-final" class="store-btn" target="_blank" rel="noopener">
+          <a href="https://play.google.com/store/apps/details?id=com.jesuskrastev.bali&amp;utm_source=web&amp;utm_campaign=cta-final&amp;referrer=utm_source%3Dweb%26utm_medium%3Dorganic%26utm_campaign%3Dcta-final" class="store-btn no-ios" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
             <div class="store-btn-text">
               <div class="store-btn-label">Descargar en</div>
@@ -125,6 +126,13 @@
               <div class="store-btn-name">App Store</div>
             </div>
           </span>
+          <a href="mailto:appbaliai@gmail.com?subject=Av%C3%ADsame%20cuando%20Bali%20AI%20salga%20en%20iPhone" class="store-btn solo-ios">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <div class="store-btn-text">
+              <div class="store-btn-label">¿Tienes iPhone?</div>
+              <div class="store-btn-name">Avísame</div>
+            </div>
+          </a>
         </div>
         <button class="btn-compartir" id="btnCompartir">Compartir con un amigo</button>
       </div>
@@ -146,10 +154,16 @@
           <div class="footer-title">App</div>
           <a href="index.html#funciones" class="footer-link">Funciones</a>
           <a href="index.html#como-funciona" class="footer-link">Cómo funciona</a>
-          <a href="aprendizaje.html" class="footer-link">Aprendizaje</a>
-          <a href="test-dgt-gratis.html" class="footer-link">Mini test gratis</a>
-          <a href="index.html#autoescuelas" class="footer-link">Para autoescuelas</a>
+          <a href="autoescuelas.html" class="footer-link">Para autoescuelas</a>
           <a href="index.html#descargar" class="footer-link">Descargar</a>
+        </div>
+        <div>
+          <div class="footer-title">Practica gratis</div>
+          <a href="test-dgt-gratis.html" class="footer-link">Mini test DGT</a>
+          <a href="simulacro-examen-teorico-dgt.html" class="footer-link">Simulacro de 30 preguntas</a>
+          <a href="estoy-preparado-teorico.html" class="footer-link">¿Estoy preparado?</a>
+          <a href="aprendizaje.html" class="footer-link">Temario del permiso B</a>
+          <a href="senales-de-trafico.html" class="footer-link">Señales de tráfico</a>
         </div>
         <div>
           <div class="footer-title">Legal</div>
@@ -171,13 +185,14 @@
 
   <!-- Widget flotante: aparece tras hacer scroll, fijo -->
   <div class="widget-flotante" id="widgetFlotante">
-    <a href="https://play.google.com/store/apps/details?id=com.jesuskrastev.bali&amp;utm_source=web&amp;utm_campaign=temario-widget&amp;referrer=utm_source%3Dweb%26utm_medium%3Dorganic%26utm_campaign%3Dtemario-widget" target="_blank" rel="noopener">
+    <a href="https://play.google.com/store/apps/details?id=com.jesuskrastev.bali&amp;utm_source=web&amp;utm_campaign=temario-widget&amp;referrer=utm_source%3Dweb%26utm_medium%3Dorganic%26utm_campaign%3Dtemario-widget" target="_blank" rel="noopener" data-ios-href="mailto:appbaliai@gmail.com?subject=Av%C3%ADsame%20cuando%20Bali%20AI%20salga%20en%20iPhone" data-ios-text="Avísame cuando salga en iPhone">
       <i class="fab fa-google-play"></i> <span>¡No pierdas tu progreso! Sigue en la app</span>
     </a>
   </div>
 
+  <script src="js/iconos.js"></script>
   <script src="js/nav.js"></script>
-  <script src="data/aprendizaje.js"></script>
+  <script src="data/aprendizaje-indice.js"></script>
   <script src="js/aprendizaje-detalle.js"></script>
   <script src="js/aprendizaje.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>

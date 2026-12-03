@@ -20,7 +20,7 @@ async function optimize(dir) {
       const { width, height } = cache.get(asset);
       let optimized = tag.replace(/\s(?:width|height)="[^"]*"/g, '');
       optimized = optimized.replace('<img', '<img width="' + width + '" height="' + height + '"');
-      const hero = /class="[^"]*(?:hero-mascot|detalle-header-img)/.test(tag);
+      const hero = /class="[^"]*(?:hero-mascot|detalle-header-img|senal-hero)/.test(tag);
       if (hero) optimized = optimized.replace(/\s(?:loading|fetchpriority)="[^"]*"/g, '').replace('<img', '<img fetchpriority="high" loading="eager"');
       html = html.replace(tag, () => optimized);
     }

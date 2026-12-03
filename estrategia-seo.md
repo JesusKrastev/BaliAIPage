@@ -56,6 +56,30 @@ Medición móvil antes/después (servidor local, Pixel 7, red simulada ~2,4 Mbps
 | Mini test | 187 KB | 1,08 s | 0 → 0 | ahora barra fija desde el primer scroll |
 | Tema (`intersecciones`) | 437 KB | 1,38 s | **0,138 → 0** | widget flotante tras 500 px |
 
+
+## 1b. Fase 2 — aplicada en esta rama (3 de diciembre de 2026)
+
+Las secciones 2, 4, 5 y 6 describen estos cambios como pendientes; ya están hechos. Todo pasa
+`npm run build`: **33 páginas** en el sitemap (antes 18), todas alcanzables desde la portada.
+
+| Cambio | Archivos |
+| --- | --- |
+| Simulacro gratis de 30 preguntas en 30 minutos (máximo 3 fallos), con cronómetro, temas a repasar, «Hacer otro simulacro» y reto por WhatsApp | `simulacro-examen-teorico-dgt.html` ← `build/generar-simulacro.js`, `data/simulacro.js`, `js/simulacro.js` |
+| Calculadora «¿Estoy preparado?» con el mismo modelo que la app (`CalculateReadinessUseCase`), rellenada con los simulacros hechos en la web y tabla de ejemplos | `estoy-preparado-teorico.html` ← `build/generar-calculadora.js`, `js/preparacion.js`, `js/calculadora.js` |
+| Página para autoescuelas: lo que hace la app, recursos gratis, mensaje para alumnos y enlace listo para pegar en su web | `autoescuelas.html` ← `build/generar-autoescuelas.js` |
+| Índice de señales y 11 páginas de señal (STOP, ceda el paso, entrada prohibida, velocidad máxima, prohibido adelantar, prohibido estacionar, sentido obligatorio, curvas peligrosas, pavimento deslizante, paso de peatones, autovía), cada una con migas, test y fuente | `senales-de-trafico.html`, `senales/*.html` ← `build/generar-senales.js`, `data/senales.js` |
+| Navbar y footer nuevos (Temario, Señales, Test, Simulacro, Autoescuelas) y FAQ de la portada enlazando a las páginas nuevas | `build/plantillas.js`, `build/generar-home.js`, `data/seo.js` |
+| `lastmod` en el sitemap para todo salvo las legales | `build/generar-seo.js` |
+| Font Awesome sustituido por SVG en línea (79 iconos): el temario deja de cargar la hoja y la fuente desde cdnjs | `build/iconos.js`, `data/iconos.js`, `js/iconos.js` |
+| Cada página de tema lleva en línea solo los datos de su tema, no los 82 KB de `data/aprendizaje.js`; el índice carga un resumen | `build/generar-paginas-aprendizaje.js`, `build/generar-seo.js` |
+| `og:image` grande (1200×630) y `summary_large_image` en el índice del temario | `aprendizaje.html` |
+| Meta de Search Console opcional con la variable `GOOGLE_SITE_VERIFICATION` | `data/site.js`, `build/generar-home.js` |
+| **Correcciones del temario**: límite de 100 km/h en convencional con arcén (derogado en 2019: es 90), «Paso de peatones» (señal azul de indicación) estaba entre las de peligro, «Curva peligrosa» era la de curvas peligrosas, autovía con caption «Verde = vía rápida» y bicicletas en autovía (pueden ir por el arcén, con condiciones) | `data/aprendizaje.js` |
+
+Pendiente de revisar a mano en el temario: marcas viales y adelantamientos dicen que la línea
+continua no se cruza «nunca». Comprueba con el Reglamento vigente si hay excepciones que el
+examen pregunte (por ejemplo, al adelantar a ciclistas) antes de dejarlo tan tajante.
+
 ---
 
 ## 2. Auditoría On-Page: cambios pendientes, en orden de impacto

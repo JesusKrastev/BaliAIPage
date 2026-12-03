@@ -57,14 +57,17 @@ for (const file of ['privacidad.html', 'terminos.html', 'eliminar-cuenta.html'])
   fs.writeFileSync(path.join(root, file), legal);
 }
 
-const routes = ['/', '/test-dgt-gratis.html', '/aprendizaje.html', ...bloques.filter(b => b.disponible).map(b => '/aprendizaje/' + b.id + '.html'), '/privacidad.html', '/terminos.html', '/eliminar-cuenta.html'];
-const dated = new Map();
-dated.set('/', require('../data/site').reviewed);
-dated.set('/test-dgt-gratis.html', require('../data/site').reviewed);
+const legales = ['/privacidad.html', '/terminos.html', '/eliminar-cuenta.html'];
+const routes = ['/', '/test-dgt-gratis.html', '/simulacro-examen-teorico-dgt.html', '/estoy-preparado-teorico.html', '/aprendizaje.html', ...bloques.filter(b => b.disponible).map(b => '/aprendizaje/' + b.id + '.html'), '/senales-de-trafico.html', ...require('../data/senales').map(x => '/senales/' + x.slug + '.html'), '/autoescuelas.html', ...legales];
+// lastmod solo donde la fecha es cierta: el contenido revisado en data/site.js (reviewed). Las legales
+// llevan su propia fecha de actualización en el texto y no se tocan al regenerar.
+const dated = new Map(routes.filter(r => !legales.includes(r)).map(r => [r, require('../data/site').reviewed]));
 fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + routes.map(route => '  <url><loc>' + site + route + '</loc>' + (dated.has(route) ? '<lastmod>' + dated.get(route) + '</lastmod>' : '') + '</url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + site + '/sitemap.xml\n');
 
 // Publicar solo HTML y recursos, sin scripts de build, skills ni archivos internos.
+const iconos = require('./iconos');
+console.log('Iconos del temario para el navegador: ' + iconos.escribirRuntime() + '.');
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 for (const file of [...new Set(routes.map(r => r === '/' ? 'index.html' : r.slice(1))), 'styles.css', 'home.css', 'robots.txt', 'sitemap.xml']) {
@@ -77,10 +80,13 @@ for (const file of [...new Set(routes.map(r => r === '/' ? 'index.html' : r.slic
     html = html.replace('</head>', () => fonts + '\n</head>');
     html = html.replace(/<a href="#" class="footer-link">(?:Instagram|Twitter \/ X)<\/a>/g, '');
     html = html.replace(/(?:index\.html)?#opiniones/g, 'index.html#juegos');
+    html = iconos.enLinea(html, file);
     fs.writeFileSync(destination, html);
   } else fs.copyFileSync(path.join(root, file), destination);
 }
 for (const dir of ['img', 'js']) fs.cpSync(path.join(root, dir), path.join(dist, dir), { recursive: true });
 fs.mkdirSync(path.join(dist, 'data'), { recursive: true });
-fs.copyFileSync(path.join(root, 'data/aprendizaje.js'), path.join(dist, 'data/aprendizaje.js'));
+// El índice del temario solo necesita lo que pintan las tarjetas, no el contenido de cada tema.
+const indice = bloques.map(b => ({ id: b.id, titulo: b.titulo, resumenCorto: b.resumenCorto, icono: b.icono, color: b.color, disponible: b.disponible }));
+fs.writeFileSync(path.join(dist, 'data/aprendizaje-indice.js'), '// Generado por build/generar-seo.js a partir de data/aprendizaje.js.\nwindow.APRENDIZAJE_BLOQUES = ' + json(indice) + ';\n');
 console.log('SEO: FAQ, enlaces estáticos, sitemap y publicación en dist preparados.');

@@ -18,8 +18,13 @@ si la web promete algo que la app no hace, se corrige la web.**
 - **Generadas — no editar a mano:**
   - `index.html` (`build/generar-home.js`)
   - `test-dgt-gratis.html` (`build/generar-test.js`)
+  - `simulacro-examen-teorico-dgt.html` (`build/generar-simulacro.js`), `estoy-preparado-teorico.html`
+    (`build/generar-calculadora.js`) y `autoescuelas.html` (`build/generar-autoescuelas.js`)
+  - `senales-de-trafico.html` y `senales/*.html` (`build/generar-senales.js`, que sale de `data/senales.js`)
+  - `js/iconos.js` (`build/iconos.js`) y `data/iconos.js` (`build/extraer-iconos.js`)
   - `aprendizaje/*.html`, que sale de `data/aprendizaje.js`
-  - `sitemap.xml` y `robots.txt` (`build/generar-seo.js`). Una página nueva entra sola en el sitemap.
+  - `sitemap.xml` y `robots.txt` (`build/generar-seo.js`). Los temas y las señales entran solos en el
+    sitemap; una página suelta nueva hay que añadirla a `routes` en `build/generar-seo.js`.
 - `dist/`: la salida publicada. Está ignorada por git y se regenera en cada build.
 - Cada carpeta con código (`build/`, `data/`, `js/`) tiene un `README.md` con su contrato.
 
@@ -42,3 +47,9 @@ python -m http.server 8899 -d dist   # servidor local con lo que se publica
   actualízala en todos. Cada botón lleva su `utm_campaign` (`site.playLink`): no enlaces a la ficha sin etiquetar.
 - No publiques cifras ni promesas que no puedas verificar en el repo de la app.
 - No declares en las legales ninguna herramienta que la app no tenga integrada todavía.
+- Search Console: el token de verificación va en la variable de entorno `GOOGLE_SITE_VERIFICATION`
+  (en Vercel), no en el código.
+- La calculadora (`js/preparacion.js`) copia el modelo de `CalculateReadinessUseCase` de la app.
+  Si la app lo cambia, cámbialo aquí.
+- En `data/senales.js` solo entran señales con el significado contrastado con el Reglamento
+  General de Circulación. Si no estás seguro de un código, déjalo vacío.

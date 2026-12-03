@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "prebuild": "node build/comprimir-ilustraciones.js && node build/preparar-recursos-app.js",
-    "build": "node build/generar-home.js && node build/generar-test.js && node build/generar-paginas-aprendizaje.js && node build/generar-seo.js && node build/optimizar-html.js && node build/verificar-seo.js",
+    "build": "node build/generar-home.js && node build/generar-test.js && node build/generar-simulacro.js && node build/generar-calculadora.js && node build/generar-autoescuelas.js && node build/generar-senales.js && node build/generar-paginas-aprendizaje.js && node build/generar-seo.js && node build/optimizar-html.js && node build/verificar-seo.js",
     "seo:check": "node build/verificar-seo.js"
   },
   "dependencies": {

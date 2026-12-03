@@ -22,28 +22,44 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
 
 1. `generar-home.js` → `index.html`
 2. `generar-test.js` → `test-dgt-gratis.html`
-3. `generar-paginas-aprendizaje.js` → `aprendizaje/<id>.html` (`META`, `metaPara`, `paginaHtml`)
-4. `generar-seo.js` → escribe `sitemap.xml` y `robots.txt` y copia la publicación a `dist/`.
+3. `generar-simulacro.js` → `simulacro-examen-teorico-dgt.html` (30 preguntas de `data/simulacro.js`
+   en el HTML, el banco entero en `#sim-datos` para `js/simulacro.js`)
+4. `generar-calculadora.js` → `estoy-preparado-teorico.html` (la tabla de ejemplos se calcula con
+   `js/preparacion.js`, el mismo código que usa la calculadora)
+5. `generar-autoescuelas.js` → `autoescuelas.html`
+6. `generar-senales.js` → `senales-de-trafico.html` y `senales/<slug>.html` (`data/senales.js`)
+7. `generar-paginas-aprendizaje.js` → `aprendizaje/<id>.html` (`META`, `metaPara`, `paginaHtml`).
+   Cada página lleva en línea solo los datos de su tema (`window.APRENDIZAJE_BLOQUES = [bloque]`).
+8. `generar-seo.js` → escribe `sitemap.xml` y `robots.txt` y copia la publicación a `dist/`.
    Antes reescribe estas páginas:
    - `index.html`: `<title>`, las metas `description`/`og:*`/`twitter:*`, el JSON-LD
      `MobileApplication`, `<h4>` → `<h3>`, y la FAQ.
    - `aprendizaje.html`: navbar, footer, CTA, `#bloquesGrid`, y el texto «Aprendizaje — Bali AI»
      pasa a ser el título SEO.
    - `privacidad.html`, `terminos.html` y `eliminar-cuenta.html`: navbar y footer.
-5. `optimizar-html.js` → añade `width`/`height` a cada `<img>` de `dist/**/*.html` y fuerza
-   `fetchpriority="high" loading="eager"` en `.hero-mascot` y `.detalle-header-img`
-6. `verificar-seo.js` → comprueba `dist/` (también como `npm run seo:check`)
+9. `optimizar-html.js` → añade `width`/`height` a cada `<img>` de `dist/**/*.html` y fuerza
+   `fetchpriority="high" loading="eager"` en `.hero-mascot`, `.detalle-header-img` y `.senal-hero`
+10. `verificar-seo.js` → comprueba `dist/` (también como `npm run seo:check`)
 
 Módulos compartidos:
 
-- `plantillas.js`: `{ navbarHtml(activo), footerHtml(), ctaHtml(), playHref(campaign), PLAY_ICON, APPLE_ICON }`.
-  `playHref` es `site.playLink` escapado para un atributo HTML. Los iconos
-  de tienda son SVG propios porque la portada no carga Font Awesome. El CTA incluye el botón de
-  App Store como «Muy pronto» (un `<span>`, no un enlace).
+- `plantillas.js`: `{ paginaBase(o), migas(items, pre), navbarHtml(activo), footerHtml(), ctaHtml(),
+  playHref(campaign), iosAttrs(href, texto), AVISO_IPHONE, MAILTO_AUTOESCUELA, PLAY_ICON, APPLE_ICON }`.
+  `playHref` es `site.playLink` escapado para un atributo HTML. `paginaBase` monta el documento
+  completo de las páginas nuevas (head, Open Graph, JSON-LD, navbar, CTA, footer, scripts) y
+  `migas` devuelve las migas de pan visibles y su `BreadcrumbList`. `iosAttrs` añade
+  `data-ios-href`/`data-ios-text`: en iPhone, `js/nav.js` cambia ese botón de Google Play por otro
+  destino. El CTA incluye el botón de App Store como «Muy pronto» (un `<span>`, no un enlace).
+- `iconos.js`: `{ enLinea(html, archivo), escribirRuntime(), svg(nombre, extra) }`. Sustituye
+  Font Awesome por SVG en línea con los trazados de `data/iconos.js`: `generar-seo.js` llama a
+  `enLinea` con cada HTML publicado y a `escribirRuntime` para generar `js/iconos.js`.
 
 Otros:
 
 - `verificar-interfaz.js`: QA con Playwright. No forma parte de ningún script de npm.
+- `extraer-iconos.js`: regenera `data/iconos.js` desde el paquete `@fortawesome/fontawesome-free`
+  descargado aparte (instrucciones en el propio archivo). Ejecútalo al usar un icono nuevo:
+  la build falla si un `fa-*` no tiene trazado.
 
 ## Invariants
 
@@ -53,8 +69,14 @@ Otros:
   `<!-- SEO:<name>:start --> … <!-- SEO:<name>:end -->` (`schema`, `content`) y
   conserva las URLs publicadas.
 - `generar-seo.js` publica en `dist/` solo las rutas del sitemap, `styles.css`, `home.css`, `robots.txt`,
-  `sitemap.xml`, `img/`, `js/` y `data/aprendizaje.js`. Ese es el único archivo de `data/` que
-  carga el navegador.
+  `sitemap.xml`, `img/`, `js/` y `data/aprendizaje-indice.js`, que genera con los campos de las
+  tarjetas del índice del temario. Es el único archivo de `data/` que carga el navegador.
+- El sitemap pone `lastmod` = `site.reviewed` en todas las rutas salvo las legales.
+- `iconos.enLinea` lanza un error si queda un `<i class="… fa-…">` que no sabe convertir o si un
+  icono no está en `data/iconos.js`.
+- `generar-senales.js` lanza un error si una señal no tiene imagen, apunta a un tema que no existe
+  o enlaza una relacionada que no existe. `generar-calculadora.js` lo lanza si el modelo deja de
+  dar «todavía no» al caso que comenta el texto bajo la tabla de ejemplos.
 - `verificar-seo.js` exige, entre otras cosas:
   - sin URLs repetidas en el sitemap;
   - un solo `<h1>` por página;
@@ -73,11 +95,14 @@ Otros:
 
 ## Side Effects
 
-- Escriben en la raíz `index.html`, `test-dgt-gratis.html`, `aprendizaje.html`, `sitemap.xml`,
-  `robots.txt` y `aprendizaje/*.html`.
+- Escriben en la raíz `index.html`, `test-dgt-gratis.html`, `simulacro-examen-teorico-dgt.html`,
+  `estoy-preparado-teorico.html`, `autoescuelas.html`, `senales-de-trafico.html`, `aprendizaje.html`,
+  `sitemap.xml`, `robots.txt`, `senales/*.html`, `aprendizaje/*.html` y `js/iconos.js`.
 - `generar-seo.js` crea `dist/` y copia allí los archivos. En el HTML publicado sustituye
-  `https://baliai.es` por `site.url`, inyecta el preload de `nunito-latin.woff2`, quita los
-  enlaces vacíos a Instagram y Twitter / X y cambia `#opiniones` por `index.html#juegos`.
+  `https://baliai.es` por `site.url`, inyecta el preload de `nunito-latin.woff2` y
+  `nunito-sans-latin.woff2`, quita los enlaces vacíos a Instagram y Twitter / X, cambia
+  `#opiniones` por `index.html#juegos`, convierte los iconos a SVG en línea y quita la hoja de
+  Font Awesome.
 - `optimizar-html.js` reescribe en el sitio los HTML de `dist/`.
 - `comprimir-ilustraciones.js` **borra** cada `.png` de `img/aprendizaje/` después de
   convertirlo.
