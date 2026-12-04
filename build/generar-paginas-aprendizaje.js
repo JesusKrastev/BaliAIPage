@@ -211,7 +211,7 @@ function paginaHtml(bloque, todos) {
 '  <section class="aprendizaje-detalle">\n' +
 '    <div class="container">\n' +
 '      <nav class="breadcrumb" aria-label="Ruta de navegación">\n' +
-'        <a href="../index.html">Inicio</a><span>/</span>\n' +
+'        <a href="/">Inicio</a><span>/</span>\n' +
 '        <a href="../aprendizaje.html">Temario</a><span>/</span>\n' +
 '        <span aria-current="page">' + esc(bloque.titulo) + '</span>\n' +
 '      </nav>\n' +

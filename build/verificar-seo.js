@@ -17,6 +17,8 @@ for (const url of urls) {
   pageLinks.set(url, []);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, file + ': debe tener un H1');
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), file + ': canonical');
+  // La portada se enlaza como «/». Un enlace a index.html reparte sus visitas y sus señales entre dos URL.
+  assert.ok(!/\bhref="(?:\.\.\/)*index\.html/.test(html), file + ': enlace a index.html en vez de a /');
   assert.ok(/<meta name="description"\s+content="[^"]+"/.test(html), file + ': descripción');
   const title = html.match(/<title>([^<]+)<\/title>/)[1];
   assert.ok(!titles.has(title), file + ': título duplicado');

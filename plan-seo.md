@@ -117,6 +117,9 @@ recuperación de puntos, cita previa, renovar el carnet y comprar una baliza V16
 - Migas visibles y `BreadcrumbList` en todas las páginas interiores, el hub incluido.
   `build/verificar-seo.js` comprueba que coinciden. La segunda miga de los temas es «Temario», como
   en el menú.
+- La portada se enlaza siempre como `/` (logo, «Inicio», «Descargar» y pie), nunca como `index.html`.
+  En Vercel, `/index.html` salía como página aparte (7 visitantes en una semana, frente a 24 de `/`)
+  y era la URL no canónica. `build/verificar-seo.js` falla si vuelve un enlace a `index.html`.
 - La portada enlaza a los 12 temas. Navbar y footer llevan Temario, Señales, Test, Simulacro y
   Autoescuelas.
 - Fuera la cifra sin verificar «+1.000 conductores ya han aprobado · 95,2 % de aprobados».
@@ -279,6 +282,28 @@ Indicadores, por orden de importancia:
 
 Revísalo cada mes. En una web nueva, el SEO tarda meses en notarse y nadie puede garantizar
 posiciones.
+
+### Punto de partida
+
+Vercel Web Analytics, producción, los 7 días anteriores al 4 de diciembre de 2026. Es la web de `main`,
+sin los cambios de este plan:
+
+| Dato | Valor |
+|---|---|
+| Visitantes / páginas vistas | 45 / 80 |
+| Desde buscadores | 16: google.com 14, app de Google en Android 1, Bing 1 |
+| Países | España 56 %, EE. UU. 42 %, Colombia 2 % |
+| Dispositivo | móvil 50 %, escritorio 47 %, tableta 3 % |
+| Páginas (visitantes) | `/` 24, privacidad 14, eliminar cuenta 7, `/index.html` 7, temario 3, mini test 3, señales verticales 2 |
+
+- EE. UU. (42 %) y Linux (19 %) apuntan a robots y herramientas, no a alumnos: los visitantes reales
+  rondan los 25.
+- Las legales llegan desde la ficha de Play y la app, no desde Google. Las 7 visitas a eliminar
+  cuenta pueden ser bajas tras el paywall: compáralo con las bajas de la app.
+- El rebote (58 %) no sirve aquí: quien pulsa el botón de Play cuenta como rebote.
+
+A las 4-8 semanas de publicar, compara visitantes desde España, visitas desde buscadores y páginas de
+entrada.
 
 ## 8. Datos estructurados
 

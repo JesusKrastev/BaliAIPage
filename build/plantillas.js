@@ -25,7 +25,7 @@ function navbarHtml(activo) {
   return '' +
     '<nav class="navbar" id="navbar">\n' +
     '    <div class="container">\n' +
-    '      <a class="nav-brand" href="../index.html">\n' +
+    '      <a class="nav-brand" href="/">\n' +
     '        <img src="../img/bali.webp" alt="Bali AI">\n' +
     '        Bali<span>AI</span>\n' +
     '      </a>\n' +
@@ -35,7 +35,7 @@ function navbarHtml(activo) {
     '        <li><a href="../test-dgt-gratis.html"' + clase('test') + '>Test gratis</a></li>\n' +
     '        <li><a href="../simulacro-examen-teorico-dgt.html"' + clase('simulacro') + '>Simulacro</a></li>\n' +
     '        <li><a href="../autoescuelas.html"' + clase('autoescuelas') + '>Autoescuelas</a></li>\n' +
-    '        <li><a href="../index.html#descargar" class="btn-cta">Descargar</a></li>\n' +
+    '        <li><a href="/#descargar" class="btn-cta">Descargar</a></li>\n' +
     '      </ul>\n' +
     '      <button class="hamburger" id="hamburger" aria-label="Menú">\n' +
     '        <span></span><span></span><span></span>\n' +
@@ -58,10 +58,10 @@ function footerHtml() {
     '        </div>\n' +
     '        <div>\n' +
     '          <div class="footer-title">App</div>\n' +
-    '          <a href="../index.html#funciones" class="footer-link">Funciones</a>\n' +
-    '          <a href="../index.html#como-funciona" class="footer-link">Cómo funciona</a>\n' +
+    '          <a href="/#funciones" class="footer-link">Funciones</a>\n' +
+    '          <a href="/#como-funciona" class="footer-link">Cómo funciona</a>\n' +
     '          <a href="../autoescuelas.html" class="footer-link">Para autoescuelas</a>\n' +
-    '          <a href="../index.html#descargar" class="footer-link">Descargar</a>\n' +
+    '          <a href="/#descargar" class="footer-link">Descargar</a>\n' +
     '        </div>\n' +
     '        <div>\n' +
     '          <div class="footer-title">Practica gratis</div>\n' +
@@ -158,7 +158,7 @@ function paginaBase(o) {
 /* Migas de pan visibles + su BreadcrumbList. items: [[nombre, ruta], ...]; el último es la página actual. */
 function migas(items, pre) {
   var html = '<nav class="breadcrumb" aria-label="Ruta de navegación">' + items.map(function (it, i) {
-    return i === items.length - 1 ? '<span aria-current="page">' + it[0] + '</span>' : '<a href="' + (pre || '') + (it[1] === '/' ? 'index.html' : it[1].slice(1)) + '">' + it[0] + '</a><span>/</span>';
+    return i === items.length - 1 ? '<span aria-current="page">' + it[0] + '</span>' : '<a href="' + (it[1] === '/' ? '/' : (pre || '') + it[1].slice(1)) + '">' + it[0] + '</a><span>/</span>';
   }).join('') + '</nav>';
   var ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(function (it, i) { return { '@type': 'ListItem', position: i + 1, name: it[0], item: site.url + it[1] }; }) };
   return { html: html, ld: ld };

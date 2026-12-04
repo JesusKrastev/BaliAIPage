@@ -97,7 +97,7 @@ for (const file of [...new Set(routes.map(r => r === '/' ? 'index.html' : r.slic
     const confeti = /class="(?:inicio|cabecera-pagina|detalle-header)"/.test(html) ? '\n<link rel="preload" href="' + pre + 'img/confeti.svg" as="image" type="image/svg+xml" fetchpriority="high">' : '';
     html = html.replace('</head>', () => fonts + confeti + '\n</head>');
     html = html.replace(/<a href="#" class="footer-link">(?:Instagram|Twitter \/ X)<\/a>/g, '');
-    html = html.replace(/(?:index\.html)?#opiniones/g, 'index.html#juegos');
+    html = html.replace(/(?:(?:\.\.\/)*index\.html)?#opiniones/g, '/#juegos');
     html = iconos.enLinea(html, file);
     fs.writeFileSync(destination, html);
   } else fs.copyFileSync(path.join(root, file), destination);

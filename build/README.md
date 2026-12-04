@@ -69,6 +69,8 @@ Otros:
 
 - `plantillas.js` genera rutas con `../` para páginas que están a un nivel de profundidad. Para
   las páginas de la raíz, `generar-home.js`, `generar-test.js` y `generar-seo.js` quitan ese `../`.
+  Los enlaces a la portada son la excepción: van siempre a `/` o `/#sección`, nunca a `index.html`,
+  y valen en cualquier nivel.
 - `generar-seo.js` debe ir después de los generadores de contenido. Sustituye las regiones
   `<!-- SEO:<name>:start --> … <!-- SEO:<name>:end -->` (`schema`, `content`) y
   conserva las URLs publicadas.
@@ -88,6 +90,7 @@ Otros:
   - sin URLs repetidas en el sitemap;
   - un solo `<h1>` por página;
   - canonical igual a la URL;
+  - ningún enlace a `index.html`: la portada se enlaza como `/`;
   - meta description presente y títulos sin repetir;
   - JSON-LD válido;
   - todos los `href`/`src` internos y anclas existen;
@@ -110,7 +113,7 @@ Otros:
   `https://baliai.es` por `site.url`, inyecta el preload de `nunito-latin.woff2` y
   `nunito-sans-latin.woff2` (y el de `img/confeti.svg` en las páginas con cabecera de confeti, que
   es su elemento LCP), quita los enlaces vacíos a Instagram y Twitter / X, cambia
-  `#opiniones` por `index.html#juegos`, convierte los iconos a SVG en línea y quita la hoja de
+  `#opiniones` por `/#juegos`, convierte los iconos a SVG en línea y quita la hoja de
   Font Awesome.
 - `optimizar-html.js` reescribe en el sitio los HTML de `dist/` y escribe las copias `-<ancho>w.webp`
   junto a cada imagen de `dist/img/`. Solo rehace las que faltan o son más viejas que la imagen del repo.
