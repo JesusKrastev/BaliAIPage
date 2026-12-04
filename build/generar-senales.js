@@ -20,7 +20,7 @@ for (const s of senales) {
 }
 
 const etiqueta = s => s.nombre + (s.codigo ? ' (' + s.codigo + ')' : '');
-const tarjeta = (s, pre) => `<li><a class="senal-tarjeta" href="${pre}senales/${s.slug}.html"><img src="${pre}${IMG}${s.imagen}" alt="" loading="lazy"><span class="senal-tarjeta-nombre">${esc(etiqueta(s))}</span><span class="senal-tarjeta-texto">${esc(s.resumen)}</span></a></li>`;
+const tarjeta = (s, pre) => `<li><a class="senal-tarjeta" href="${pre}senales/${s.slug}.html"><img class="senal-tarjeta-img" src="${pre}${IMG}${s.imagen}" alt="" loading="lazy"><span class="senal-tarjeta-nombre">${esc(etiqueta(s))}</span><span class="senal-tarjeta-texto">${esc(s.resumen)}</span></a></li>`;
 
 // ---------- Una página por señal ----------
 for (const s of senales) {
@@ -39,12 +39,12 @@ for (const s of senales) {
 <section><h2>${esc(s.extra.titulo)}</h2>${extra}</section>
 <section class="senal-test"><h2>Pon a prueba lo que sabes</h2><p class="senal-test-q">${esc(q.enunciado)}</p><ol class="senal-test-opciones" type="a">${q.opciones.map(o => `<li>${esc(o)}</li>`).join('')}</ol><details class="practice-explanation"><summary>Ver la respuesta</summary><p><strong>Respuesta: ${esc(q.opciones[q.correcta])}.</strong> ${esc(q.explicacion)}</p></details><p class="practice-faq-links"><a class="text-link" href="../aprendizaje/${t.id}.html">Tema: ${esc(t.titulo)} →</a> <a class="text-link" href="../simulacro-examen-teorico-dgt.html">Simulacro de 30 preguntas →</a></p></section>
 <section><h2>Señales relacionadas</h2><ul class="senal-grid-paginas">${s.relacionadas.map(r => tarjeta(porSlug.get(r), '../')).join('')}</ul><p><a class="text-link" href="../senales-de-trafico.html">Ver todas las señales →</a></p></section>
-<p class="senal-fuente">Fuente: <a href="${FUENTE}" target="_blank" rel="noopener">Reglamento General de Circulación (Real Decreto 1428/2003)</a>. Revisado el ${site.reviewed.split('-').reverse().join('/')}. Bali AI no está afiliada a la DGT: ante cualquier duda, manda la normativa vigente.</p>
+<p class="senal-fuente">Fuente: <a href="${FUENTE}" target="_blank" rel="noopener">Reglamento General de Circulación (Real Decreto 1428/2003)</a>. Revisado el <time datetime="${s.revisado}">${s.revisado.split('-').reverse().join('/')}</time>. Bali AI no está afiliada a la DGT: ante cualquier duda, manda la normativa vigente.</p>
 </div></div>`;
   const html = T.paginaBase({
     ruta, title: s.titulo, description: s.descripcion, ogType: 'article', activo: 'senales', bodyClass: 'con-barra-descarga',
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Article', headline: etiqueta(s) + ': qué significa y qué hacer', description: s.descripcion, image: site.url + '/' + IMG + s.imagen, inLanguage: 'es-ES', dateModified: site.reviewed, mainEntityOfPage: site.url + ruta, author: { '@id': site.url + '/#organization' }, publisher: { '@id': site.url + '/#organization' }, isPartOf: { '@id': site.url + '/#website' } },
+      { '@context': 'https://schema.org', '@type': 'Article', headline: etiqueta(s) + ': qué significa y qué hacer', description: s.descripcion, image: site.url + '/' + IMG + s.imagen, inLanguage: 'es-ES', dateModified: s.revisado, mainEntityOfPage: site.url + ruta, author: { '@id': site.url + '/#organization' }, publisher: { '@id': site.url + '/#organization' }, isPartOf: { '@id': site.url + '/#website' } },
       migas.ld
     ],
     main,

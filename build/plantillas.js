@@ -147,7 +147,7 @@ function paginaBase(o) {
     '<meta property="og:type" content="' + (o.ogType || 'website') + '"><meta property="og:url" content="' + url + '"><meta property="og:site_name" content="Bali AI"><meta property="og:locale" content="es_ES">\n' +
     '<meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(o.description) + '"><meta property="og:image" content="' + ogImage + '">\n' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(o.title) + '"><meta name="twitter:description" content="' + esc(o.description) + '"><meta name="twitter:image" content="' + ogImage + '">\n' +
-    '<link rel="icon" href="' + pre + 'img/bali.png"><link rel="apple-touch-icon" href="' + pre + 'img/bali.png"><link rel="stylesheet" href="' + pre + 'styles.css">\n' +
+    '<link rel="icon" type="image/png" sizes="48x48" href="' + pre + 'img/favicon-48.png"><link rel="apple-touch-icon" href="' + pre + 'img/apple-touch-icon.png"><link rel="stylesheet" href="' + pre + 'styles.css">\n' +
     ld + '\n</head>\n<body' + (o.bodyClass ? ' class="' + o.bodyClass + '"' : '') + '>\n' +
     '<a class="skip-link" href="#contenido">Ir al contenido</a>\n' + fix(navbarHtml(o.activo)) + '\n' +
     '<main id="contenido">\n' + o.main + '\n' + fix(ctaHtml()) + '\n</main>\n' + fix(footerHtml()) + '\n' + (o.barra || '') +

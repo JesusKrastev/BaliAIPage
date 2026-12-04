@@ -2,9 +2,10 @@
 // propia en img/aprendizaje/senales/ y con el significado contrastado con el Reglamento General de
 // Circulación (RD 1428/2003). El código solo se pone cuando está comprobado: si dudas, déjalo vacío.
 // Cada señal enlaza su tema del temario (tema) y otras señales (relacionadas, por slug).
+// `revisado` es la fecha de la última revisión de esa señal: sale en la página, en dateModified y en el sitemap.
 module.exports = [
   {
-    slug: 'stop', codigo: 'R-2', nombre: 'Señal de STOP', tipo: 'Prioridad', imagen: 'senal-stop.png',
+    slug: 'stop', revisado: '2026-12-03', codigo: 'R-2', nombre: 'Señal de STOP', tipo: 'Prioridad', imagen: 'senal-stop.png',
     titulo: 'Señal de STOP (R-2): qué significa y qué hacer | Bali AI',
     descripcion: 'La señal de STOP obliga a detenerte por completo, aunque no venga nadie, y a ceder el paso. Qué hacer, errores típicos y una pregunta de test.',
     resumen: 'Para del todo, siempre, y cede el paso.',
@@ -17,7 +18,7 @@ module.exports = [
     pregunta: { enunciado: 'Llegas a una señal de STOP y no se acerca ningún vehículo. ¿Qué debes hacer?', opciones: ['Seguir sin detenerme, porque no viene nadie', 'Detenerme por completo y después continuar', 'Reducir mucho la velocidad y pasar'], correcta: 1, explicacion: 'El STOP obliga a detenerse siempre, venga o no venga alguien. Reducir la velocidad sin llegar a parar no cumple la señal.' }
   },
   {
-    slug: 'ceda-el-paso', codigo: 'R-1', nombre: 'Señal de ceda el paso', tipo: 'Prioridad', imagen: 'senal-ceda-el-paso.png',
+    slug: 'ceda-el-paso', revisado: '2026-12-03', codigo: 'R-1', nombre: 'Señal de ceda el paso', tipo: 'Prioridad', imagen: 'senal-ceda-el-paso.png',
     titulo: 'Señal de ceda el paso (R-1): qué significa | Bali AI',
     descripcion: 'La señal de ceda el paso te obliga a dejar pasar a quien circula por la vía a la que llegas, pero solo a parar si viene alguien. Errores típicos y test.',
     resumen: 'Deja pasar; para solo si viene alguien.',
@@ -30,7 +31,7 @@ module.exports = [
     pregunta: { enunciado: 'Ante una señal de ceda el paso, sin ningún vehículo a la vista, ¿estás obligado a detenerte?', opciones: ['Sí, siempre', 'No: si no viene nadie, puedo continuar', 'Solo si es de noche'], correcta: 1, explicacion: 'Ceda el paso obliga a dejar pasar a los demás, no a parar. Si nadie se acerca, puedes continuar con precaución.' }
   },
   {
-    slug: 'entrada-prohibida', codigo: 'R-101', nombre: 'Señal de entrada prohibida', tipo: 'Prohibición', imagen: 'senal-entrada-prohibida.png',
+    slug: 'entrada-prohibida', revisado: '2026-12-03', codigo: 'R-101', nombre: 'Señal de entrada prohibida', tipo: 'Prohibición', imagen: 'senal-entrada-prohibida.png',
     titulo: 'Señal de entrada prohibida (R-101): qué significa | Bali AI',
     descripcion: 'La señal de entrada prohibida impide el acceso a toda clase de vehículos. Cómo distinguirla de la de circulación prohibida y una pregunta de test.',
     resumen: 'Ningún vehículo puede entrar por ahí.',
@@ -43,7 +44,7 @@ module.exports = [
     pregunta: { enunciado: '¿A quién prohíbe el acceso la señal de entrada prohibida?', opciones: ['Solo a camiones y autobuses', 'A toda clase de vehículos', 'Solo a motocicletas'], correcta: 1, explicacion: 'La señal de entrada prohibida impide el acceso a toda clase de vehículos. Solo un panel complementario puede hacer excepciones.' }
   },
   {
-    slug: 'velocidad-maxima', codigo: 'R-301', nombre: 'Señal de velocidad máxima', tipo: 'Prohibición', imagen: 'senal-velocidad-maxima-90.png',
+    slug: 'velocidad-maxima', revisado: '2026-12-03', codigo: 'R-301', nombre: 'Señal de velocidad máxima', tipo: 'Prohibición', imagen: 'senal-velocidad-maxima-90.png',
     titulo: 'Señal de velocidad máxima (R-301): hasta dónde rige | Bali AI',
     descripcion: 'La señal de velocidad máxima prohíbe superar la cifra que marca. Hasta dónde rige, la excepción con señales de peligro y los límites genéricos.',
     resumen: 'No superes esa velocidad hasta que otra señal la cambie.',
@@ -56,7 +57,7 @@ module.exports = [
     pregunta: { enunciado: 'Una señal de 60 está en el mismo poste que una de curvas peligrosas. ¿Hasta dónde dura el límite?', opciones: ['Hasta la próxima señal de fin de prohibiciones', 'Hasta que terminan las curvas peligrosas', 'Hasta la siguiente población'], correcta: 1, explicacion: 'Cuando el límite acompaña a una señal de peligro, rige mientras dura ese peligro: al acabar las curvas, termina la limitación.' }
   },
   {
-    slug: 'prohibido-adelantar', codigo: 'R-305', nombre: 'Señal de prohibido adelantar', tipo: 'Prohibición', imagen: 'senal-prohibido-adelantar.png',
+    slug: 'prohibido-adelantar', revisado: '2026-12-03', codigo: 'R-305', nombre: 'Señal de prohibido adelantar', tipo: 'Prohibición', imagen: 'senal-prohibido-adelantar.png',
     titulo: 'Señal de prohibido adelantar (R-305): qué significa | Bali AI',
     descripcion: 'La señal de adelantamiento prohibido impide adelantar a otros vehículos de motor desde ese punto. Hasta dónde dura, sitios sin señal y test.',
     resumen: 'No adelantes a vehículos de motor desde aquí.',
@@ -69,7 +70,7 @@ module.exports = [
     pregunta: { enunciado: '¿Qué indica esta señal?', opciones: ['Prohibido adelantar a otros vehículos de motor', 'Calzada con dos carriles por sentido', 'Prohibida la circulación de turismos'], correcta: 0, explicacion: 'Es la señal de adelantamiento prohibido: desde ese punto no puedes adelantar a los vehículos de motor que circulan por la calzada.' }
   },
   {
-    slug: 'prohibido-estacionar', codigo: 'R-308', nombre: 'Señal de prohibido estacionar', tipo: 'Prohibición', imagen: 'senal-prohibido-estacionar.png',
+    slug: 'prohibido-estacionar', revisado: '2026-12-03', codigo: 'R-308', nombre: 'Señal de prohibido estacionar', tipo: 'Prohibición', imagen: 'senal-prohibido-estacionar.png',
     titulo: 'Señal de prohibido estacionar (R-308): ¿puedo parar? | Bali AI',
     descripcion: 'La señal de estacionamiento prohibido no impide parar un momento. Diferencia entre parar y estacionar, la señal con aspa y una pregunta de test.',
     resumen: 'Puedes parar un momento, pero no estacionar.',
@@ -82,7 +83,7 @@ module.exports = [
     pregunta: { enunciado: 'Con esta señal, ¿puedes parar un momento para que baje un pasajero?', opciones: ['Sí: prohíbe estacionar, no parar', 'No: prohíbe parar y estacionar', 'Solo con las luces de emergencia puestas'], correcta: 0, explicacion: 'La señal de estacionamiento prohibido permite la parada. La que prohíbe también parar es la que lleva un aspa roja.' }
   },
   {
-    slug: 'sentido-obligatorio', codigo: 'R-400', nombre: 'Señal de sentido obligatorio', tipo: 'Obligación', imagen: 'senal-sentido-obligatorio.png',
+    slug: 'sentido-obligatorio', revisado: '2026-12-03', codigo: 'R-400', nombre: 'Señal de sentido obligatorio', tipo: 'Obligación', imagen: 'senal-sentido-obligatorio.png',
     titulo: 'Señal de sentido obligatorio (R-400): qué significa | Bali AI',
     descripcion: 'La señal de sentido obligatorio te obliga a seguir la dirección de la flecha. Cómo distinguirla de las señales de indicación y una pregunta de test.',
     resumen: 'Solo puedes ir hacia donde apunta la flecha.',
@@ -95,7 +96,7 @@ module.exports = [
     pregunta: { enunciado: '¿Qué tipo de señal es un círculo azul con una flecha blanca?', opciones: ['De obligación', 'De indicación', 'De advertencia de peligro'], correcta: 0, explicacion: 'Las señales redondas de fondo azul son de obligación: mandan hacer algo concreto, en este caso seguir la flecha.' }
   },
   {
-    slug: 'curvas-peligrosas', codigo: '', nombre: 'Señal de curvas peligrosas', tipo: 'Peligro', imagen: 'senal-curva-peligrosa.png',
+    slug: 'curvas-peligrosas', revisado: '2026-12-03', codigo: '', nombre: 'Señal de curvas peligrosas', tipo: 'Peligro', imagen: 'senal-curva-peligrosa.png',
     titulo: 'Señal de curvas peligrosas: qué hacer al verla | Bali AI',
     descripcion: 'La señal de curvas peligrosas avisa de varias curvas seguidas. Cuándo reducir la velocidad, por qué no adelantar y una pregunta de test.',
     resumen: 'Se acercan varias curvas: reduce antes.',
@@ -108,7 +109,7 @@ module.exports = [
     pregunta: { enunciado: '¿Cuándo debes reducir la velocidad ante esta señal?', opciones: ['Antes de entrar en la primera curva', 'Dentro de cada curva', 'Solo si viene un vehículo de frente'], correcta: 0, explicacion: 'La velocidad se ajusta antes de la curva. Frenar dentro de ella es cuando más fácil resulta perder el control.' }
   },
   {
-    slug: 'pavimento-deslizante', codigo: 'P-19', nombre: 'Señal de pavimento deslizante', tipo: 'Peligro', imagen: 'senal-pavimento-deslizante.png',
+    slug: 'pavimento-deslizante', revisado: '2026-12-03', codigo: 'P-19', nombre: 'Señal de pavimento deslizante', tipo: 'Peligro', imagen: 'senal-pavimento-deslizante.png',
     titulo: 'Señal de pavimento deslizante (P-19): qué hacer | Bali AI',
     descripcion: 'La señal de pavimento deslizante avisa de un tramo donde el coche puede derrapar. Cómo conducir en él, sobre todo con lluvia, y una pregunta de test.',
     resumen: 'El suelo puede resbalar: más despacio y más distancia.',
@@ -121,7 +122,7 @@ module.exports = [
     pregunta: { enunciado: 'Ves esta señal y está lloviendo. ¿Qué es lo más adecuado?', opciones: ['Mantener la velocidad y frenar si patina', 'Reducir la velocidad y aumentar la distancia de seguridad', 'Circular por el arcén'], correcta: 1, explicacion: 'En un tramo deslizante, y más con lluvia, la frenada se alarga: ve más despacio y deja más distancia con el de delante.' }
   },
   {
-    slug: 'paso-de-peatones', codigo: '', nombre: 'Señal de paso de peatones', tipo: 'Indicación', imagen: 'senal-paso-peatones.png',
+    slug: 'paso-de-peatones', revisado: '2026-12-03', codigo: '', nombre: 'Señal de paso de peatones', tipo: 'Indicación', imagen: 'senal-paso-peatones.png',
     titulo: 'Señal de paso de peatones: prioridad y qué hacer | Bali AI',
     descripcion: 'La señal de paso de peatones marca dónde cruzan los peatones. Quién tiene prioridad, por qué no se adelanta ahí y una pregunta de test.',
     resumen: 'Aquí cruzan peatones: tienen prioridad.',
@@ -134,7 +135,7 @@ module.exports = [
     pregunta: { enunciado: 'En un paso de peatones señalizado, sin semáforo, un peatón empieza a cruzar. ¿Qué haces?', opciones: ['Paso antes que él si voy rápido', 'Me detengo y le dejo cruzar', 'Toco el claxon para avisarle'], correcta: 1, explicacion: 'En un paso de peatones señalizado sin semáforo ni agente, el peatón tiene prioridad. Detente y deja que termine de cruzar.' }
   },
   {
-    slug: 'autovia', codigo: 'S-1a', nombre: 'Señal de autovía', tipo: 'Indicación', imagen: 'senal-autopista.png',
+    slug: 'autovia', revisado: '2026-12-03', codigo: 'S-1a', nombre: 'Señal de autovía', tipo: 'Indicación', imagen: 'senal-autopista.png',
     titulo: 'Señal de autovía (S-1a): normas que cambian al entrar | Bali AI',
     descripcion: 'La señal de autovía marca dónde empiezan sus normas: 120 km/h para turismos, sin marcha atrás y quién no puede entrar. Diferencias con la autopista.',
     resumen: 'Empieza la autovía y sus normas.',

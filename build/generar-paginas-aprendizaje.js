@@ -100,8 +100,13 @@ function metaPara(bloque) {
   };
 }
 
-// Fecha de la última revisión normativa del temario (ver app.md) y fuentes que se citan en cada tema.
-var REVISADO = { iso: '2026-10-10', texto: '10 de octubre de 2026' };
+// Fecha de la última revisión de cada tema (`revisado` en data/aprendizaje.js, la misma que su lastmod
+// en el sitemap) y fuentes que se citan en cada tema.
+var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function fechaLarga(iso) {
+  var p = iso.split('-');
+  return Number(p[2]) + ' de ' + MESES[Number(p[1]) - 1] + ' de ' + p[0];
+}
 var RGC = { nombre: 'el Reglamento General de Circulación (BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514' };
 var FUENTES_EXTRA = {
   'sanciones-puntos': [{ nombre: 'la información de la DGT sobre cómo recuperar puntos', url: 'https://revista.dgt.es/es/tramites/2025/0403-Recuperar-puntos.shtml' }]
@@ -109,7 +114,8 @@ var FUENTES_EXTRA = {
 function fuentesHtml(bloque) {
   var esc = AprendizajeDetalle.esc;
   var fuentes = [RGC].concat(FUENTES_EXTRA[bloque.id] || []);
-  return '<p class="content-source">Revisado el <time datetime="' + REVISADO.iso + '">' + REVISADO.texto + '</time> con ' +
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(bloque.revisado || '')) throw new Error('Falta `revisado` (AAAA-MM-DD) en el bloque ' + bloque.id);
+  return '<p class="content-source">Revisado el <time datetime="' + bloque.revisado + '">' + fechaLarga(bloque.revisado) + '</time> con ' +
     fuentes.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.nombre) + '</a>'; }).join(' y ') +
     '. Contenido educativo independiente de la DGT: consulta la norma vigente para cada caso.</p>';
 }
@@ -124,7 +130,7 @@ function breadcrumbJsonLd(bloque) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_URL + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Aprendizaje', item: SITE_URL + '/aprendizaje.html' },
+      { '@type': 'ListItem', position: 2, name: 'Temario', item: SITE_URL + '/aprendizaje.html' },
       { '@type': 'ListItem', position: 3, name: bloque.titulo, item: SITE_URL + '/aprendizaje/' + bloque.id + '.html' }
     ]
   });
@@ -192,8 +198,8 @@ function paginaHtml(bloque, todos) {
 '  <meta name="twitter:title" content="' + esc(meta.title) + '">\n' +
 '  <meta name="twitter:description" content="' + esc(meta.description) + '">\n' +
 '  <meta name="twitter:image" content="' + ogImage + '">\n\n' +
-'  <link rel="icon" type="image/png" href="../img/bali.png">\n' +
-'  <link rel="apple-touch-icon" href="../img/bali.png">\n' +
+'  <link rel="icon" type="image/png" sizes="48x48" href="../img/favicon-48.png">\n' +
+'  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">\n' +
 '  <link rel="stylesheet" href="../styles.css">\n' +
 '\n' +
 '  ' + breadcrumbJsonLd(bloque) + '\n' +
@@ -206,7 +212,7 @@ function paginaHtml(bloque, todos) {
 '    <div class="container">\n' +
 '      <nav class="breadcrumb" aria-label="Ruta de navegación">\n' +
 '        <a href="../index.html">Inicio</a><span>/</span>\n' +
-'        <a href="../aprendizaje.html">Aprendizaje</a><span>/</span>\n' +
+'        <a href="../aprendizaje.html">Temario</a><span>/</span>\n' +
 '        <span aria-current="page">' + esc(bloque.titulo) + '</span>\n' +
 '      </nav>\n' +
 '      <a class="btn-volver" href="../aprendizaje.html"><i class="fas fa-arrow-left"></i> Todos los bloques</a>\n' +

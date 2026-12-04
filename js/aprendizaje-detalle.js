@@ -324,7 +324,7 @@
     html += '<div class="detalle-header">';
     html += imgTag(bloque.ilustracionHeader, 'detalle-header-img', basePath);
     html += '<div class="detalle-header-text">';
-    html += '<div class="section-tag">Aprendizaje</div>';
+    html += '<div class="section-tag">Temario</div>';
     html += '<h1>' + esc(bloque.titulo) + '</h1>';
     html += '<p>' + esc(bloque.resumenCorto) + '</p>';
     html += '</div></div>';

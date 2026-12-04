@@ -21,7 +21,15 @@ for (const url of urls) {
   const title = html.match(/<title>([^<]+)<\/title>/)[1];
   assert.ok(!titles.has(title), file + ': título duplicado');
   titles.add(title);
-  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => { const data = JSON.parse(m[1]); return [data, ...(data['@graph'] || [])]; });
+  // Google pide que el BreadcrumbList repita las migas que ve el usuario.
+  const migas = ld.find(o => o['@type'] === 'BreadcrumbList');
+  if (migas) {
+    const nav = html.match(/<nav class="breadcrumb"[\s\S]*?<\/nav>/);
+    assert.ok(nav, file + ': BreadcrumbList sin migas visibles');
+    const visibles = nav[0].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ');
+    for (const item of migas.itemListElement) assert.ok(visibles.includes(item.name), file + ': miga «' + item.name + '» no visible');
+  }
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const value = match[1].replace(/&amp;/g, '&');
     if (/^(?:mailto:|tel:|data:|#)/.test(value) || value.startsWith('/_vercel/')) continue;
@@ -69,5 +77,5 @@ for (const f of seo.faq) {
 const hub = fs.readFileSync(path.join(root, 'aprendizaje.html'), 'utf8');
 for (const b of bloques.filter(b => b.disponible)) assert.ok(hub.includes('href="aprendizaje/' + b.id + '.html"'), 'Bloque no enlazado en HTML: ' + b.id);
 assert.ok(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Sitemap: ' + site + '/sitemap.xml'));
-for (const privatePath of ['.agents', '.git', 'build', 'package.json', 'app.md']) assert.ok(!fs.existsSync(path.join(root, privatePath)), 'Archivo interno publicado: ' + privatePath);
+for (const privatePath of ['.agents', '.git', 'build', 'package.json', 'app.md', 'plan-seo.md']) assert.ok(!fs.existsSync(path.join(root, privatePath)), 'Archivo interno publicado: ' + privatePath);
 console.log('SEO verificado: ' + urls.length + ' páginas con canonical, metadatos, JSON-LD y enlaces internos válidos.');

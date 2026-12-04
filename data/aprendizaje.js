@@ -25,6 +25,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'orange',
     resumenCorto: 'La forma y el color ya te dicen el mensaje antes de leer nada.',
     disponible: true,
+    revisado: '2026-12-03',
     ilustracionHeader: { src: 'img/aprendizaje/policia-senales-header.webp', alt: 'Bali vestido de policía de tráfico indicando el alto en un cruce' },
     ilustracionSecundaria: { src: 'img/aprendizaje/policia-senales-circulos.webp', alt: 'Bali entre una señal de prohibición y una de obligación' },
 
@@ -125,6 +126,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'blue',
     resumenCorto: 'A más velocidad, la frenada crece mucho más rápido que la reacción.',
     disponible: true,
+    revisado: '2026-12-03',
     ilustracionHeader: { src: 'img/aprendizaje/bali-distancia-header.webp', alt: 'Bali observando la distancia entre dos coches en carretera' },
     ilustracionSecundaria: { src: 'img/aprendizaje/bali-frenada-flashcard.webp', alt: 'Bali junto a una pizarra explicando la fórmula de la distancia de frenado' },
 
@@ -199,11 +201,12 @@ var APRENDIZAJE_BLOQUES = [
     color: 'purple',
     resumenCorto: 'Líneas, flechas y símbolos pintados en el asfalto, con su propio código.',
     disponible: true,
+    revisado: '2026-12-04',
     ilustracionHeader: { src: 'img/aprendizaje/marcas-viales-header.webp', alt: 'Bali de pie sobre la carretera, donde una línea continua pasa a discontinua' },
     ilustracionSecundaria: { src: 'img/aprendizaje/marcas-viales-zigzag.webp', alt: 'Bali junto a una marca amarilla en zigzag de prohibido parar' },
 
     pasosVisuales: [
-      { icono: 'fa-ban', colorClave: 'rojo', texto: 'Continua = no cruces' },
+      { icono: 'fa-ban', colorClave: 'rojo', texto: 'Continua = no se cruza (salvo excepciones)' },
       { icono: 'fa-check', colorClave: 'verde', texto: 'Discontinua = cruza si puedes' },
       { icono: 'fa-bus', colorClave: 'rojo', texto: 'Zigzag amarillo = no pares' },
       { icono: 'fa-arrow-up', colorClave: 'azul', texto: 'Flecha = carril obligatorio' },
@@ -217,7 +220,7 @@ var APRENDIZAJE_BLOQUES = [
           id: 'longitudinales', nombre: 'Longitudinales', color: 'blue',
           descripcion: 'Van a lo largo de la vía. Separan carriles o sentidos.',
           ejemplos: [
-            { texto: 'Línea continua', archivo: 'senal-linea-continua.png', porque: 'No se puede cruzar' },
+            { texto: 'Línea continua', archivo: 'senal-linea-continua.png', porque: 'No se cruza, salvo las excepciones del artículo 88' },
             { texto: 'Línea discontinua', archivo: 'senal-linea-discontinua.png', porque: 'Cruza si es seguro' },
             { texto: 'Línea mixta', archivo: 'senal-linea-mixta.png', porque: 'Cruza solo desde el lado discontinuo' }
           ]
@@ -254,31 +257,32 @@ var APRENDIZAJE_BLOQUES = [
     comparativa: {
       titulo: 'Línea continua vs discontinua',
       resumenVisual: [
-        { archivo: 'senal-linea-continua.png', titulo: 'Línea continua', colorClave: 'rojo', punto: 'NUNCA la cruces' },
+        { archivo: 'senal-linea-continua.png', titulo: 'Línea continua', colorClave: 'rojo', punto: 'No la cruces, salvo excepciones contadas' },
         { archivo: 'senal-linea-discontinua.png', titulo: 'Línea discontinua', colorClave: 'verde', punto: 'Cruza SOLO si es seguro' }
       ],
       columnas: ['Línea continua', 'Línea discontinua'],
       filas: [
-        { label: '¿Se puede cruzar?', valores: ['No, nunca', 'Sí, si hay visibilidad y espacio'] },
+        { label: '¿Se puede cruzar?', valores: ['No, salvo excepciones: vehículo inmovilizado en tu carril, o ciclista, peatón o animal, siempre sin peligro', 'Sí, si hay visibilidad y espacio'] },
         { label: '¿Para qué se usa?', valores: ['Separar sentidos sin visibilidad suficiente', 'Separar carriles donde se puede adelantar o cambiar'] },
         { label: '¿Y la línea mixta?', valores: ['Se cruza solo desde el lado de la discontinua', 'Se cruza solo desde el lado de la discontinua'] }
       ]
     },
 
     trucos: [
-      { icono: 'fa-ban', colorClave: 'rojo', frase: 'Continua = pared invisible.', explicacion: 'Como si hubiera un muro pintado en el suelo: ni se cruza ni se adelanta.' },
+      { icono: 'fa-ban', colorClave: 'rojo', frase: 'Continua = pared invisible.', explicacion: 'Como si hubiera un muro pintado en el suelo. Las excepciones son contadas: rebasar un vehículo inmovilizado que ocupa tu carril o adelantar a un ciclista, un peatón o un animal, siempre sin peligro.' },
       { icono: 'fa-check', colorClave: 'verde', frase: 'Discontinua = puerta abierta.', explicacion: 'Puedes cruzarla si ves que no viene nadie y hay espacio.' },
       { icono: 'fa-bus', colorClave: 'rojo', frase: 'Zigzag amarillo = "aquí no, ahí sí".', explicacion: 'Suele marcar paradas de bus o zonas escolares: nunca pares encima.' }
     ],
 
     confusionesTipicas: [
+      { pregunta: '¿La línea continua no se puede cruzar nunca?', respuesta: 'Casi nunca. El artículo 88 del Reglamento General de Circulación permite cruzarla para rebasar un vehículo inmovilizado que ocupa tu carril (por avería o accidente, no por un atasco) y para adelantar a ciclistas, peatones o animales, siempre que puedas hacerlo sin peligro. A un turismo o un camión que van despacio no se les adelanta con línea continua.' },
       { pregunta: '¿La línea amarilla discontinua funciona como la blanca?', respuesta: 'No. La amarilla nunca regula circulación, solo si puedes parar (sí, brevemente) o estacionar (no) en el borde de la vía.' },
       { pregunta: '¿En una línea mixta puedo cruzar desde cualquier lado?', respuesta: 'No, solo desde el lado donde ves la línea discontinua. Desde el lado continuo, no se cruza.' },
       { pregunta: '¿El paso de peatones da prioridad absoluta siempre?', respuesta: 'El peatón tiene prioridad al cruzar o acceder con claridad, pero como conductor debes anticiparte y reducir la velocidad al acercarte igualmente.' }
     ],
 
     quiz: [
-      { pregunta: '¿Se puede cruzar una línea continua para adelantar?', opciones: ['Sí, si no viene nadie', 'No, nunca', 'Solo de día', 'Solo en autovía'], correcta: 1, explicacion: 'La línea continua no se cruza en ningún caso, tampoco para adelantar.' },
+      { pregunta: '¿Puedes cruzar la línea continua para adelantar a un turismo que va despacio?', opciones: ['Sí, si no viene nadie', 'No: con línea continua no se adelanta a un turismo', 'Solo de día', 'Solo en autovía'], correcta: 1, explicacion: 'La línea continua prohíbe adelantar a un turismo aunque vaya despacio y no venga nadie. Las excepciones del artículo 88 del Reglamento son rebasar un vehículo inmovilizado que ocupa tu carril y adelantar a ciclistas, peatones o animales, siempre sin peligro.' },
       { pregunta: 'En una línea mixta, ¿desde qué lado se puede cruzar?', opciones: ['Desde cualquier lado', 'Desde el lado de la discontinua', 'Desde el lado de la continua', 'No se puede cruzar nunca'], correcta: 1, explicacion: 'Solo el conductor que tiene la línea discontinua a su lado puede cruzar.' },
       { pregunta: '¿Qué indica una línea amarilla continua en el bordillo?', opciones: ['Prohibido parar y estacionar', 'Prohibido solo estacionar', 'Carril bus', 'Zona de carga y descarga'], correcta: 0, explicacion: 'La amarilla continua prohíbe tanto parar como estacionar.' },
       { pregunta: '¿Qué indica una línea amarilla discontinua?', opciones: ['Prohibido parar', 'Prohibido estacionar, pero se puede parar', 'Aparcamiento libre', 'Carril bici'], correcta: 1, explicacion: 'Permite parar brevemente, pero no dejar el vehículo estacionado.' },
@@ -297,6 +301,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'orange',
     resumenCorto: 'Las reglas base que deciden por ti cuando no hay ninguna señal.',
     disponible: true,
+    revisado: '2026-10-10',
     ilustracionHeader: { src: 'img/aprendizaje/normas-cruce-header.webp', alt: 'Bali en el centro de un cruce sin señalizar, mirando al coche que viene por la derecha' },
     ilustracionSecundaria: { src: 'img/aprendizaje/normas-cinturon-movil.webp', alt: 'Bali con un cinturón de seguridad puesto y un icono de móvil prohibido al lado' },
 
@@ -387,6 +392,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'red',
     resumenCorto: 'Cuándo, cómo y dónde se puede adelantar con seguridad.',
     disponible: true,
+    revisado: '2026-12-04',
     ilustracionHeader: { src: 'img/aprendizaje/adelantamientos-header.webp', alt: 'Bali junto a un coche adelantando a otro por la izquierda en una carretera' },
     ilustracionSecundaria: { src: 'img/aprendizaje/adelantamientos-ciclista.webp', alt: 'Bali señalando 1,5 metros de separación al adelantar a un ciclista' },
 
@@ -414,7 +420,7 @@ var APRENDIZAJE_BLOQUES = [
           descripcion: 'La señal o la marca vial ya te lo dicen directamente: no se adelanta.',
           ejemplos: [
             { texto: 'Señal de prohibido adelantar', archivo: 'senal-prohibido-adelantar.png', porque: 'Vale hasta la señal de fin de prohibición' },
-            { texto: 'Línea continua', archivo: 'senal-linea-continua.png', porque: 'Nunca la cruces, tampoco para adelantar' }
+            { texto: 'Línea continua', archivo: 'senal-linea-continua.png', porque: 'No la cruces para adelantar, salvo a ciclistas, peatones o animales sin peligro' }
           ]
         },
         {
@@ -449,6 +455,7 @@ var APRENDIZAJE_BLOQUES = [
     ],
 
     confusionesTipicas: [
+      { pregunta: '¿Puedo pisar la línea continua para adelantar a un ciclista?', respuesta: 'Sí, si puedes hacerlo sin peligro: con visibilidad suficiente, sin nadie de frente y dejando al menos 1,5 metros de separación. Lo permite el artículo 88 del Reglamento General de Circulación, que incluye también a peatones y animales. Fuera de poblado, desde octubre de 2026 además tienes que ir al menos 20 km/h por debajo del límite de la vía.' },
       { pregunta: '¿Se puede adelantar por la derecha?', respuesta: 'Como norma general no, salvo casos concretos: cuando el vehículo de delante señaliza un giro a la izquierda y deja espacio, en vías de sentido único con varios carriles, o en retenciones organizadas por carriles.' },
       { pregunta: '¿Puedo adelantar a un vehículo que a su vez está adelantando a otro?', respuesta: 'No, salvo que tengas la certeza absoluta de poder hacerlo con seguridad. Como norma general se considera una maniobra prohibida por el riesgo que supone.' },
       { pregunta: '¿Qué debe hacer el conductor al que estás adelantando?', respuesta: 'No acelerar ni entorpecer la maniobra. Debe mantener su velocidad y facilitar que el adelantamiento se complete cuanto antes.' }
@@ -474,6 +481,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'blue',
     resumenCorto: 'Quién pasa primero en cruces y glorietas.',
     disponible: true,
+    revisado: '2026-10-10',
     ilustracionHeader: { src: 'img/aprendizaje/intersecciones-header.webp', alt: 'Bali en el centro de una rotonda dirigiendo el tráfico que entra y sale' },
     ilustracionSecundaria: { src: 'img/aprendizaje/intersecciones-jerarquia.webp', alt: 'Bali vestido de agente de tráfico junto a un semáforo, mostrando quién manda primero' },
 
@@ -553,6 +561,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'green',
     resumenCorto: 'Incorporaciones, carriles y normas específicas de vías rápidas.',
     disponible: true,
+    revisado: '2026-12-03',
     ilustracionHeader: { src: 'img/aprendizaje/autopistas-header.webp', alt: 'Bali junto a un coche incorporándose a la autopista por el carril de aceleración' },
     ilustracionSecundaria: { src: 'img/aprendizaje/autopistas-carril.webp', alt: 'Bali señalando el carril izquierdo como carril solo de adelantamiento' },
 
@@ -632,6 +641,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'red',
     resumenCorto: 'Tasas máximas y por qué te la juegas más de lo que crees.',
     disponible: true,
+    revisado: '2026-10-10',
     ilustracionHeader: { src: 'img/aprendizaje/alcohol-drogas-header.webp', alt: 'Bali mostrando un etilómetro junto a un coche, con la tasa máxima permitida' },
     ilustracionSecundaria: { src: 'img/aprendizaje/alcohol-drogas-fatiga.webp', alt: 'Bali bostezando al volante, recordando parar a descansar cada 2 horas' },
 
@@ -699,6 +709,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'orange',
     resumenCorto: 'Lo mínimo que debes revisar antes de coger el coche.',
     disponible: true,
+    revisado: '2026-10-10',
     ilustracionHeader: { src: 'img/aprendizaje/vehiculo-header.webp', alt: 'Bali revisando las ruedas y las luces de un coche antes de salir' },
     ilustracionSecundaria: { src: 'img/aprendizaje/vehiculo-v16.webp', alt: 'Bali colocando la baliza V16 conectada en el techo de un coche averiado' },
 
@@ -767,6 +778,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'red',
     resumenCorto: 'Proteger, avisar y socorrer, en ese orden.',
     disponible: true,
+    revisado: '2026-10-10',
     ilustracionHeader: { src: 'img/aprendizaje/accidentes-header.webp', alt: 'Bali con chaleco reflectante señalizando la zona de un accidente antes de llamar al 112' },
     ilustracionSecundaria: { src: 'img/aprendizaje/accidentes-pls.webp', alt: 'Bali colocando a un herido inconsciente en posición lateral de seguridad' },
 
@@ -833,6 +845,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'purple',
     resumenCorto: 'Cómo funciona el sistema de puntos y qué te los quita.',
     disponible: true,
+    revisado: '2026-10-10',
     ilustracionHeader: { src: 'img/aprendizaje/sanciones-header.webp', alt: 'Bali junto a un carnet de conducir mostrando el saldo de puntos' },
     ilustracionSecundaria: { src: 'img/aprendizaje/sanciones-recuperar.webp', alt: 'Bali con un birrete de graduado señalando el curso para recuperar puntos' },
 
@@ -901,6 +914,7 @@ var APRENDIZAJE_BLOQUES = [
     color: 'blue',
     resumenCorto: 'Las situaciones que no siguen la norma "de manual".',
     disponible: true,
+    revisado: '2026-10-10',
     ilustracionHeader: { src: 'img/aprendizaje/casos-especiales-header.webp', alt: 'Bali junto a un ciclista, un peatón y un perro cruzando una carretera con niebla' },
     ilustracionSecundaria: { src: 'img/aprendizaje/casos-especiales-peaton.webp', alt: 'Bali junto a un peatón caminando por la izquierda de una carretera sin acera' },
 

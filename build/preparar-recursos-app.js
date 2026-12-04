@@ -22,6 +22,13 @@ async function main() {
       await sharp(source).extract({ left: 0, top: 64, width: 720, height: 1436 }).resize({ width: 560 }).webp({ quality: 84, effort: 6 }).toFile(target);
     }
   }
-  console.log('Recursos originales de la app optimizados: ' + assets.length + ' ilustraciones y ' + screens.length + ' capturas.');
+  // Iconos del navegador: img/bali.png (500 px, ~330 KB) se queda para el logo del JSON-LD; las cabeceras
+  // enlazan estos, que pesan unos pocos KB. Google pide un favicon de lado múltiplo de 48 px.
+  const icono = path.join(root, 'img/bali.png');
+  for (const [nombre, lado] of [['favicon-48.png', 48], ['apple-touch-icon.png', 180]]) {
+    const target = path.join(root, 'img', nombre);
+    if (stale(icono, target)) await sharp(icono).resize(lado, lado).png({ compressionLevel: 9, palette: true }).toFile(target);
+  }
+  console.log('Recursos originales de la app optimizados: ' + assets.length + ' ilustraciones, ' + screens.length + ' capturas y 2 iconos.');
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });
