@@ -23,7 +23,8 @@ async function main() {
     }
   }
   // Iconos del navegador: img/bali.png (500 px, ~330 KB) se queda para el logo del JSON-LD; las cabeceras
-  // enlazan estos, que pesan unos pocos KB. Google pide un favicon de lado múltiplo de 48 px.
+  // enlazan estos, que pesan unos pocos KB. Google exige un favicon cuadrado de 8 px o más, recomienda que
+  // pase de 48 px y también acepta el apple-touch-icon (180 px).
   const icono = path.join(root, 'img/bali.png');
   for (const [nombre, lado] of [['favicon-48.png', 48], ['apple-touch-icon.png', 180]]) {
     const target = path.join(root, 'img', nombre);
