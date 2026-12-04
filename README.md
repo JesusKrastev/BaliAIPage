@@ -55,7 +55,7 @@ La raíz no tiene código fuente propio. Contiene:
   Si cambia, hay que actualizarla en todos.
 - Cada página publicada está en `sitemap.xml`, se puede alcanzar desde la portada y tiene
   un solo `<h1>`, canonical propio y un título que no se repite.
-- Nunca se publican `.agents`, `.git`, `build`, `package.json` ni `app.md`.
+- Nunca se publican `.agents`, `.git`, `build`, `package.json`, `app.md` ni `plan-seo.md`.
 - `data/aprendizaje.js` y `js/aprendizaje-detalle.js` tienen que funcionar igual en Node y
   en el navegador.
 

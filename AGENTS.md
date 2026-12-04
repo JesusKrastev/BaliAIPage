@@ -22,6 +22,8 @@ si la web promete algo que la app no hace, se corrige la web.**
   - `sitemap.xml` y `robots.txt` (`build/generar-seo.js`). Una página nueva entra sola en el sitemap.
 - `dist/`: la salida publicada. Está ignorada por git y se regenera en cada build.
 - Cada carpeta con código (`build/`, `data/`, `js/`) tiene un `README.md` con su contrato.
+- `plan-seo.md`: diagnóstico y plan de SEO por fases (no se publica). Las skills de SEO, ASO y
+  rendimiento están en `.agents/skills/` y leen el contexto de `.agents/product-marketing.md`.
 
 ## Comandos
 
