@@ -12,6 +12,13 @@
   var RACHA_KEY = 'baliAprendizajeRacha';
   var MICRO_LOGRO_KEY = 'baliAprendizajeMicroLogro';
   var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.jesuskrastev.bali';
+  // Misma etiqueta que site.playLink en data/site.js: Play Console agrupa por utm_campaign.
+  function playHref(campaign) {
+    return PLAY_STORE_URL + '&amp;utm_source=web&amp;utm_campaign=' + campaign + '&amp;referrer=' + encodeURIComponent('utm_source=web&utm_medium=organic&utm_campaign=' + campaign);
+  }
+
+  // En iPhone, js/nav.js cambia estos enlaces por un correo de «avísame» (la app aún no está en la App Store).
+  var IOS_AVISO = ' data-ios-href="mailto:appbaliai@gmail.com?subject=Av%C3%ADsame%20cuando%20Bali%20AI%20salga%20en%20iPhone" data-ios-text="Avísame cuando salga en iPhone"';
 
   // ---------- Escapado (sin `document`, funciona igual en Node) ----------
   function esc(str) {
@@ -218,10 +225,11 @@
   function renderConfusiones(items) {
     return '<div class="confusiones-list">' + items.map(function (c, i) {
       var pid = 'conf-' + i;
+      // La pregunta va en un <h3>: es justo lo que la gente escribe en el buscador.
       return '<div class="confusion-item">' +
-        '<button class="confusion-pregunta" aria-expanded="false" data-target="' + pid + '">' +
+        '<h3 class="confusion-h3"><button class="confusion-pregunta" aria-expanded="false" data-target="' + pid + '">' +
           '<i class="fas fa-circle-question"></i> ' + esc(c.pregunta) + ' <i class="fas fa-chevron-down confusion-chevron"></i>' +
-        '</button>' +
+        '</button></h3>' +
         '<div class="confusion-respuesta" id="' + pid + '" hidden>' + esc(c.respuesta) + '</div>' +
         '</div>';
     }).join('') + '</div>';
@@ -300,15 +308,17 @@
             '<div class="post-quiz-preview-blur"><div class="ppv-bar" style="width:72%"></div><div class="ppv-bar" style="width:48%"></div><div class="ppv-bar" style="width:86%"></div></div>' +
             '<span class="post-quiz-preview-label"><i class="fas fa-lock"></i> Así se verían tus estadísticas de fallos reales (ejemplo ilustrativo)</span>' +
           '</div>' +
-          '<div class="post-quiz-cta-stats">+1.000 conductores ya han aprobado con Bali AI · 95.2% de aprobados</div>' +
-          '<a href="' + PLAY_STORE_URL + '" class="post-quiz-cta-btn" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Seguir en Google Play</a>' +
+          '<div class="post-quiz-cta-stats">Simulacros de 30 preguntas · Repaso de tus fallos con IA · Tutor para tus dudas</div>' +
+          '<a href="' + playHref('temario-quiz') + '"' + IOS_AVISO + ' class="post-quiz-cta-btn" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Seguir en Google Play</a>' +
         '</div>';
       resultadoEl.insertAdjacentElement('afterend', postQuizCta);
+      if (window.BaliDispositivo) window.BaliDispositivo.adaptar(postQuizCta);
     });
   }
 
   // ---------- Detalle de bloque (HTML completo, string pura) ----------
-  function renderDetalleHTML(bloque, basePath) {
+  // tituloTest: encabezado del quiz (la build pone «Test de …»; por defecto, «Ponte a prueba»).
+  function renderDetalleHTML(bloque, basePath, tituloTest) {
     basePath = basePath || '';
     var html = '';
     html += '<div class="detalle-header">';
@@ -351,7 +361,7 @@
     }
     html += '</div>';
 
-    html += '<div class="detalle-section"><h2>Ponte a prueba</h2>' + renderQuiz(bloque.quiz, bloque.id) + '</div>';
+    html += '<div class="detalle-section"><h2>' + esc(tituloTest || 'Ponte a prueba') + '</h2>' + renderQuiz(bloque.quiz, bloque.id) + '</div>';
 
     return html;
   }
@@ -451,18 +461,19 @@
       } else if (completados === disponibles.length) {
         zeigarnik.hidden = false;
         zeigarnik.innerHTML = '🎉 Has terminado todo el repaso gratuito disponible. La preparación completa para el examen real está en la app. ' +
-          '<a href="' + PLAY_STORE_URL + '" target="_blank" rel="noopener">Descargar app <i class="fas fa-arrow-right"></i></a>';
+          '<a href="' + playHref('temario-progreso') + '"' + IOS_AVISO + ' target="_blank" rel="noopener">Descargar app <i class="fas fa-arrow-right"></i></a>';
       } else if (disponibles.length > 1 && completados === disponibles.length - 1) {
         zeigarnik.hidden = false;
         zeigarnik.innerHTML = '🔥 Estás a un bloque de terminar todo lo gratuito. Sigue en la app sin cortes. ' +
-          '<a href="' + PLAY_STORE_URL + '" target="_blank" rel="noopener">Abrir Google Play <i class="fas fa-arrow-right"></i></a>';
+          '<a href="' + playHref('temario-progreso') + '"' + IOS_AVISO + ' target="_blank" rel="noopener">Abrir Google Play <i class="fas fa-arrow-right"></i></a>';
       } else {
         var rachaTxt = racha >= 2 ? ' y tu racha de ' + racha + ' días' : '';
         zeigarnik.hidden = false;
         zeigarnik.innerHTML = 'Vas camino de aprobar a la primera. Si cambias de navegador o dispositivo sin la app, pierdes tu progreso' + rachaTxt + '. ' +
-          '<a href="' + PLAY_STORE_URL + '" target="_blank" rel="noopener">Continuar en la app <i class="fas fa-arrow-right"></i></a>';
+          '<a href="' + playHref('temario-progreso') + '"' + IOS_AVISO + ' target="_blank" rel="noopener">Continuar en la app <i class="fas fa-arrow-right"></i></a>';
       }
     }
+    if (zeigarnik && window.BaliDispositivo) window.BaliDispositivo.adaptar(zeigarnik);
   }
 
   function guardarProgreso(bloqueId, datos) {

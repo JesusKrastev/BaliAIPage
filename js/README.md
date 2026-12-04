@@ -24,6 +24,18 @@ módulo de Node desde `build/generar-paginas-aprendizaje.js`.
 - `aprendizaje.js`: no expone nada. Pinta `#bloquesGrid` en `aprendizaje.html` a partir de
   `window.APRENDIZAJE_BLOQUES` y del progreso guardado, y muestra `#widgetFlotante` al pasar
   de 500 px de scroll.
+- `simulacro.js`: no expone nada. Simulacro de `simulacro-examen-teorico-dgt.html`: cronómetro de
+  30 minutos que arranca con la primera respuesta, corrección (más de 3 fallos = no apto; en
+  blanco cuenta como fallo), temas a repasar, reto por WhatsApp y «Hacer otro simulacro» con el
+  banco de `#sim-datos`.
+- `preparacion.js`: `window.BaliPreparacion` / `module.exports` = `{ calcular(simulacros),
+  textos(resultado), porcentaje(p), probabilidadAprobar(acierto), … }`. Es una copia de
+  `CalculateReadinessUseCase` y de los textos de `StatsCopy` de la app: si la app cambia el modelo
+  o sus umbrales, se cambia aquí.
+- `calculadora.js`: no expone nada. Lee las filas de `#calc-form`, ordena los simulacros del más
+  antiguo al más reciente y pinta `#calc-resultado` con `BaliPreparacion`.
+- `iconos.js`: **generado** por `build/iconos.js`. Un `MutationObserver` cambia por SVG los
+  `<i class="fas fa-…">` que pintan los scripts del temario.
 - `aprendizaje-bloque.js`: no expone nada. Fija `window.APRENDIZAJE_BASE_PATH = '../'`,
   busca el bloque por `body[data-bloque-id]` y llama a `hidratarDetalle` y a
   `registrarVisitaBloque`.
@@ -31,9 +43,12 @@ módulo de Node desde `build/generar-paginas-aprendizaje.js`.
 ## Invariants
 
 - `esc` y `renderDetalleHTML` no pueden tocar `document`: corren en Node durante la build.
-- Orden de carga: `../data/aprendizaje.js` → `aprendizaje-detalle.js` → `aprendizaje.js`
-  → `aprendizaje-bloque.js`. Tanto `aprendizaje.js` como `aprendizaje-bloque.js` leen
-  `window.APRENDIZAJE_BLOQUES` y `window.AprendizajeDetalle`.
+- Orden de carga: `iconos.js` → `nav.js` → datos del temario → `aprendizaje-detalle.js` →
+  `aprendizaje.js` → `aprendizaje-bloque.js`. Los datos son `data/aprendizaje-indice.js` en el
+  índice (solo los campos de las tarjetas) y un `<script>` en línea con el tema en cada página.
+  Tanto `aprendizaje.js` como `aprendizaje-bloque.js` leen `window.APRENDIZAJE_BLOQUES` y
+  `window.AprendizajeDetalle`.
+- `calculadora.js` necesita `preparacion.js` cargado antes.
 - `test.js` espera que el marcado venga de `build/generar-test.js`: inputs
   `name="q<i>"` cuyo `value` es el índice de la opción, y un `<details>` por `fieldset`.
 - El progreso es solo local. No hay backend ni sincronización con la app.
@@ -41,6 +56,8 @@ módulo de Node desde `build/generar-paginas-aprendizaje.js`.
 ## Side Effects
 
 - `localStorage`:
+  - `baliSimulacros`: lo escribe `simulacro.js` al corregir (`{ fecha, aciertos, total }`, los 10
+    últimos) y lo lee `calculadora.js` para rellenar las filas.
   - `baliAprendizajeProgreso`: lo escribe `guardarProgreso` al terminar un quiz.
   - `baliAprendizajeMicroLogro`: lo escribe `registrarVisitaBloque`.
   - `baliAprendizajeRacha`: lo escribe `actualizarRacha`. `actualizarProgresoGlobal` la llama en

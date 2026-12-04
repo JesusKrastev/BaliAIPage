@@ -43,8 +43,7 @@ var APRENDIZAJE_BLOQUES = [
           id: 'peligro', nombre: 'Peligro', color: 'orange',
           descripcion: 'Triángulo, borde rojo. Avisa, no manda ni prohíbe.',
           ejemplos: [
-            { texto: 'Curva peligrosa', archivo: 'senal-curva-peligrosa.png', porque: 'Reduce antes, no en la curva' },
-            { texto: 'Paso de peatones', archivo: 'senal-paso-peatones.png', porque: 'Puede haber más cerca' },
+            { texto: 'Curvas peligrosas', archivo: 'senal-curva-peligrosa.png', porque: 'Reduce antes, no en la curva' },
             { texto: 'Pavimento deslizante', archivo: 'senal-pavimento-deslizante.png', porque: 'Más distancia si llueve' }
           ]
         },
@@ -70,9 +69,10 @@ var APRENDIZAJE_BLOQUES = [
           id: 'indicacion', nombre: 'Indicación', color: 'green',
           descripcion: 'Cuadrada o rectangular. Informa, no manda ni prohíbe.',
           ejemplos: [
-            { texto: 'Autopista / Autovía', archivo: 'senal-autopista.png', porque: 'Verde = vía rápida' },
+            { texto: 'Autovía', archivo: 'senal-autopista.png', porque: 'Desde aquí rigen sus normas' },
             { texto: 'Aparcamiento', archivo: 'senal-aparcamiento.png', porque: 'Azul = servicio' },
-            { texto: 'Interés turístico', archivo: 'senal-interes-turistico.png', porque: 'Marrón = lugar de interés' }
+            { texto: 'Interés turístico', archivo: 'senal-interes-turistico.png', porque: 'Marrón = lugar de interés' },
+            { texto: 'Paso de peatones', archivo: 'senal-paso-peatones.png', porque: 'Indica dónde está el paso' }
           ]
         }
       ]
@@ -140,8 +140,7 @@ var APRENDIZAJE_BLOQUES = [
       tipo: 'visual-velocidad',
       limites: [
         { archivo: 'senal-velocidad-120.png', valor: '120 km/h', label: 'Autopista / Autovía' },
-        { archivo: 'senal-velocidad-100.png', valor: '100 km/h', label: 'Convencional, arcén ≥1,5m' },
-        { archivo: 'senal-velocidad-90.png', valor: '90 km/h', label: 'Resto de convencionales' },
+        { archivo: 'senal-velocidad-90.png', valor: '90 km/h', label: 'Carretera convencional' },
         { archivo: 'senal-velocidad-50.png', valor: '50 km/h', label: 'Población' },
         { archivo: 'senal-velocidad-30.png', valor: '30 km/h', label: 'Calle un carril por sentido' }
       ]
@@ -580,7 +579,7 @@ var APRENDIZAJE_BLOQUES = [
           id: 'prohibido', nombre: 'Quién no puede entrar', color: 'red',
           descripcion: 'Autopistas y autovías no son para todo tipo de vehículos.',
           ejemplos: [
-            { texto: 'Entrada prohibida', archivo: 'senal-entrada-prohibida.png', porque: 'Ciclomotores, bicicletas, peatones y vehículos que no alcancen la velocidad mínima' }
+            { texto: 'Entrada prohibida', archivo: 'senal-entrada-prohibida.png', porque: 'Peatones, ciclomotores, vehículos que no alcancen la velocidad mínima y bicicletas (en autovía, por el arcén y con condiciones)' }
           ]
         }
       ]
@@ -610,7 +609,7 @@ var APRENDIZAJE_BLOQUES = [
     confusionesTipicas: [
       { pregunta: '¿Es lo mismo autopista que autovía?', respuesta: 'No. Ambas tienen calzadas separadas y dos o más carriles por sentido, pero la autopista nunca tiene cruces a nivel y sus accesos van siempre por carril de aceleración o deceleración; la autovía puede tener cruces a nivel y accesos más directos.' },
       { pregunta: '¿Se puede circular por el arcén?', respuesta: 'No, salvo avería, emergencia o que un agente lo indique. Tampoco se puede parar ni estacionar en él salvo causa justificada.' },
-      { pregunta: '¿Puede circular una bicicleta o un ciclomotor por autopista?', respuesta: 'No. Autopistas y autovías están prohibidas para bicicletas, ciclomotores, peatones y cualquier vehículo que no pueda alcanzar la velocidad mínima exigida en esa vía.' }
+      { pregunta: '¿Puede circular una bicicleta o un ciclomotor por autopista?', respuesta: 'Un ciclomotor, no: ni por autopista ni por autovía. Una bicicleta tampoco por autopista; en autovía, los ciclistas mayores de 14 años pueden ir por el arcén, salvo que una señal lo prohíba. Peatones y vehículos que no alcancen la velocidad mínima tampoco pueden entrar.' }
     ],
 
     quiz: [
@@ -618,7 +617,7 @@ var APRENDIZAJE_BLOQUES = [
       { pregunta: '¿Qué diferencia principal hay entre autopista y autovía?', opciones: ['La autovía nunca tiene curvas', 'La autopista puede tener cruces a nivel', 'La autopista nunca tiene cruces a nivel, la autovía sí puede tenerlos', 'No hay ninguna diferencia'], correcta: 2, explicacion: 'La autopista siempre carece de cruces a nivel; la autovía puede tenerlos.' },
       { pregunta: '¿Para qué sirve el carril de aceleración?', opciones: ['Para adelantar', 'Para igualar tu velocidad a la del tráfico antes de incorporarte', 'Para estacionar brevemente', 'Para dar la vuelta'], correcta: 1, explicacion: 'Permite ganar velocidad para incorporarte al tráfico ya circulando, sin frenarlo.' },
       { pregunta: '¿Cuándo se puede circular por el arcén?', opciones: ['Siempre que haya tráfico denso', 'Solo en caso de avería, emergencia o indicación de un agente', 'Para adelantar por la derecha', 'Nunca, bajo ningún concepto'], correcta: 1, explicacion: 'El arcén no es un carril de circulación: solo se usa en averías, emergencias o cuando lo indique un agente.' },
-      { pregunta: '¿Puede circular un ciclomotor por autopista?', opciones: ['Sí, si va por el arcén', 'No, está prohibido', 'Sí, solo de día', 'Sí, si no supera los 45 km/h'], correcta: 1, explicacion: 'Autopistas y autovías están prohibidas para ciclomotores, bicicletas y peatones.' },
+      { pregunta: '¿Puede circular un ciclomotor por autopista?', opciones: ['Sí, si va por el arcén', 'No, está prohibido', 'Sí, solo de día', 'Sí, si no supera los 45 km/h'], correcta: 1, explicacion: 'Los ciclomotores no pueden circular por autopistas ni autovías, tampoco por el arcén.' },
       { pregunta: '¿Qué carril debes usar para circular con normalidad, sin adelantar?', opciones: ['El izquierdo', 'El de la derecha', 'Cualquiera indistintamente', 'El carril de aceleración'], correcta: 1, explicacion: 'Como norma general se circula por el carril de la derecha; el izquierdo es para adelantar y volver enseguida.' }
     ]
   },

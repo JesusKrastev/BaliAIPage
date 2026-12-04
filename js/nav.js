@@ -5,6 +5,24 @@
 (function () {
   'use strict';
 
+  // La app solo está en Google Play. <html> recibe es-ios, es-android o es-escritorio, y en iPhone
+  // cada enlace con data-ios-href cambia a su alternativa (el test gratis o «avísame»).
+  // BaliDispositivo.adaptar(raiz) repite el cambio en contenido que se pinta después.
+  var ua = navigator.userAgent;
+  var esIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.documentElement.classList.add(esIOS ? 'es-ios' : /Android/i.test(ua) ? 'es-android' : 'es-escritorio');
+  function adaptar(raiz) {
+    if (!esIOS) return;
+    (raiz || document).querySelectorAll('[data-ios-href]').forEach(function (a) {
+      a.href = a.getAttribute('data-ios-href');
+      if (!/^https?:/.test(a.href) || a.href.indexOf(location.origin) === 0) a.removeAttribute('target');
+      if (a.hasAttribute('data-ios-text')) a.textContent = a.getAttribute('data-ios-text');
+      a.removeAttribute('data-ios-href');
+    });
+  }
+  window.BaliDispositivo = { esIOS: esIOS, adaptar: adaptar };
+  adaptar(document);
+
   window.addEventListener('scroll', function () {
     var nav = document.getElementById('navbar');
     if (!nav) return;

@@ -31,60 +31,87 @@ var OUT_DIR = path.join(ROOT, 'aprendizaje');
 // derivado de sus propios datos (ver metaPara más abajo).
 var META = {
   'senales-verticales': {
-    title: 'Señales verticales DGT: significado y trucos | Bali AI',
-    description: 'Aprende las señales verticales del examen teórico DGT: peligro, prohibición, obligación e indicación. Esquemas, trucos y un mini test gratis con Bali AI.'
+    test: 'señales verticales',
+    title: 'Test de señales de tráfico DGT: significado y trucos | Bali AI',
+    description: 'Señales de peligro, prohibición, obligación e indicación: qué significa cada forma y color, trucos para no confundirlas y un test con explicación. Gratis.'
   },
   'velocidad-distancias': {
-    title: 'Velocidad y distancia de seguridad DGT | Bali AI',
-    description: 'Límites de velocidad, distancia de seguridad y de frenada del examen teórico DGT explicados con una calculadora interactiva y trucos para no fallar.'
+    test: 'velocidad y distancias',
+    title: 'Test de velocidad y distancia de seguridad DGT | Bali AI',
+    description: 'Límites de velocidad, distancia de seguridad y de frenada con una calculadora interactiva y un test DGT con la explicación de cada respuesta.'
   },
   'senales-horizontales': {
-    title: 'Señales horizontales y marcas viales DGT | Bali AI',
-    description: 'Líneas continuas, discontinuas, marcas de STOP y ceda el paso pintadas en el asfalto: repásalas para el examen teórico DGT con esquemas y un mini test.'
+    test: 'marcas viales',
+    title: 'Test de marcas viales: líneas continuas y discontinuas | Bali AI',
+    description: 'Cuándo puedes cruzar una línea, qué significan las amarillas y las marcas de STOP y ceda el paso. Esquemas, trucos y test DGT gratis.'
   },
   'normas-generales': {
-    title: 'Normas generales de circulación DGT | Bali AI',
-    description: 'Prioridad de paso, luces, cinturón y uso del móvil: las normas generales de circulación que más caen en el examen teórico DGT, explicadas por Bali.'
+    test: 'normas generales de circulación',
+    title: 'Test de normas de circulación DGT con explicación | Bali AI',
+    description: 'Prioridad, luces, cinturón y móvil: las normas generales que más caen en el teórico DGT, con esquemas y un test con la corrección de cada pregunta.'
   },
   'adelantamientos': {
-    title: 'Adelantamientos DGT: dónde está prohibido | Bali AI',
-    description: 'Cuándo y dónde se puede adelantar con seguridad: por la izquierda, distancia con ciclistas y la nueva norma DGT de octubre de 2026. Para el examen teórico.'
+    test: 'adelantamientos',
+    title: 'Test de adelantamientos DGT: dónde está prohibido | Bali AI',
+    description: 'Por dónde se adelanta, la distancia con ciclistas y en qué lugares está prohibido. Explicado con esquemas y un test DGT gratis con explicaciones.'
   },
   'intersecciones': {
-    title: 'Prioridad de paso en cruces y rotondas DGT | Bali AI',
-    description: 'Quién pasa primero en un cruce: el orden de prioridad entre agente, semáforo y señales, quién cede en una rotonda y la prioridad a la derecha. Examen teórico DGT.'
+    test: 'prioridad de paso',
+    title: 'Test de prioridad de paso: cruces y rotondas DGT | Bali AI',
+    description: 'Quién pasa primero: agente, semáforo, señales, rotondas y prioridad a la derecha. El orden explicado y un test DGT gratis para comprobarlo.'
   },
   'autopistas': {
-    title: 'Autopistas y autovías: normas DGT | Bali AI',
-    description: 'Diferencia real entre autopista y autovía, cómo incorporarte, uso del carril izquierdo y del arcén, y quién no puede circular. Para el examen teórico DGT.'
+    test: 'autopistas y autovías',
+    title: 'Autopista y autovía: diferencias y test DGT | Bali AI',
+    description: 'La diferencia real entre autopista y autovía, cómo incorporarte, el carril izquierdo, el arcén y quién no puede circular. Con test DGT gratis.'
   },
   'alcohol-drogas-fatiga': {
-    title: 'Tasas de alcohol y drogas al volante DGT | Bali AI',
-    description: 'Tasa máxima de alcohol para conductores generales y noveles, tolerancia cero con las drogas y por qué la fatiga es tan peligrosa. Examen teórico DGT.'
+    test: 'alcohol, drogas y fatiga',
+    title: 'Tasas de alcohol y drogas al volante: test DGT | Bali AI',
+    description: 'Tasa máxima de alcohol para conductores generales y noveles, tolerancia cero con las drogas y la fatiga. Con test DGT y la explicación de cada respuesta.'
   },
   'vehiculo-mantenimiento': {
-    title: 'Mantenimiento del coche y baliza V16 | Bali AI',
-    description: 'Neumáticos, niveles, ITV y la baliza V16 conectada que sustituye a los triángulos desde 2026: lo mínimo que hay que revisar. Examen teórico DGT.'
+    test: 'mantenimiento del vehículo',
+    title: 'Baliza V16 y mantenimiento del coche: test DGT | Bali AI',
+    description: 'Neumáticos, niveles, ITV y la baliza V16 conectada que sustituye a los triángulos desde 2026. Lo que cae en el teórico, con un test DGT gratis.'
   },
   'accidentes-primeros-auxilios': {
-    title: 'Protocolo PAS ante un accidente DGT | Bali AI',
-    description: 'Proteger, avisar y socorrer: el orden correcto, cuándo llamar al 112, cuándo mover a un herido y cuándo quitar el casco a un motorista. Examen teórico.'
+    test: 'accidentes y primeros auxilios',
+    title: 'Protocolo PAS y primeros auxilios: test DGT | Bali AI',
+    description: 'Proteger, avisar y socorrer: el orden correcto, cuándo llamar al 112, cuándo mover a un herido y el casco del motorista. Con test DGT gratis.'
   },
   'sanciones-puntos': {
-    title: 'Puntos del carnet: cuáles te quitan y cuáles no | Bali AI',
-    description: 'Con cuántos puntos empiezas, qué infracciones te quitan más (móvil, cinturón, velocidad) y cómo recuperarlos antes de perder el carnet. Examen teórico DGT.'
+    test: 'puntos y sanciones',
+    title: 'Puntos del carnet: cuáles te quitan y test DGT | Bali AI',
+    description: 'Con cuántos puntos empiezas, qué infracciones quitan más y cómo recuperarlos antes de perder el carnet. Explicado para el teórico, con test DGT gratis.'
   },
   'casos-especiales': {
-    title: 'Ciclistas, peatones, animales y niebla DGT | Bali AI',
-    description: 'Cuántos ciclistas pueden ir en paralelo, por dónde caminan los peatones sin acera, qué hacer si atropellas un animal y cuándo usar la antiniebla. Examen DGT.'
+    test: 'casos especiales',
+    title: 'Ciclistas, peatones y niebla: test DGT | Bali AI',
+    description: 'Ciclistas en paralelo, peatones sin acera, animales en la vía y antiniebla: los casos que más se fallan en el teórico, con un test DGT gratis.'
   }
 };
 
 function metaPara(bloque) {
   return META[bloque.id] || {
+    test: bloque.titulo.toLowerCase(),
     title: (bloque.titulo + ' — examen teórico DGT | Bali AI').slice(0, 60),
     description: (bloque.resumenCorto + ' Repásalo gratis con esquemas, trucos y un mini test en Bali AI.').slice(0, 160)
   };
+}
+
+// Fecha de la última revisión normativa del temario (ver app.md) y fuentes que se citan en cada tema.
+var REVISADO = { iso: '2026-10-10', texto: '10 de octubre de 2026' };
+var RGC = { nombre: 'el Reglamento General de Circulación (BOE)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514' };
+var FUENTES_EXTRA = {
+  'sanciones-puntos': [{ nombre: 'la información de la DGT sobre cómo recuperar puntos', url: 'https://revista.dgt.es/es/tramites/2025/0403-Recuperar-puntos.shtml' }]
+};
+function fuentesHtml(bloque) {
+  var esc = AprendizajeDetalle.esc;
+  var fuentes = [RGC].concat(FUENTES_EXTRA[bloque.id] || []);
+  return '<p class="content-source">Revisado el <time datetime="' + REVISADO.iso + '">' + REVISADO.texto + '</time> con ' +
+    fuentes.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.nombre) + '</a>'; }).join(' y ') +
+    '. Contenido educativo independiente de la DGT: consulta la norma vigente para cada caso.</p>';
 }
 
 function jsonLd(obj) {
@@ -141,7 +168,7 @@ function paginaHtml(bloque, todos) {
   var meta = metaPara(bloque);
   var url = SITE_URL + '/aprendizaje/' + bloque.id + '.html';
   var ogImage = SITE_URL + '/' + bloque.ilustracionHeader.src;
-  var detalleHTML = AprendizajeDetalle.renderDetalleHTML(bloque, '../');
+  var detalleHTML = AprendizajeDetalle.renderDetalleHTML(bloque, '../', 'Test de ' + meta.test + ': ' + bloque.quiz.length + ' preguntas con explicación');
 
   return '<!DOCTYPE html>\n' +
 '<html lang="es">\n\n' +
@@ -168,7 +195,7 @@ function paginaHtml(bloque, todos) {
 '  <link rel="icon" type="image/png" href="../img/bali.png">\n' +
 '  <link rel="apple-touch-icon" href="../img/bali.png">\n' +
 '  <link rel="stylesheet" href="../styles.css">\n' +
-'  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">\n\n' +
+'\n' +
 '  ' + breadcrumbJsonLd(bloque) + '\n' +
 '  ' + faqJsonLd(bloque) + '\n' +
 '</head>\n\n' +
@@ -183,8 +210,8 @@ function paginaHtml(bloque, todos) {
 '        <span aria-current="page">' + esc(bloque.titulo) + '</span>\n' +
 '      </nav>\n' +
 '      <a class="btn-volver" href="../aprendizaje.html"><i class="fas fa-arrow-left"></i> Todos los bloques</a>\n' +
+'      ' + fuentesHtml(bloque) + '\n' +
 '      <div id="detalleContenido">\n' + detalleHTML + '\n      </div>\n\n' +
-(['adelantamientos', 'sanciones-puntos'].includes(bloque.id) ? '<p class="content-source">Revisión del contenido: 10 de octubre de 2026. Fuente: <a href="' + (bloque.id === 'adelantamientos' ? 'https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514' : 'https://revista.dgt.es/es/tramites/2025/0403-Recuperar-puntos.shtml') + '">información oficial ' + (bloque.id === 'adelantamientos' ? 'del BOE' : 'de la DGT') + '</a>. Consulta la norma vigente para el caso concreto.</p>' : '') +
 '      ' + otrosTemasHtml(bloque, todos) + '\n' +
 '    </div>\n' +
 '  </section>\n\n' +
@@ -194,12 +221,14 @@ function paginaHtml(bloque, todos) {
 '  ' + footerHtml() + '\n\n' +
 '  <!-- Widget flotante: aparece tras hacer scroll, fijo -->\n' +
 '  <div class="widget-flotante" id="widgetFlotante">\n' +
-'    <a href="https://play.google.com/store/apps/details?id=com.jesuskrastev.bali" target="_blank" rel="noopener">\n' +
+'    <a href="' + Plantillas.playHref('temario-widget') + '" target="_blank" rel="noopener"' + Plantillas.iosAttrs(Plantillas.AVISO_IPHONE, 'Avísame cuando salga en iPhone') + '>\n' +
 '      <i class="fab fa-google-play"></i> <span>¡No pierdas tu progreso! Sigue en la app</span>\n' +
 '    </a>\n' +
 '  </div>\n\n' +
+'  <script src="../js/iconos.js"></script>\n' +
 '  <script src="../js/nav.js"></script>\n' +
-'  <script src="../data/aprendizaje.js"></script>\n' +
+// Solo los datos de este tema: el archivo completo (data/aprendizaje.js) pesa más de 80 KB.
+'  <script>window.APRENDIZAJE_BLOQUES = [' + JSON.stringify(bloque).replace(/</g, '\\u003c') + '];</script>\n' +
 '  <script src="../js/aprendizaje-detalle.js"></script>\n' +
 '  <script src="../js/aprendizaje.js"></script>\n' +
 '  <script src="../js/aprendizaje-bloque.js"></script>\n' +
