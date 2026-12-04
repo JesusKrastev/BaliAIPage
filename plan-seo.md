@@ -1,301 +1,395 @@
 # Plan de SEO de Bali AI
 
-Revisión: 4 de diciembre de 2026. No se publica (la build no lo copia a `dist/`).
+Revisión: 4 de diciembre de 2026. Documento interno: la build no lo copia a `dist/`. Reúne el
+antiguo `estrategia-seo.md` y el plan anterior en un solo sitio.
 
 **Objetivo:** visitas orgánicas de gente que se está sacando el permiso B en España, convertidas en
-descargas de la app en Google Play. El tráfico de conductores que no están preparando el examen no
-cuenta como éxito.
+descargas de la app en Google Play. El tráfico de conductores que no preparan el examen no cuenta
+como éxito.
 
-## Resumen
+## Dónde estamos
 
-- **La base técnica está bien.** El HTML es estático y el contenido viene ya renderizado. Cada página
-  tiene título y canonical propios y un solo H1, y hay sitemap. Lighthouse da 100 en SEO.
-- **El problema es otro: casi no hay nada que hacer en la web.** Son 15 páginas y un único test de
-  10 preguntas. En este nicho ganan las webs donde se hacen tests de verdad, con cientos de
-  preguntas, tests por temas y simulacros.
-- **Lo que más va a mover la aguja, por orden:**
-  1. Dominio propio, antes de conseguir enlaces.
-  2. Convertir la web en un sitio donde se hacen tests (por tema y simulacro), con la app como sitio
-     donde se guardan los fallos.
-  3. Medir qué descargas vienen de la web.
-  4. Hacer marca fuera de la web: autoescuelas y vídeo corto.
-- **Lo que no compensa:** artículos para preguntas que ya responde el AI Overview, páginas por ciudad,
-  contenido generado en serie y el schema de FAQ o de cuestionario.
+- **Hecho en código** (apartado 3): dominio propio, la web convertida en capa gratuita del producto
+  (mini test, simulacro, calculadora, temario y señales), botones a Play medidos por ubicación,
+  contenido revisado con el Reglamento y rendimiento en verde en móvil.
+- **Te toca a ti** (apartado 4): Vercel, Search Console, Bing y Play Console. Sin eso no hay datos
+  para decidir lo siguiente.
+- **Pendiente en código** (apartado 5): más preguntas en la web, página de autor y más señales.
+  Cada punto lleva la condición que lo desbloquea.
 
-## 1. Diagnóstico
+## 1. Lo que condiciona la estrategia (verificado en la app)
 
-Auditoría del `dist/` que genera `npm run build` (lo mismo que se publica). Desde la sesión no se
-podía abrir la web en producción, así que los datos de rendimiento son de laboratorio en local.
-
-### Lo que ya está bien
-
-- Contenido en el HTML, sin depender de JavaScript para verse (unas 800 palabras por tema).
-- Títulos de 43 a 57 caracteres y descripciones de 142 a 162, todos distintos.
-- Canonical propio en todas las páginas, `robots.txt` abierto, sitemap con todas las URLs.
-- `MobileApplication`, `Organization`, `WebSite` y `BreadcrumbList` en JSON-LD.
-- Cada tema enlaza a los demás y lleva un mini test de 6 preguntas.
-- `build/verificar-seo.js` comprueba en cada build canonical, metadatos, JSON-LD y enlaces.
-
-### Problemas, por impacto
-
-**1. Dominio `baliaipage.vercel.app` (impacto alto).**
-John Mueller (Google) avisó en enero de 2026 de que los subdominios de hosting gratuito atraen mucho
-spam y contenido de poco esfuerzo, y que eso hace el SEO más difícil. Además pesan dos cosas:
-
-- Una URL de Vercel transmite poca confianza en un tema de seguridad vial.
-- Toda la autoridad que se gane ahora habrá que migrarla después.
-
-*Arreglo:* comprar un dominio propio (un `.es` cuesta pocos euros al año) y configurarlo en Vercel.
-`data/site.js` ya lee `SITE_URL`. Después:
-
-- Añadir en `vercel.json` una redirección 301 condicionada al host `baliaipage.vercel.app`.
-- Dar de alta el dominio en Search Console.
-- Si el dominio es `baliai.es`, cambiar la regla de `build/verificar-seo.js` que hoy lo rechaza.
-
-Hacerlo **antes** de pedir enlaces a autoescuelas.
-
-**2. Poco que hacer en la web (impacto alto).**
-Lo único interactivo es `test-dgt-gratis.html` (10 preguntas) y las 6 preguntas de cada tema.
-Búsquedas como "test dgt" son transaccionales: la gente quiere hacer un test, no leer.
-
-- Aleyda Solis, analizando el core update de mayo de 2026: en las búsquedas transaccionales ganaron
-  los sitios donde se completa la tarea.
-- Cyrus Shepard estudió más de 400 sitios: el 83,7 % de los que ganaron tráfico permitían completar
-  la tarea, frente al 50,2 % de los que perdieron. Es una correlación, no una prueba de causa.
-- La competencia (PracticaTest, Todotest, TigerTest, testdgt.eu…) tiene tests por tema, simulacros
-  y repaso de fallos.
-
-*Arreglo:* fase 2.
-
-**3. Títulos que atraen a conductores, no a alumnos (impacto medio).**
-La baliza V16 y los puntos del carnet los busca cualquier conductor. Eso da impresiones que no
-acaban en descargas. Los títulos afectados:
-
-- "Puntos del carnet: cuáles te quitan y cuáles no"
-- "Mantenimiento del coche y baliza V16"
-- "Tasas de alcohol y drogas al volante DGT"
-
-*Arreglo:* añadir la intención de examen ("…en el examen teórico DGT", "permiso B", "conductor
-novel"). Los títulos de los temas están en `build/generar-paginas-aprendizaje.js`. Cambiar también
-el H1 del hub `aprendizaje.html` ("El temario DGT, a la manera de Bali") por uno con la búsqueda:
-"Temario del examen teórico DGT (permiso B)".
-
-**4. Sin fuentes, autor ni fecha de revisión (impacto medio).**
-Solo 2 de los 12 temas enlazan al BOE o a la DGT, y ninguna página dice quién la escribe ni cuándo
-se revisó. Según Lily Ray, el E-E-A-T es reputación externa, así que esto no posiciona por sí solo.
-Pero en un tema de seguridad es lo mínimo, y ayuda a que la IA cite la página.
-
-*Arreglo:*
-
-- Añadir `fuentes` y `revisado` a cada bloque de `data/aprendizaje.js` y mostrarlos al final.
-- Crear una página "Quién hace Bali AI" con la persona real detrás de la app y un contacto.
-
-**5. Los mismos H2 genéricos en los 12 temas (impacto bajo-medio).**
-Los 12 temas repiten "Esquema", "Trucos para no olvidarlo" y "Confusiones típicas". AI Mode y AI
-Overviews citan fragmentos concretos de una página (Mike King lo llama "query fan-out"). Un H2 como
-"¿Quién tiene prioridad en una rotonda?" encaja con lo que se pregunta; "Esquema", no.
-
-*Arreglo:* en el render compartido `js/aprendizaje-detalle.js`, con el texto del H2 sacado de
-`data/aprendizaje.js`.
-
-**6. Rendimiento en móvil (impacto medio: el público estudia desde el móvil).**
-Lighthouse móvil, en local:
-
-| Página | Rendimiento | LCP | CLS |
-|---|---|---|---|
-| Portada | 80 | 5,1 s | 0 |
-| Tema (intersecciones) | 73 | 5,6 s | 0,14 |
-| Test gratis | 88 | 3,8 s | 0 |
-
-Causas:
-
-- Font Awesome entero, cargado desde cdnjs, bloquea el render en 14 páginas para unos veinte iconos.
-- `styles.css` (44 KB) y `home.css` también bloquean el render.
-- En los temas, `#detalleContenido` se desplaza al hidratarse (la causa exacta está por confirmar).
-- Hay imágenes más grandes que el tamaño al que se muestran (unos 210-240 KB de ahorro posible).
-- El favicon `img/bali.png` pesa 333 KB.
-
-Lighthouse también pide comprimir el texto, pero eso ya lo hace Vercel en producción.
-
-*Arreglo:* fase 1. Confirmar antes con PageSpeed Insights sobre la URL publicada.
-
-**7. No se sabe qué descargas vienen de la web (impacto alto para decidir).**
-Los enlaces a Google Play no llevan el parámetro `referrer`. Tampoco hay verificación de Search
-Console en el HTML. Si la propiedad no existe, hay que crearla. Ojo: en `*.vercel.app` no se puede
-usar la propiedad de dominio (pide DNS), solo la de prefijo de URL.
-
-*Arreglo:* añadir a cada enlace a Play
-`&referrer=utm_source%3Dweb%26utm_medium%3Dorganic%26utm_campaign%3D<página>`. Play Console muestra
-las referencias de terceros por `utm_source` y `utm_campaign`. La URL de Play está repetida en:
-
-- `data/site.js`
-- `js/aprendizaje-detalle.js`
-- `build/plantillas.js`
-- `build/generar-paginas-aprendizaje.js`
-
-**8. Detalles (impacto bajo).**
-
-- El sitemap solo tiene `lastmod` en 2 URLs, y es de octubre. Hay que poner la fecha real en todas o
-  quitarlo.
-- Al hub `aprendizaje.html` le falta el JSON-LD de `BreadcrumbList`.
-- Las 13 páginas con `FAQPage` ya no tendrán resultados enriquecidos: Google los dejó de mostrar en
-  todas las webs el 7 de mayo de 2026. Conviene mantener las FAQ visibles y no añadir más schema de
-  ese tipo.
-- No hay que copiar la nota de Google Play a un `aggregateRating`: las directrices de Google no
-  permiten marcar valoraciones recogidas en otras webs.
+| Hecho | Dónde, en el repo de la app | Consecuencia para la web |
+|---|---|---|
+| El contenido de estudio requiere suscripción. El paywall sale tras el onboarding y se configura en remoto (RevenueCat) | `PaywallScreen.kt`, `OnboardingGraph.kt`, `docs/APP_STORE_LISTING.md` | La web es la capa gratuita. Nunca «app gratis» ni «pruébala gratis»: la suscripción no tiene periodo de prueba (confirmado por el propietario) |
+| Las preguntas de práctica las genera Gemini en sesiones de 10. Hay además un banco fijo por lección | `GeneratePracticeTestUseCase.kt`, `domain/path/LessonQuestionBank.kt` | No competir por «preguntas oficiales DGT» ni prometer «+X mil preguntas». La ventaja es la adaptación y el tutor |
+| Los repasos salen de los fallos del alumno, reformulados | `ScopedReviewComposer` | Argumento de descarga: la web no guarda tus fallos y la app sí |
+| Simulacro: 30 preguntas, 30 minutos, máximo 3 fallos | `ExamRules.kt` | Cifras publicables. El simulacro de la web las copia |
+| Veredicto de preparación desde 3 simulacros: binomial con prior del 70 % y vida media de 10 días. «Listo» con ≥ 90 % y el último aprobado; «casi» con ≥ 60 % | `CalculateReadinessUseCase.kt` | La calculadora usa el mismo modelo (`js/preparacion.js`). Si la app lo cambia, se cambia aquí |
+| Solo Android; iOS sin publicar | `CLAUDE.md` de la app | En iPhone, los botones de Play llevan al test gratis o a «avísame» (`js/nav.js`) |
 
 ## 2. Estrategia
 
 ### Qué busca la gente y qué página le corresponde
 
-No hay volúmenes de búsqueda fiables desde aquí. El orden es por intención y hay que validarlo con
-Keyword Planner (da rangos gratis) y, pasadas 4-8 semanas, con Search Console.
+No hay volúmenes de búsqueda fiables desde aquí: el orden es por intención y competencia visible.
+Hay que validarlo con Keyword Planner y, pasadas 4-8 semanas, con Search Console.
 
-| Intención | Ejemplos de búsqueda | Página | Prioridad |
+| Intención | Ejemplos de búsqueda | Página | Estado |
 |---|---|---|---|
-| Hacer tests | test dgt, test dgt gratis, test permiso b, test dgt online | hub de tests (evolución de `test-dgt-gratis.html`) | Máxima |
-| Test de un tema | test señales de tráfico, test prioridad de paso, test rotondas | un test por bloque (nuevo) | Máxima |
-| Simulacro | simulacro examen teórico dgt, examen dgt 30 preguntas | simulacro (nuevo) | Alta |
-| Elegir app | app test dgt, mejor app para el teórico, app para aprobar el carnet | portada y ficha de Play | Alta |
-| Duda concreta de examen | quién tiene prioridad en una rotonda, distancia de seguridad examen, tasa de alcohol conductor novel | los 12 temas, reforzados | Media |
-| Novedades del examen | nuevas señales DGT examen, catálogo de señales 2025 | página nueva | Media (validar) |
-| Cómo es el examen | cuántas preguntas tiene el teórico, cuántos fallos se permiten | una página corta | Baja: la responde el AI Overview |
+| Hacer un test | test dgt gratis, test permiso b, test dgt online | `test-dgt-gratis.html` (10 preguntas) | Publicada. Falta banco (5.1) |
+| Test de un tema | test señales de tráfico, test prioridad de paso, test alcohol dgt | `aprendizaje/*.html` (6 preguntas cada uno) | Publicadas con títulos «Test de …» |
+| Simulacro | simulacro examen teórico dgt, examen dgt 30 preguntas | `simulacro-examen-teorico-dgt.html` | Publicada |
+| ¿Estoy preparado? | cuándo estoy preparado para el teórico, probabilidad de aprobar el teórico | `estoy-preparado-teorico.html` | Publicada. No hay otra herramienta así |
+| Elegir app | app test dgt con ia, app para el teórico dgt | portada y ficha de Play | Publicada |
+| Una señal | señal ceda el paso significado, señal prohibido adelantar | `senales/*.html` (11) | Publicadas. Ampliar con datos (5.3) |
+| Duda concreta | quién pasa primero en una rotonda, se puede pisar la línea continua, tasa de alcohol novel | H3 de «Confusiones típicas» en los temas | Publicadas |
+| Autoescuelas (B2B) | app para autoescuelas, test para alumnos de autoescuela | `autoescuelas.html` | Publicada |
+| Novedades del examen | cambios examen teórico 2027, nuevas señales dgt | página nueva | Pendiente de validar (5.4) |
+| Formato del examen | cuántos fallos se permiten, cuántas preguntas tiene el teórico | FAQ de la portada | Baja: la responde el AI Overview |
 
-**Excluir** (atraen conductores que no van a descargar): multas, consultar puntos, cursos de
+**No atacar** (no se puede ganar con este sitio o no es el producto): «test DGT» a secas, «test de
+conducir», «preguntas oficiales DGT», «autoescuela online». Los copan dgt.es, PracticaTest, Todotest
+y autoescuelas online con miles de URLs.
+
+**Excluir** (traen conductores que no van a descargar): multas, consultar puntos, cursos de
 recuperación de puntos, cita previa, renovar el carnet y comprar una baliza V16.
 
-### Por qué tests y no artículos
+### Por qué herramientas y tests, no artículos
 
-- **Google premia completar la tarea** en las búsquedas transaccionales: es lo que encontraron
-  Shepard y Aleyda Solis (apartado 1, punto 2).
+- **Google premia completar la tarea** en las búsquedas transaccionales. Aleyda Solis lo vio en el
+  core update de mayo de 2026. Cyrus Shepard estudió más de 400 sitios: el 83,7 % de los que ganaron
+  tráfico permitían completar la tarea, frente al 50,2 % de los que perdieron. Es una correlación,
+  no una prueba de causa.
 - **El AI Overview se come los clics informativos.** Ahrefs midió que la primera posición pierde
-  alrededor de un 58 % de CTR cuando hay un AI Overview. En el estudio de Kevin Indig sobre AI Mode,
-  la mediana de clics hacia otras webs fue cero. "¿Cuántos fallos se permiten?" se responde sin
-  entrar en ninguna web; un test no se puede hacer dentro de un AI Overview.
-- **El embudo sale solo:** el test de la web no guarda tus fallos y la app sí. Ese es el argumento
-  de descarga.
+  alrededor de un 58 % de CTR cuando hay AI Overview. En el estudio de Kevin Indig sobre AI Mode, la
+  mediana de clics hacia otras webs fue cero. Un test no se puede hacer dentro de un AI Overview.
+- **El embudo sale solo:** el test de la web no guarda tus fallos y la app sí.
 
 ### Qué no hacer
 
-- **Páginas por ciudad** ("test DGT Madrid"): el examen es el mismo en toda España, así que serían
-  páginas puerta.
-- **Cientos de páginas casi iguales generadas en serie:** Google lo trata como "scaled content
-  abuse" en su política de spam, da igual que las haga una IA o una persona.
-- **Reabrir un blog genérico.**
-- **Schema de FAQ o de cuestionario para conseguir resultados enriquecidos:** Google dejó de mostrar
-  los de FAQ en mayo de 2026 y los de "practice problems" en enero de 2026.
+- **Páginas por ciudad** («test DGT Madrid»): el examen es el mismo en toda España, serían páginas
+  puerta.
+- **Cientos de páginas casi iguales generadas en serie:** Google lo trata como *scaled content abuse*
+  en su política de spam, las haga una IA o una persona.
+- **Reabrir un blog genérico** (se retiró el 26 de noviembre de 2026).
+- **Schema para conseguir resultados enriquecidos que ya no existen:** Google dejó de mostrar los de
+  FAQ el 7 de mayo de 2026 y los de *practice problems* en enero de 2026.
+- **Copiar la nota de Google Play a un `aggregateRating`:** las directrices de Google solo admiten
+  valoraciones recogidas en tu propia web.
+- **Ventanas emergentes a pantalla completa en móvil** (*intrusive interstitials*): solo la barra fija
+  y los CTA en línea.
 - **Comprar enlaces.**
 
-## 3. Plan por fases
+## 3. Hecho
 
-### Fase 0. Decisiones y alta en herramientas (sin código)
+**Dominio y medición**
 
-- [ ] Decidir y comprar el dominio.
-- [ ] Search Console: crear la propiedad (de dominio si hay dominio propio; si no, de prefijo de URL
-      con meta etiqueta) y enviar `sitemap.xml`.
-- [ ] Bing Webmaster Tools: importar el sitio desde Search Console. Tiene un informe de citas en
-      Copilot.
-- [ ] Keyword Planner: sacar los rangos de la tabla del apartado 2.
-- [ ] Play Console: ver en el informe de adquisición qué búsquedas dentro de Play traen
-      instalaciones. Auditar la ficha con la skill `aso`.
+- La web vive en `https://apruebaconbali.app`, el valor por defecto de `SITE_URL` en `data/site.js`.
+  `vercel.json` redirige con un 301 cualquier ruta de `baliaipage.vercel.app` a la misma ruta del
+  dominio.
+- Cada botón a Play lleva `utm_source=web`, su `utm_campaign` y un `referrer` con los mismos UTM
+  (`site.playLink`). La lista de campañas está en el apartado 7.
+- Meta de Search Console opcional con la variable `GOOGLE_SITE_VERIFICATION`.
 
-### Fase 1. Arreglos técnicos y on-page
+**La web como capa gratuita** (33 URLs en el sitemap, 30 indexables y 3 legales)
 
-- [ ] Parámetro `referrer` con UTM en todos los enlaces a Play.
-- [ ] Títulos, descripciones y H1 con intención de examen (apartado 1, punto 3).
-- [ ] H2 en forma de pregunta en los temas.
-- [ ] Fuentes oficiales, fecha de revisión y autor en cada tema, y la página "Quién hace Bali AI".
-- [ ] Quitar Font Awesome (iconos en SVG inline), arreglar el CLS de los temas, `srcset` y tamaños
-      de imagen, favicon ligero.
-- [ ] `lastmod` real en el sitemap.
-- [ ] Con dominio propio: `SITE_URL`, redirección 301 por host y regla de `verificar-seo.js`.
+- Simulacro de 30 preguntas en 30 minutos sobre un banco de 71 preguntas del temario. Tiene
+  cronómetro, temas a repasar y reto por WhatsApp (`build/generar-simulacro.js`).
+- Calculadora «¿Estoy preparado?» con el modelo de la app (`build/generar-calculadora.js`).
+- Índice de señales y 11 páginas de señal, con el significado contrastado con el Reglamento
+  (`build/generar-senales.js`, `data/senales.js`).
+- Página para autoescuelas con el enlace listo para pegar en su web (`build/generar-autoescuelas.js`).
+- FAQ visible y reto por WhatsApp en el mini test (`build/generar-test.js`).
 
-### Fase 2. El activo principal: tests en la web
+**On-page**
 
-- [ ] Hub de tests con un test por bloque del temario: 20-30 preguntas por test, cada una con su
-      explicación y un enlace a la teoría.
-- [ ] Simulacro con el formato real del examen (30 preguntas, 30 minutos, aprobado con 3 fallos como
-      máximo), igual que el modo examen de la app.
-- [ ] Al terminar, mostrar los fallos y explicar que en la app se guardan y Bali los vuelve a
-      preguntar. Botón a Play con su `referrer`.
-- [ ] No publicar el banco entero: la app tiene que seguir aportando algo más (repaso adaptativo,
-      historial, chat).
-- [ ] Antes de publicar, comprobar en el repo de la app de dónde salen las preguntas. Solo preguntas
-      propias o con derechos claros, nunca copiadas de otras webs. La app manda.
+- Títulos y descripciones con intención de examen:
+  - portada: `data/seo.js`;
+  - temas: mapa `META` de `build/generar-paginas-aprendizaje.js`;
+  - hub: «Temario del teórico DGT: 12 temas con test gratis».
+- H1 de la portada con «test», «teórico» y «permiso B».
+- En cada tema, H2 del test con la búsqueda («Test de prioridad de paso: 6 preguntas con
+  explicación») y las confusiones típicas como H3.
+- Fuente y fecha de revisión en cada tema y cada señal («Revisado el … con el Reglamento General de
+  Circulación»). Sale de `revisado` en `data/aprendizaje.js` y `data/senales.js`, y es la misma fecha
+  del `dateModified` y del `lastmod` del sitemap.
+- Migas visibles y `BreadcrumbList` en todas las páginas interiores, el hub incluido.
+  `build/verificar-seo.js` comprueba que coinciden. La segunda miga de los temas es «Temario», como
+  en el menú.
+- La portada enlaza a los 12 temas. Navbar y footer llevan Temario, Señales, Test, Simulacro y
+  Autoescuelas.
+- Fuera la cifra sin verificar «+1.000 conductores ya han aprobado · 95,2 % de aprobados».
+- «Descargar en Google Play» en vez de «Descargar gratis»: con paywall, «gratis» trae desinstalaciones
+  y reseñas de una estrella.
 
-### Fase 3. Contenido diferencial, midiendo
+**Contenido corregido con el Reglamento General de Circulación**
 
-- [ ] **Señales.** Empezar por las nuevas o rediseñadas del catálogo de 2025 (Real Decreto 465/2025)
-      y por las parejas que más se confunden. Primero 20-40 páginas buenas, no 400, y ampliar solo si
-      Search Console muestra impresiones. La skill `programmatic-seo` sirve para la plantilla y el
-      control de calidad.
-- [ ] **"Examen teórico DGT: cómo es".** Una página corta, con fuentes, que haga de hub de enlaces
-      internos.
-- [ ] **"Las preguntas que más se fallan".** Cuando la app tenga datos suficientes, con datos propios
-      anonimizados y solo con cifras verificables. Es el tipo de contenido que cita la prensa.
+- **Línea continua:** ya no dice que no se cruza «nunca». El artículo 88 permite rebasarla en dos
+  casos, siempre sin peligro:
+  - para pasar un vehículo inmovilizado que ocupa tu carril (por avería o accidente, no por un atasco);
+  - para adelantar a ciclistas, peatones y animales.
 
-### Fase 4. Marca y enlaces (continuo)
+  A un turismo o un camión lentos no se les adelanta con línea continua. Desde octubre de 2026, al
+  adelantar a ciclistas fuera de poblado hay que ir al menos 20 km/h por debajo del límite de la vía
+  (artículo 85.4).
+- **Otras correcciones:**
+  - convencional con arcén: 90 km/h, no 100 (se derogó en 2019);
+  - el paso de peatones es una señal de indicación;
+  - la señal de curvas peligrosas;
+  - la autovía;
+  - bicicletas en autovía.
 
-- [ ] **Autoescuelas.** Cada una que use Bali AI y la enlace desde su web aporta un enlace del sector
-      y una mención. Hacer una página de autoescuelas con material listo para ellas.
-- [ ] **Vídeo corto** (TikTok, Shorts, Reels), por ejemplo "la pregunta trampa del día" con Bali. Es
-      donde está el público. Según Ahrefs (diciembre de 2025), las menciones en YouTube son lo que
-      más correlaciona con aparecer en respuestas de IA.
-- [ ] **Foros y Reddit:** responder dudas de verdad, sin spam.
+**Rendimiento y técnica**
 
-## 4. Cómo medir
+- Font Awesome sustituido por SVG en línea. Cada tema lleva en línea solo sus datos.
+- CLS a 0 gracias a la precarga de Nunito Sans.
+- Favicon de 48 px y `apple-touch-icon` de 180 px. Antes, cada página pedía `bali.png`, de 333 KB.
+- `srcset` y `sizes` en todas las imágenes: `build/optimizar-html.js` publica copias `.webp` reducidas
+  y las señales dejan de servirse en PNG. Sus `REGLAS` copian los anchos del CSS: si cambias uno en
+  `styles.css` o `home.css`, cámbialo allí.
+- Precarga del confeti de fondo de las cabeceras, que es el elemento LCP de las páginas interiores.
+- `lastmod` real por página en el sitemap.
 
+Lighthouse móvil en local, con servidor sin compresión (en producción debería salir algo mejor):
+
+| Página | Al empezar | Ahora |
+|---|---|---|
+| Portada | 80 · LCP 5,1 s | 97 · LCP 2,6 s · 336 KB |
+| Tema (intersecciones) | 73 · LCP 5,6 s · CLS 0,14 | 96 · LCP 2,8 s · CLS 0 · 322 KB |
+| Test gratis | 88 · LCP 3,8 s | 99 · LCP 2,3 s · 192 KB |
+| Señal (paso de peatones) | — | 99 · LCP 2,2 s · 195 KB |
+| Índice de señales / hub del temario | — | 98 · LCP 2,4 s |
+
+## 4. Te toca a ti (sin código)
+
+En este orden:
+
+1. **Vercel → Settings → Domains.** Que `apruebaconbali.app` sea el dominio de producción. Si añades
+   `www.apruebaconbali.app`, que redirija al dominio sin `www`: el canonical va sin `www`. Si tienes
+   la variable `SITE_URL` en Vercel, bórrala o ponle este dominio.
+   **Comprueba que `https://apruebaconbali.app` sirve la web antes de fusionar con `main`.** Con la
+   regla 301, `baliaipage.vercel.app` redirige al dominio.
+2. **Search Console.** Crea una propiedad de dominio `apruebaconbali.app` (verificación por TXT en el
+   DNS) y envía `https://apruebaconbali.app/sitemap.xml`. Si tenías una propiedad de
+   `baliaipage.vercel.app`, usa *Cambio de dirección* hacia la nueva. Si prefieres una propiedad de
+   prefijo de URL, pon el token en la variable `GOOGLE_SITE_VERIFICATION` de Vercel.
+3. **Bing Webmaster Tools.** Importa el sitio desde Search Console. Tiene un informe de citas en
+   Copilot.
+4. **Play Console.**
+   - En *Ficha de Play Store → Detalles de contacto → Sitio web*, pon `https://apruebaconbali.app`.
+     Es el enlace más fácil y más relevante que vas a conseguir.
+   - Revisa las dimensiones *UTM source* y *UTM campaign* de los informes de la ficha.
+5. **Firebase.** Instala la app desde un enlace etiquetado de la web y comprueba que la campaña llega
+   en `first_open` (Install Referrer). Si llega, podrás medir cuántos de la web pasan el paywall.
+6. **Keyword Planner.** Saca los rangos de volumen de la tabla del apartado 2.
+7. **PageSpeed Insights.** Pásalo sobre la URL publicada para tener datos de campo (CrUX) cuando haya
+   tráfico.
+8. **El 1 de enero**, cambia «2026» por «2027» en el título de la ficha de Play
+   («Bali AI: Test DGT 2026 con IA»).
+
+## 5. Pendiente en código
+
+**5.1 Más preguntas en la web.** Hoy hay 10 en el mini test, 6 por tema y un simulacro con un banco
+de 71. La competencia tiene cientos.
+
+- La fuente natural es `LessonQuestionBank` de la app: preguntas propias, sin problema de derechos.
+- Antes de publicar cada pregunta, hay que comprobarla con el Reglamento.
+- **Decide tú** cuántas se publican. Nunca el banco entero: la app tiene que seguir aportando algo
+  más (repaso de tus fallos, tutor, veredicto).
+
+**5.2 Página «Quién hace Bali AI».** Debe decir:
+
+- la persona real detrás de la app;
+- un contacto;
+- cómo se revisa el contenido.
+
+Según Lily Ray, el E-E-A-T es reputación externa, así que esto no posiciona por sí solo. Pero en un
+tema de seguridad vial es lo mínimo, y ayuda a que la IA cite la web. **Necesita tus datos y tu
+permiso.**
+
+**5.3 Más señales.** Hay 11 páginas y 39 imágenes en `img/aprendizaje/senales/`.
+
+- Solo con el significado contrastado con el Reglamento (regla de `CLAUDE.md`).
+- Primero las que tengan impresiones en Search Console y las nuevas del catálogo de 2025 (Real
+  Decreto 465/2025).
+- La skill `programmatic-seo` sirve para el control de calidad. Mejor 25 páginas completas que 39
+  finas.
+
+**5.4 Novedades del examen.** Solo si Keyword Planner o Search Console muestran demanda. Los medios
+de motor dominan esa búsqueda, pero la página puede atraer enlaces.
+
+**5.5 Prueba social.** Cuando la ficha tenga unas 30 reseñas, mostrar la valoración real de Google
+Play como texto, con enlace a la ficha y actualizada a mano. Nunca en el schema.
+
+**5.6 «Las preguntas que más se fallan».** Un estudio con datos agregados y anónimos de la app, y
+solo con cifras que se puedan enseñar. Es lo que cita la prensa de motor.
+
+**5.7 Correo de contacto.**
+
+- La web usa `appbaliai@gmail.com` (33 enlaces, legales incluidas).
+- La app usa `soporte@apruebaconbali.app` (`SupportLinks.kt`).
+- **Decide tú** cuál queda. El del dominio da más confianza.
+
+**5.8 CSS que bloquea el render.** `styles.css` pesa 54 KB, unos 10 KB comprimido. Partirlo o meter
+en línea el CSS crítico solo compensa si los datos de campo dan un LCP por encima de 2,5 s.
+
+## 6. De la web a la app
+
+```text
+Google (test, tema, duda, señal)
+  → página gratis que resuelve ya (test, tema, simulacro, calculadora, señal)
+    → resultado: el momento de más motivación («serían 9 fallos; el máximo es 3»)
+      → CTA concreto: «Repasar mis fallos en Bali AI» (utm_campaign por ubicación)
+        → ficha de Play → instalación → onboarding → paywall
+```
+
+- La web resuelve la duda primero y vende en el resultado, no en el primer pantallazo de un tema.
+- En iPhone, los botones de Play cambian a su alternativa (`data-ios-href` en `js/nav.js`): el
+  test gratis o «avísame».
+- El mini test y el simulacro se comparten por WhatsApp. Su `og:image` es un JPG de 1200×630, porque
+  WhatsApp no previsualiza bien WebP.
+
+## 7. Medición
+
+| `utm_campaign` | Dónde |
+|---|---|
+| `home-hero`, `home-menu`, `home-drive`, `home-barra-movil` | Portada |
+| `test-resultado`, `test-barra-movil` | Mini test |
+| `simulacro-resultado`, `simulacro-barra-movil` | Simulacro |
+| `calculadora-resultado`, `calculadora-barra-movil` | Calculadora |
+| `senal-barra-movil` | Páginas de señal |
+| `temario-quiz`, `temario-progreso`, `temario-widget` | Temario |
+| `autoescuelas` | Página de autoescuelas |
+| `cta-final`, `footer` | Bloques comunes de todas las páginas |
+
+- **Play Console:** filtra *UTM source* = `web` y desglosa por campaña. Comprueba en tu consola si
+  los informes cuentan clics o adquisiciones.
+- **Firebase:** campaña en `first_open` y cuántos pasan el paywall.
 - **Search Console:** impresiones y clics de búsquedas que no son de marca y llevan test, examen,
-  teórico o permiso. Tiene un filtro de marca desde noviembre de 2025.
-- **Play Console:** referencias de terceros por `utm_campaign` (qué página trae descargas) y términos
-  de búsqueda dentro de Play.
-- **Vercel Analytics** (ya instalado): clics en los botones de descarga.
-- **Frecuencia:** revisarlo cada mes. En una web nueva, el SEO tarda meses en notarse y nadie puede
-  garantizar posiciones.
+  teórico o permiso. Hay filtro de marca desde noviembre de 2025.
+- **Vercel Analytics** (ya instalado): visitas por página.
 
-## 5. Herramientas gratuitas
+Indicadores, por orden de importancia:
+
+1. instalaciones con `utm_source=web` que pasan el paywall (Firebase);
+2. clics a Play por `utm_campaign` (Play Console);
+3. clics orgánicos por intención (Search Console);
+4. posición media.
+
+Revísalo cada mes. En una web nueva, el SEO tarda meses en notarse y nadie puede garantizar
+posiciones.
+
+## 8. Datos estructurados
+
+- **Publicado:**
+  - `MobileApplication`, `Organization` y `WebSite` en la portada;
+  - `BreadcrumbList` en todas las páginas interiores;
+  - `Article` con `dateModified` en las señales;
+  - `FAQPage` donde hay FAQ visible.
+- **FAQ:** no da resultado enriquecido desde mayo de 2026, pero no estorba, porque marca lo mismo
+  que se ve. La de la portada sale de `data/seo.js`, así que la visible y la marcada no se
+  desincronizan.
+- **Comprobar** con el Rich Results Test tras publicar en el dominio.
+
+## 9. Autoridad fuera de la web
+
+Por orden de retorno por hora invertida:
+
+1. **Sitio web en la ficha de Play** (apartado 4).
+2. **Artículos de «mejores apps para el teórico»** que se actualizan cada año, por ejemplo
+   [tuapppara.com](https://tuapppara.com/aplicaciones/android/test-conducir/) y
+   [Mapfre Motor](https://www.motor.mapfre.es/consejos-practicos/seguridad-vial/5-apps-sacarte-carnet-conducir/).
+   Plantilla:
+
+   > Asunto: App para el teórico DGT con tutor con IA, para vuestra lista de 2027
+   >
+   > Hola, {nombre}: he visto vuestro artículo «{título}». Hago Bali AI, una app Android para el
+   > teórico del permiso B. Lo que no hace ninguna de la lista: un tutor con IA al que preguntar
+   > cualquier duda y un cálculo de la probabilidad de aprobar a partir de tus simulacros. Si os
+   > encaja para la actualización de 2027, os paso capturas y acceso completo para probarla.
+   > Ficha: {url de Play}. Web: https://apruebaconbali.app. Gracias, {firma}
+
+3. **Autoescuelas.** Cada una que enlace el mini test o el temario aporta un enlace del sector.
+   `autoescuelas.html` tiene el código listo para pegar.
+4. **Vídeo corto** (TikTok, Shorts, Reels). Formato: «¿Quién pasa primero?» en 15 segundos, con un
+   esquema de un tema, Bali como narrador y el enlace al tema en la bio. Según Ahrefs (diciembre de
+   2025), las menciones en YouTube son lo que más se relaciona con aparecer en respuestas de IA.
+5. **Centros educativos.** Profesores de ESO y FP que dan seguridad vial, y bibliotecas: ofrece el
+   temario como material de clase.
+6. **Comunidades** (Reddit, Forocoches, grupos de autoescuela). Responder dudas concretas con la
+   explicación completa, y el enlace solo cuando aporte. Nada de spam.
+7. **Datos para prensa** (5.6), cuando los haya.
+
+## 10. Herramientas gratuitas
 
 | Herramienta | Qué da gratis | Uso aquí |
 |---|---|---|
 | Google Search Console | Búsquedas reales, indexación, Core Web Vitals | Imprescindible. La fuente principal de keywords en cuanto haya impresiones |
-| Google Keyword Planner | Rangos de volumen (p. ej. 1K-10K) con una cuenta de Ads sin gasto | Ordenar las keywords de España por tamaño |
-| Google Trends | Interés relativo en el tiempo | Ver la estacionalidad (hipótesis por comprobar) |
-| PageSpeed Insights | Datos de campo (CrUX) y laboratorio | Confirmar LCP, CLS e INP en producción |
-| Rich Results Test | Valida el JSON-LD | Comprobar `MobileApplication` y `BreadcrumbList` |
-| Bing Webmaster Tools | Importa desde Search Console. Informe de citas en Copilot y Bing | Los únicos datos propios de citas en IA |
-| Ahrefs Webmaster Tools | Auditoría y backlinks de tus sitios verificados | Auditoría técnica mensual y enlaces que entran |
+| Google Keyword Planner | Rangos de volumen (p. ej. 1K-10K) con una cuenta de Ads sin gasto | Ordenar las keywords por tamaño |
+| Google Trends | Interés relativo en el tiempo | Estacionalidad (hipótesis por comprobar) |
+| PageSpeed Insights | Datos de campo (CrUX) y de laboratorio | Confirmar LCP, CLS e INP en producción |
+| Rich Results Test | Valida el JSON-LD | `MobileApplication` y `BreadcrumbList` |
+| Bing Webmaster Tools | Importa desde Search Console; informe de citas en Copilot y Bing | Los únicos datos propios de citas en IA |
+| Ahrefs Webmaster Tools | Auditoría y backlinks de tus sitios verificados | Auditoría mensual y enlaces que entran |
 | Screaming Frog | Rastreo de hasta 500 URLs | De sobra para todo el sitio |
-| Google Play Console | Adquisición por término de búsqueda, experimentos de ficha, fichas personalizadas | Lo que más rinde: ASO y medir la web |
-| Semrush, Ubersuggest, AnswerThePublic | Unas pocas consultas al día (límites según terceros) | Mirar competidores y preguntas long tail de vez en cuando |
+| Google Play Console | Adquisición por término de búsqueda, experimentos de ficha, UTM | ASO y medir la web |
+| Semrush, Ubersuggest, AnswerThePublic | Unas pocas consultas al día | Competidores y preguntas long tail de vez en cuando |
 
-## 6. Fuentes
+## 11. Fuentes
 
-Salen de la investigación web de esta sesión. developers.google.com no se podía abrir desde aquí,
-así que lo de Google viene de su documentación vía buscador y de medios que la citan. Tres datos de
-los que dependen recomendaciones (fin del FAQ, aviso sobre subdominios y estudio de Shepard) se
-contrastaron en varias fuentes.
+developers.google.com no se podía abrir desde la sesión. Lo de Google viene de su documentación
+vía buscador y de medios que la citan. Tres datos de los que dependen recomendaciones se
+contrastaron en varias fuentes:
+
+- el fin de los resultados de FAQ;
+- el aviso sobre subdominios gratuitos;
+- el estudio de Shepard.
 
 **Google**
 
-- Políticas de spam ("scaled content abuse"): https://developers.google.com/search/docs/essentials/spam-policies
-- Funciones de IA en la búsqueda: https://developers.google.com/search/docs/appearance/ai-features
-- Fin de los resultados de FAQ (7 de mayo de 2026): https://www.seroundtable.com/google-drops-faq-rich-results-41298.html
-- Fin de "practice problems": https://www.seroundtable.com/google-drops-practice-problems-structured-data-help-docs-40705.html
-- Mueller sobre subdominios gratuitos: https://www.searchenginejournal.com/googles-mueller-free-subdomain-hosting-makes-seo-harder/565249/
-- Core Web Vitals: https://developers.google.com/search/docs/appearance/core-web-vitals
+- [Políticas de spam (*scaled content abuse*)](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Funciones de IA en la búsqueda](https://developers.google.com/search/docs/appearance/ai-features)
+- [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)
+- [Datos estructurados de aplicaciones](https://developers.google.com/search/docs/appearance/structured-data/software-app?hl=es-419)
+- [Fin de los resultados de FAQ (7 de mayo de 2026)](https://www.seroundtable.com/google-drops-faq-rich-results-41298.html)
+- [Fin de *practice problems*](https://www.seroundtable.com/google-drops-practice-problems-structured-data-help-docs-40705.html)
+- [Mueller sobre subdominios gratuitos](https://www.searchenginejournal.com/googles-mueller-free-subdomain-hosting-makes-seo-harder/565249/)
+- [Play Console: adquisición y UTM](https://support.google.com/googleplay/android-developer/answer/9859173)
 
 **Especialistas y estudios**
 
-- Cyrus Shepard, más de 400 sitios: https://www.searchenginejournal.com/what-400-sites-reveal-about-organic-traffic-gains/571632/
-- Aleyda Solis, core update de mayo de 2026: https://www.aleydasolis.com/en/ai-search/google-may-2026-core-update-analysis-intent-market-fit-and-source-type-drove-the-biggest-visibility-shifts
-- Lily Ray sobre E-E-A-T y búsqueda con IA: https://peec.ai/blog/the-future-of-seo-and-ai-search-a-conversation-with-lily-ray
-- Marie Haynes, core update de junio de 2025: https://www.mariehaynes.com/analyzing-pages-that-improved-following-the-june-2025-core-update/
-- Kevin Indig, comportamiento en AI Mode: https://www.growth-memo.com/p/what-our-ai-mode-user-behavior-study
-- Mike King, cómo funciona AI Mode: https://ipullrank.com/how-ai-mode-works
-- Ahrefs, AI Overviews y CTR: https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
-- Ahrefs, menciones de marca y AI Overviews: https://ahrefs.com/blog/ai-overview-brand-correlation/
+- [Cyrus Shepard, más de 400 sitios](https://www.searchenginejournal.com/what-400-sites-reveal-about-organic-traffic-gains/571632/)
+- [Aleyda Solis, core update de mayo de 2026](https://www.aleydasolis.com/en/ai-search/google-may-2026-core-update-analysis-intent-market-fit-and-source-type-drove-the-biggest-visibility-shifts)
+- [Lily Ray sobre E-E-A-T y búsqueda con IA](https://peec.ai/blog/the-future-of-seo-and-ai-search-a-conversation-with-lily-ray)
+- [Marie Haynes, core update de junio de 2025](https://www.mariehaynes.com/analyzing-pages-that-improved-following-the-june-2025-core-update/)
+- [Kevin Indig, comportamiento en AI Mode](https://www.growth-memo.com/p/what-our-ai-mode-user-behavior-study)
+- [Mike King, cómo funciona AI Mode](https://ipullrank.com/how-ai-mode-works)
+- [Ahrefs, AI Overviews y CTR](https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/)
+- [Ahrefs, menciones de marca y AI Overviews](https://ahrefs.com/blog/ai-overview-brand-correlation/)
 
-## 7. Skills instaladas
+**Normativa y examen**
+
+- [Reglamento General de Circulación (BOE, texto consolidado)](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514)
+- [Artículo 88 del Reglamento (Iberley)](https://www.iberley.es/legislacion/articulo-88-reglamento-general-circulacion)
+- [RACE: rebasar la línea continua para adelantar](https://www.race.es/rebasar-linea-continua-para-adelantar)
+- [Diariomotor: adelantar con línea continua](https://www.diariomotor.com/dgt/normativa/adelantar-linea-continua)
+- [Motor.es: adelantar a un ciclista con línea continua](https://www.motor.es/practicos/adelantar-ciclista-linea-continua-2024101302.html)
+- [Sportlife: reforma del Reglamento en vigor y ciclistas](https://www.sportlife.es/noticias/ya-esta-en-vigor-la-reforma-del-reglamento-general-de-circulacion-como-afecta-a-los-ciclistas_333658_102.html)
+- [Motorpasión: 20 km/h menos para adelantar a ciclistas](https://www.motorpasion.com/seguridad/ha-entrado-vigor-dgt-obligaa-reducir-velocidad-20-km-h-para-adelantar-a-ciclistas)
+- [DGT: requisitos y presentación a examen](https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/requisitos-preparacion-y-presentacion-a-examen/)
+- [DGT: actualización del catálogo de señales (2025)](https://www.dgt.es/comunicacion/notas-de-prensa/20250610-el-gobierno-aprueba-la-actualizacion-del-catalogo-oficial-de-senales-de-trafico)
+- [RACE: cambios en el teórico](https://www.race.es/cambios-teorico-coche)
+
+**Competencia**
+
+- [PracticaTest](https://practicatest.com/tests/permiso-B)
+- [Todotest (App Store)](https://apps.apple.com/app/todotest/id488225258)
+- [Test de conducir 2026 (Play)](https://play.google.com/store/apps/details?id=com.test.dgt)
+- [Aptorr (Play)](https://play.google.com/store/apps/details?id=com.aptorr.app)
+- [TraficoTest (App Store)](https://apps.apple.com/app/id6742774337)
+
+## 12. Skills instaladas
 
 Están en `.agents/skills/` (con enlace desde `.claude/skills/`) y leen el contexto de
 `.agents/product-marketing.md`. Las cifras de instalaciones son de agregadores de skills.sh y
@@ -303,14 +397,14 @@ aproximadas.
 
 | Skill | Origen | Para qué aquí |
 |---|---|---|
-| `seo-audit` | coreyhaines31/marketingskills (la más instalada de SEO, unas 240.000) | Repetir esta auditoría |
+| `seo-audit` | coreyhaines31/marketingskills (la más instalada de SEO, unas 240.000) | Repetir la auditoría |
 | `ai-seo` | ídem (unas 153.000) | AI Overviews, ChatGPT y Perplexity |
-| `programmatic-seo` | ídem (unas 152.000) | Plantillas de señales y de tests sin caer en contenido fino |
+| `programmatic-seo` | ídem (unas 152.000) | Señales y tests en serie sin caer en contenido fino |
 | `schema` | ídem | JSON-LD |
-| `site-architecture` | ídem | Estructura de URLs del hub de tests |
+| `site-architecture` | ídem | Estructura de URLs y enlazado interno |
 | `aso` | ídem | Ficha de Google Play |
 | `competitors` | ídem | Páginas de comparación, si algún día compensan |
 | `content-strategy`, `copywriting`, `marketing-psychology` | ídem (ya estaban) | Textos y planificación |
-| `performance`, `core-web-vitals` | addyosmani/web-quality-skills (Addy Osmani, equipo de Chrome) | Fase 1: rendimiento |
+| `performance`, `core-web-vitals` | addyosmani/web-quality-skills (Addy Osmani, equipo de Chrome) | Rendimiento |
 
 No se instaló AgriciDaniel/claude-seo: es una suite grande, con subagentes, que solapa con estas.

@@ -26,8 +26,9 @@ La raíz no tiene código fuente propio. Contiene:
 - **Escritos a mano y retocados por la build:** `aprendizaje.html` (`build/generar-seo.js`
   sustituye su navbar, su footer, su CTA y el grid `#bloquesGrid`) y las legales
   `privacidad.html`, `terminos.html` y `eliminar-cuenta.html` (sustituye su navbar y su footer).
-- **Generados:** `index.html`, `test-dgt-gratis.html`, `aprendizaje/*.html`,
-  `sitemap.xml` y `robots.txt`. Se cambian en `data/` o `build/`, no a mano.
+- **Generados:** `index.html`, `test-dgt-gratis.html`, `simulacro-examen-teorico-dgt.html`,
+  `estoy-preparado-teorico.html`, `autoescuelas.html`, `senales-de-trafico.html`, `senales/*.html`,
+  `aprendizaje/*.html`, `sitemap.xml` y `robots.txt`. Se cambian en `data/` o `build/`, no a mano.
 - `vercel.json` publica `dist/`, cachea `/img/(.*)` durante 7 días y redirige a la portada las URLs
   del antiguo blog (`/blog` y `/blog/*`), que se retiró el 2026-11-26.
 - `package.json` define `prebuild`, `build` y `seo:check`. La única dependencia declarada es `sharp`.
@@ -69,7 +70,8 @@ La raíz no tiene código fuente propio. Contiene:
 - El sitio usa Nunito y Nunito Sans (`img/fonts/`, licencia OFL) y capturas reales de la app
   en `img/app/pantallas/`.
 - Integraciones externas a las que enlazan las páginas: Vercel Insights
-  (`/_vercel/insights/script.js`), Font Awesome desde cdnjs y la ficha de Google Play.
+  (`/_vercel/insights/script.js`) y la ficha de Google Play. Los iconos de Font Awesome Free van
+  como SVG en línea (CC BY 4.0, con la atribución en un comentario), sin cargar nada de cdnjs.
 - Navegador: claves de `localStorage` `baliAprendizajeProgreso`, `baliAprendizajeRacha` y
   `baliAprendizajeMicroLogro`.
 

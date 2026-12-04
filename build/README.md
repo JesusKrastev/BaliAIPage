@@ -16,7 +16,8 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
 - `preparar-recursos-app.js`: `app-sources/<name>.png` → `img/app/<name con guiones>.webp`.
   Las portadas (`*_cover`) salen a 960 px de ancho y el resto a 640 px. También convierte las
   capturas reales de `app-sources/pantallas/<name>.jpeg` (720×1600): recorta la barra de estado
-  y los botones del sistema y las publica a 560 px en `img/app/pantallas/<name>.webp`.
+  y los botones del sistema y las publica a 560 px en `img/app/pantallas/<name>.webp`. Y saca de
+  `img/bali.png` los iconos del navegador: `img/favicon-48.png` y `img/apple-touch-icon.png` (180 px).
 
 `npm run build` (en este orden):
 
@@ -34,11 +35,14 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
    Antes reescribe estas páginas:
    - `index.html`: `<title>`, las metas `description`/`og:*`/`twitter:*`, el JSON-LD
      `MobileApplication`, `<h4>` → `<h3>`, y la FAQ.
-   - `aprendizaje.html`: navbar, footer, CTA, `#bloquesGrid`, y el texto «Aprendizaje — Bali AI»
-     pasa a ser el título SEO.
+   - `aprendizaje.html`: navbar, footer, CTA, `#bloquesGrid`, las migas visibles con su
+     `BreadcrumbList` (región `schema`), y el texto «Aprendizaje — Bali AI» pasa a ser el título SEO.
    - `privacidad.html`, `terminos.html` y `eliminar-cuenta.html`: navbar y footer.
 9. `optimizar-html.js` → añade `width`/`height` a cada `<img>` de `dist/**/*.html` y fuerza
-   `fetchpriority="high" loading="eager"` en `.hero-mascot`, `.detalle-header-img` y `.senal-hero`
+   `fetchpriority="high" loading="eager"` en `.hero-mascot`, `.detalle-header-img` y `.senal-hero`.
+   A cada imagen que casa con una de sus `REGLAS` le añade `srcset` y `sizes`, con copias `.webp`
+   reducidas (`<nombre>-<ancho>w.webp`, solo en `dist/`). Las `REGLAS` copian el ancho con que
+   `styles.css` y `home.css` pintan cada imagen: si cambias uno en el CSS, cámbialo allí.
 10. `verificar-seo.js` → comprueba `dist/` (también como `npm run seo:check`)
 
 Módulos compartidos:
@@ -71,7 +75,10 @@ Otros:
 - `generar-seo.js` publica en `dist/` solo las rutas del sitemap, `styles.css`, `home.css`, `robots.txt`,
   `sitemap.xml`, `img/`, `js/` y `data/aprendizaje-indice.js`, que genera con los campos de las
   tarjetas del índice del temario. Es el único archivo de `data/` que carga el navegador.
-- El sitemap pone `lastmod` = `site.reviewed` en todas las rutas salvo las legales.
+- El `lastmod` del sitemap es el `revisado` de cada tema y de cada señal (la misma fecha que
+  muestran) y, en el resto de páginas, `site.lastmod[ruta]` o `site.reviewed`. Las legales no lo
+  llevan. `generar-seo.js` lanza un error si una fecha no es `AAAA-MM-DD`, y
+  `generar-paginas-aprendizaje.js` si un tema no tiene `revisado`.
 - `iconos.enLinea` lanza un error si queda un `<i class="… fa-…">` que no sabe convertir o si un
   icono no está en `data/iconos.js`.
 - `generar-senales.js` lanza un error si una señal no tiene imagen, apunta a un tema que no existe
@@ -84,11 +91,12 @@ Otros:
   - meta description presente y títulos sin repetir;
   - JSON-LD válido;
   - todos los `href`/`src` internos y anclas existen;
-  - todos los `<img>` con `width`/`height`;
+  - todos los `<img>` con `width`/`height`, y que existan las copias de su `srcset`;
+  - el `BreadcrumbList` de cada página igual a sus migas visibles;
   - todas las páginas alcanzables desde la portada;
   - la FAQ de `seo.js` visible en la portada;
   - en `dist/` no aparece `https://baliai.es` ni se publican `.agents`, `.git`, `build`,
-    `package.json` o `app.md`.
+    `package.json`, `app.md` o `plan-seo.md`.
 - `optimizar-html.js` lanza un error si un `<img>` apunta fuera de `dist/`.
 - `preparar-recursos-app.js` solo regenera un WebP si falta o si
   es más antiguo que su PNG. `comprimir-ilustraciones.js` procesa cada PNG que encuentra.
@@ -100,13 +108,15 @@ Otros:
   `sitemap.xml`, `robots.txt`, `senales/*.html`, `aprendizaje/*.html` y `js/iconos.js`.
 - `generar-seo.js` crea `dist/` y copia allí los archivos. En el HTML publicado sustituye
   `https://baliai.es` por `site.url`, inyecta el preload de `nunito-latin.woff2` y
-  `nunito-sans-latin.woff2`, quita los enlaces vacíos a Instagram y Twitter / X, cambia
+  `nunito-sans-latin.woff2` (y el de `img/confeti.svg` en las páginas con cabecera de confeti, que
+  es su elemento LCP), quita los enlaces vacíos a Instagram y Twitter / X, cambia
   `#opiniones` por `index.html#juegos`, convierte los iconos a SVG en línea y quita la hoja de
   Font Awesome.
-- `optimizar-html.js` reescribe en el sitio los HTML de `dist/`.
+- `optimizar-html.js` reescribe en el sitio los HTML de `dist/` y escribe las copias `-<ancho>w.webp`
+  junto a cada imagen de `dist/img/`. Solo rehace las que faltan o son más viejas que la imagen del repo.
 - `comprimir-ilustraciones.js` **borra** cada `.png` de `img/aprendizaje/` después de
   convertirlo.
-- `preparar-recursos-app.js` escribe en `img/app/`.
+- `preparar-recursos-app.js` escribe en `img/app/`, `img/favicon-48.png` e `img/apple-touch-icon.png`.
 - `verificar-interfaz.js` abre Chrome sin interfaz contra `http://127.0.0.1:4173`. Si existe
   `QA_SCREENSHOTS`, guarda capturas en esa carpeta.
 
