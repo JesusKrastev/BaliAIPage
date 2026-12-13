@@ -5,7 +5,6 @@ const site = require('../data/site');
 const seo = require('../data/seo');
 const assets = require('../data/app-assets');
 const screens = require('../data/app-screens');
-const bloques = require('../data/aprendizaje');
 const templates = require('./plantillas');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const alt = name => esc(assets.find(a => a.name === name).alt);
@@ -73,23 +72,6 @@ const schoolPoints = [
   ['onboarding_gift', 'A la medida de tu autoescuela', 'Hablamos de cómo ofrecérselo a tus alumnos según cómo trabajes.']
 ];
 
-// Temas del temario web, enlazados desde la portada con el nombre con el que se buscan.
-const topicAnchors = {
-  'senales-verticales': 'Señales de tráfico verticales',
-  'velocidad-distancias': 'Velocidad y distancia de seguridad',
-  'senales-horizontales': 'Marcas viales y líneas',
-  'normas-generales': 'Normas generales de circulación',
-  'adelantamientos': 'Dónde está prohibido adelantar',
-  'intersecciones': 'Prioridad de paso en cruces y rotondas',
-  'autopistas': 'Autopistas y autovías',
-  'alcohol-drogas-fatiga': 'Tasas de alcohol y drogas',
-  'vehiculo-mantenimiento': 'Mantenimiento y baliza V16',
-  'accidentes-primeros-auxilios': 'Accidentes y protocolo PAS',
-  'sanciones-puntos': 'Puntos del carnet y sanciones',
-  'casos-especiales': 'Ciclistas, peatones y niebla'
-};
-const topics = bloques.filter(b => b.disponible).map(b => `<li><a href="aprendizaje/${b.id}.html">${esc(topicAnchors[b.id] || b.titulo)}<span aria-hidden="true">→</span></a></li>`).join('');
-
 const stopHtml = (s, i) => `
 <article class="parada${i % 2 ? ' parada-invertida' : ''}" id="${s.id}">
 <div class="parada-visual reveal">
@@ -108,9 +90,9 @@ ${s.note ? `<p class="aviso">${s.note}</p>` : ''}
 </div>
 </article>`;
 
-// En Android sobra el botón de iPhone; en iPhone, el de Google Play pasa a ser el test gratis
-// y el de «muy pronto» pasa a pedir aviso (clases de styles.css y data-ios-* de js/nav.js).
-const playButton = `<a class="boton boton-naranja boton-grande" href="${esc(site.playLink('home-hero'))}" target="_blank" rel="noopener"${templates.iosAttrs('test-dgt-gratis.html', 'Haz el test DGT gratis')}>${templates.PLAY_ICON}<span>Descargar en Google Play</span></a>`;
+// En Android sobra el botón de iPhone; en iPhone se oculta el de Google Play y el de «muy pronto»
+// pasa a pedir aviso (clases de styles.css y data-ios-* de js/nav.js).
+const playButton = `<a class="boton boton-naranja boton-grande no-ios" href="${esc(site.playLink('home-hero'))}" target="_blank" rel="noopener">${templates.PLAY_ICON}<span>Descargar en Google Play</span></a>`;
 const appleButton = `<span class="boton boton-pizarra boton-grande boton-pronto no-android no-ios" role="note" aria-label="App Store: muy pronto">${templates.APPLE_ICON}<span>iPhone, muy pronto</span></span><a class="boton boton-pizarra boton-grande solo-ios" href="${esc(templates.AVISO_IPHONE)}">${templates.APPLE_ICON}<span>Avísame cuando salga en iPhone</span></a>`;
 
 const html = `<!DOCTYPE html>
@@ -126,7 +108,7 @@ const html = `<!DOCTYPE html>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': site.url + '/#organization', name: site.name, url: site.url + '/', logo: site.url + '/img/bali.png', email: 'appbaliai@gmail.com' })}</script>
 </head><body class="home">
 <a class="skip-link" href="#contenido">Ir al contenido</a>
-${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="aprendizaje.html">Temario gratis</a></li><li><a href="test-dgt-gratis.html">Test gratis</a></li><li><a href="simulacro-examen-teorico-dgt.html">Simulacro</a></li><li><a href="autoescuelas.html">Autoescuelas</a></li><li><a class="btn-cta" href="' + esc(site.playLink('home-menu')) + '" target="_blank" rel="noopener">Descargar</a></li></ul>')}
+${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="#como-funciona">Pregunta a Bali</a></li><li><a href="senales-de-trafico.html">Señales</a></li><li><a href="autoescuelas.html">Autoescuelas</a></li><li><a class="btn-cta" href="' + esc(site.playLink('home-menu')) + '" target="_blank" rel="noopener">Descargar</a></li></ul>')}
 <main id="contenido">
 
 <section class="inicio">
@@ -137,7 +119,6 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 <p class="inicio-sub">Simulacros de 30 preguntas, repaso de tus fallos y un tutor con IA para tus dudas. Rachas, monedas y premios para que estudiar un poco cada día se convierta en costumbre.</p>
 <div class="inicio-botones">${playButton}${appleButton}</div>
 <p class="inicio-nota">Android · Descarga gratuita</p>
-<a class="inicio-test no-ios" href="test-dgt-gratis.html">¿Aún no? <strong>Haz el test DGT gratis</strong>: 10 preguntas sin cuenta <span aria-hidden="true">→</span></a>
 <a class="inicio-escuelas" href="#autoescuelas"><strong>¿Tienes una autoescuela?</strong> Ofrécesela a tus alumnos <span aria-hidden="true">→</span></a>
 </div>
 <div class="inicio-escena">
@@ -196,19 +177,11 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 </div>
 </section>
 
-<section class="temas" id="temario" aria-labelledby="temas-titulo">
-<div class="container">
-<div class="cabecera"><p class="etiqueta">Gratis en la web, sin cuenta</p><h2 id="temas-titulo">Practica el teórico por temas <span>antes de descargar.</span></h2><p>Esquemas, trucos y un test con explicación en cada tema del permiso B.</p></div>
-<ul class="temas-lista">${topics}</ul>
-<p class="temas-mas"><a class="boton boton-pizarra" href="simulacro-examen-teorico-dgt.html">Simulacro gratis de 30 preguntas</a><a class="temas-todos" href="test-dgt-gratis.html">Mini test de 10 preguntas <span aria-hidden="true">→</span></a><a class="temas-todos" href="estoy-preparado-teorico.html">¿Estoy preparado? <span aria-hidden="true">→</span></a><a class="temas-todos" href="aprendizaje.html">Ver todo el temario <span aria-hidden="true">→</span></a></p>
-</div>
-</section>
-
 <!-- SEO:content:start --><!-- SEO:content:end -->
 ${templates.ctaHtml().replace(/\.\.\//g, '')}
 </main>
 ${templates.footerHtml().replace(/\.\.\//g, '')}
-<a class="mobile-download" href="${esc(site.playLink('home-barra-movil'))}" target="_blank" rel="noopener"${templates.iosAttrs('test-dgt-gratis.html', 'Haz el test DGT gratis')}>${templates.PLAY_ICON}Descargar Bali AI en Google Play</a>
+<a class="mobile-download" href="${esc(site.playLink('home-barra-movil'))}" target="_blank" rel="noopener"${templates.iosAttrs(templates.AVISO_IPHONE, 'Avísame cuando salga en iPhone')}>${templates.PLAY_ICON}Descargar Bali AI en Google Play</a>
 <script src="js/nav.js" defer></script><script src="js/home.js" defer></script><script defer src="/_vercel/insights/script.js"></script>
 </body></html>`;
 fs.writeFileSync(path.join(__dirname, '../index.html'), html);

@@ -8,7 +8,14 @@
       "permanent": true
     },
     { "source": "/blog", "destination": "/", "permanent": true },
-    { "source": "/blog/:path*", "destination": "/", "permanent": true }
+    { "source": "/blog/:path*", "destination": "/", "permanent": true },
+    { "source": "/aprendizaje/senales-verticales.html", "destination": "/senales-de-trafico.html", "permanent": true },
+    { "source": "/aprendizaje/senales-horizontales.html", "destination": "/senales-de-trafico.html", "permanent": true },
+    { "source": "/aprendizaje.html", "destination": "/", "permanent": true },
+    { "source": "/aprendizaje/:path*", "destination": "/", "permanent": true },
+    { "source": "/test-dgt-gratis.html", "destination": "/", "permanent": true },
+    { "source": "/simulacro-examen-teorico-dgt.html", "destination": "/", "permanent": true },
+    { "source": "/estoy-preparado-teorico.html", "destination": "/", "permanent": true }
   ],
   "headers": [
     { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }

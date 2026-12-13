@@ -6,7 +6,7 @@
   'use strict';
 
   // La app solo está en Google Play. <html> recibe es-ios, es-android o es-escritorio, y en iPhone
-  // cada enlace con data-ios-href cambia a su alternativa (el test gratis o «avísame»).
+  // cada enlace con data-ios-href cambia a su alternativa («avísame cuando salga»).
   // BaliDispositivo.adaptar(raiz) repite el cambio en contenido que se pinta después.
   var ua = navigator.userAgent;
   var esIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -74,13 +74,13 @@
   var btnCompartir = document.getElementById('btnCompartir');
   if (btnCompartir) {
     btnCompartir.addEventListener('click', function () {
-      var data = { title: document.title, text: 'Repasa el temario del teórico DGT gratis con esquemas, trucos y mini tests.', url: location.origin + location.pathname };
+      var data = { title: document.title, text: 'Prepara el teórico DGT con Bali AI: tests, simulacros y repaso de fallos con IA.', url: location.origin + location.pathname };
       if (navigator.share) {
         navigator.share(data).catch(function () {});
       } else {
         navigator.clipboard.writeText(data.url).then(function () {
           var textoOriginal = btnCompartir.innerHTML;
-          btnCompartir.innerHTML = '<i class="fas fa-check"></i> Enlace copiado';
+          btnCompartir.innerHTML = '✓ Enlace copiado';
           setTimeout(function () { btnCompartir.innerHTML = textoOriginal; }, 2200);
         }).catch(function () {});
       }

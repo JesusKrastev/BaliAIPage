@@ -1,8 +1,6 @@
 /* ===== BALI AI — Navbar, footer y CTA compartidos entre generadores =====
-   Las rutas van con el prefijo "../" porque generar-paginas-aprendizaje.js escribe
-   páginas a un nivel de profundidad (aprendizaje/*.html). generar-home.js,
-   generar-test.js y generar-seo.js también los usan para páginas de la raíz y
-   quitan ese "../". */
+   Las rutas van con el prefijo "../" porque generar-senales.js escribe páginas a un
+   nivel de profundidad (senales/*.html). Las páginas de la raíz quitan ese "../". */
 
 var site = require('../data/site');
 /* Enlace etiquetado a Google Play, ya escapado para un atributo HTML. */
@@ -30,10 +28,8 @@ function navbarHtml(activo) {
     '        Bali<span>AI</span>\n' +
     '      </a>\n' +
     '      <ul class="nav-links">\n' +
-    '        <li><a href="../aprendizaje.html"' + clase('aprendizaje') + '>Temario gratis</a></li>\n' +
+    '        <li><a href="/#funciones">Qué incluye</a></li>\n' +
     '        <li><a href="../senales-de-trafico.html"' + clase('senales') + '>Señales</a></li>\n' +
-    '        <li><a href="../test-dgt-gratis.html"' + clase('test') + '>Test gratis</a></li>\n' +
-    '        <li><a href="../simulacro-examen-teorico-dgt.html"' + clase('simulacro') + '>Simulacro</a></li>\n' +
     '        <li><a href="../autoescuelas.html"' + clase('autoescuelas') + '>Autoescuelas</a></li>\n' +
     '        <li><a href="/#descargar" class="btn-cta">Descargar</a></li>\n' +
     '      </ul>\n' +
@@ -60,16 +56,9 @@ function footerHtml() {
     '          <div class="footer-title">App</div>\n' +
     '          <a href="/#funciones" class="footer-link">Funciones</a>\n' +
     '          <a href="/#como-funciona" class="footer-link">Cómo funciona</a>\n' +
+    '          <a href="../senales-de-trafico.html" class="footer-link">Señales de tráfico</a>\n' +
     '          <a href="../autoescuelas.html" class="footer-link">Para autoescuelas</a>\n' +
     '          <a href="/#descargar" class="footer-link">Descargar</a>\n' +
-    '        </div>\n' +
-    '        <div>\n' +
-    '          <div class="footer-title">Practica gratis</div>\n' +
-    '          <a href="../test-dgt-gratis.html" class="footer-link">Mini test DGT</a>\n' +
-    '          <a href="../simulacro-examen-teorico-dgt.html" class="footer-link">Simulacro de 30 preguntas</a>\n' +
-    '          <a href="../estoy-preparado-teorico.html" class="footer-link">¿Estoy preparado?</a>\n' +
-    '          <a href="../aprendizaje.html" class="footer-link">Temario del permiso B</a>\n' +
-    '          <a href="../senales-de-trafico.html" class="footer-link">Señales de tráfico</a>\n' +
     '        </div>\n' +
     '        <div>\n' +
     '          <div class="footer-title">Legal</div>\n' +
@@ -128,7 +117,7 @@ function ctaHtml() {
     '  </section>';
 }
 
-/* Documento completo para las páginas nuevas (simulacro, calculadora, autoescuelas, señales).
+/* Documento completo para las páginas interiores generadas (autoescuelas, señales).
    o: { ruta ('/x.html' o '/senales/x.html'), title, description, ogImage?, ogType?, jsonLd: [],
         activo, bodyClass?, main (HTML dentro de <main>), scripts: ['js/x.js'], barra? (HTML de la barra fija) }
    Las rutas internas se escriben como en la raíz; en páginas de un nivel se les antepone "../". */

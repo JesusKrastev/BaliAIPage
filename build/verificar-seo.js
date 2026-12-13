@@ -4,7 +4,6 @@ const assert = require('assert/strict');
 const root = path.join(__dirname, '../dist');
 const site = require('../data/site').url;
 const seo = require('../data/seo');
-const bloques = require('../data/aprendizaje');
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 assert.equal(new Set(urls).size, urls.length, 'URLs duplicadas en sitemap');
@@ -76,8 +75,6 @@ for (const f of seo.faq) {
   assert.ok(home.includes('<summary>' + f.pregunta + '</summary>'), 'FAQ visible: ' + f.pregunta);
   assert.ok(home.includes('<p>' + f.respuesta + '</p>'), 'Respuesta visible: ' + f.pregunta);
 }
-const hub = fs.readFileSync(path.join(root, 'aprendizaje.html'), 'utf8');
-for (const b of bloques.filter(b => b.disponible)) assert.ok(hub.includes('href="aprendizaje/' + b.id + '.html"'), 'Bloque no enlazado en HTML: ' + b.id);
 assert.ok(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Sitemap: ' + site + '/sitemap.xml'));
 for (const privatePath of ['.agents', '.git', 'build', 'package.json', 'app.md', 'plan-seo.md']) assert.ok(!fs.existsSync(path.join(root, privatePath)), 'Archivo interno publicado: ' + privatePath);
 console.log('SEO verificado: ' + urls.length + ' páginas con canonical, metadatos, JSON-LD y enlaces internos válidos.');

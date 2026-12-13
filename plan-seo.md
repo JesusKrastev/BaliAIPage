@@ -1,5 +1,10 @@
 # Plan de SEO de Bali AI
 
+> **Aviso (2026-12-13):** el temario web, el mini test, el simulacro y la calculadora «¿Estoy
+> preparado?» se retiraron del sitio: ese contenido no se quiere regalar en la web. `vercel.json`
+> redirige sus URLs. Todo lo que este plan diga sobre «la web como capa gratuita» y sobre esas
+> páginas está desfasado; del contenido solo quedan las páginas de señales.
+
 Revisión: 4 de diciembre de 2026. Documento interno: la build no lo copia a `dist/`. Reúne el
 antiguo `estrategia-seo.md` y el plan anterior en un solo sitio.
 

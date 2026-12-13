@@ -131,7 +131,7 @@ button { font-family: inherit; }
 
 /* ===== Pie ===== */
 footer { position: relative; background: var(--noche-2); border-top: 1px solid rgba(255, 255, 255, .06); padding: 64px 0 28px; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 36px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; }
 .footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 900; font-size: 1.4rem; margin-bottom: 14px; }
 .footer-brand img { width: 38px; height: 38px; }
 .footer-brand span { color: var(--naranja); }

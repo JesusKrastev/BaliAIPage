@@ -9,10 +9,7 @@ const root = path.resolve(__dirname, '../dist');
 // <img>. `sizes` es el atributo que recibe el navegador y `max` el mayor ancho, en px CSS, que puede llegar a
 // tener (si no se da, el mayor px de `sizes` fuera de los paréntesis). Si cambias un ancho en el CSS, cámbialo aquí.
 const REGLAS = [
-  // Temas: la cabecera ocupa una columna de 250 px y, en móvil, el ancho de la tarjeta; la ilustración lateral, 280-320 px.
-  { img: /class="[^"]*\bdetalle-header-img\b/, sizes: '(max-width: 768px) calc(100vw - 92px), 250px', max: 676 },
-  { img: /class="[^"]*\bdetalle-ilustracion-secundaria\b/, sizes: '(max-width: 1024px) 320px, 280px' },
-  // Señales: la grande de su página, las tarjetas del índice y las de los temas (.senal-grid).
+  // Señales: la grande de su página y las tarjetas del índice.
   { img: /class="[^"]*\bsenal-hero\b/, sizes: '(max-width: 768px) 96px, 244px' },
   { img: /class="[^"]*\bsenal-tarjeta-img\b/, sizes: '92px' },
   { img: /src="[^"]*\/senales\/senal-/, sizes: '(max-width: 480px) 130px, 180px' },
@@ -66,7 +63,7 @@ async function procesar(dir) {
       const { width, height } = metadatos.get(asset);
       let optimized = tag.replace(/\s(?:width|height|srcset|sizes)="[^"]*"/g, '');
       optimized = optimized.replace('<img', '<img width="' + width + '" height="' + height + '"');
-      const hero = /class="[^"]*(?:hero-mascot|detalle-header-img|senal-hero)/.test(tag);
+      const hero = /class="[^"]*(?:hero-mascot|senal-hero)/.test(tag);
       if (hero) optimized = optimized.replace(/\s(?:loading|fetchpriority)="[^"]*"/g, '').replace('<img', '<img fetchpriority="high" loading="eager"');
       const regla = /\.(?:webp|png|jpe?g)$/i.test(src[1]) && REGLAS.find(r => r.img.test(tag));
       if (regla) {

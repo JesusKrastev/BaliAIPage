@@ -1,5 +1,7 @@
 # Bali AI: base de contenido SEO
 
+> **Aviso (2026-12-13):** el temario web, el mini test, el simulacro y la calculadora se retiraron del sitio (y el blog, el 2026-11-26). Lo que este documento diga sobre esas páginas está desfasado.
+
 Revisión: 10 de octubre de 2026.
 
 ## Producto y fuentes

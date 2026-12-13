@@ -8,7 +8,7 @@ const playLink = campaign => playUrl + '&utm_source=web&utm_campaign=' + campaig
 const googleVerification = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
 if (googleVerification && !/^[\w-]+$/.test(googleVerification)) throw new Error('GOOGLE_SITE_VERIFICATION no parece un token de Search Console');
 // Fecha del último cambio de contenido de cada página para el lastmod del sitemap. `reviewed` vale para las
-// páginas que no estén en `lastmod`; los temas y las señales llevan su propio `revisado` en data/.
-const reviewed = '2026-12-03';
-const lastmod = { '/test-dgt-gratis.html': '2026-12-04' };
+// páginas que no estén en `lastmod`; las señales llevan su propio `revisado` en data/senales.js.
+const reviewed = '2026-12-13';
+const lastmod = {};
 module.exports = { url, name: 'Bali AI', reviewed, lastmod, playUrl, playLink, googleVerification };
