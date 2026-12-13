@@ -35,6 +35,14 @@ for (const url of urls) {
     const value = match[1].replace(/&amp;/g, '&');
     if (/^(?:mailto:|tel:|data:|#)/.test(value) || value.startsWith('/_vercel/')) continue;
     const resolved = new URL(value, url);
+    if (resolved.hostname === 'play.google.com') {
+      const params = resolved.searchParams;
+      const referrer = new URLSearchParams(params.get('referrer'));
+      assert.ok(params.get('utm_campaign'), file + ': Google Play sin campaña');
+      assert.equal(params.get('utm_source'), 'web', file + ': origen de Play');
+      assert.equal(referrer.get('utm_campaign'), params.get('utm_campaign'), file + ': campaña de instalación distinta');
+      assert.equal(referrer.get('utm_source'), 'web', file + ': origen de instalación');
+    }
     if (resolved.origin !== site) continue;
     const target = path.join(root, resolved.pathname === '/' ? 'index.html' : resolved.pathname.slice(1));
     assert.ok(fs.existsSync(target), file + ': recurso inexistente ' + value);

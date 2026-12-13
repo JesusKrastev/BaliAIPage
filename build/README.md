@@ -38,7 +38,7 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
 
 Módulos compartidos:
 
-- `plantillas.js`: `{ paginaBase(o), migas(items, pre), navbarHtml(activo), footerHtml(), ctaHtml(),
+- `plantillas.js`: `{ paginaBase(o), migas(items, pre), navbarHtml(activo), footerHtml(), ctaHtml(campaign, senales),
   playHref(campaign), iosAttrs(href, texto), AVISO_IPHONE, MAILTO_AUTOESCUELA, PLAY_ICON, APPLE_ICON }`.
   `playHref` es `site.playLink` escapado para un atributo HTML. `paginaBase` monta el documento
   completo de las páginas interiores generadas (head, Open Graph, JSON-LD, navbar, CTA, footer, scripts) y

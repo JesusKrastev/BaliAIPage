@@ -267,14 +267,12 @@ Google (test, tema, duda, señal)
 
 | `utm_campaign` | Dónde |
 |---|---|
-| `home-hero`, `home-menu`, `home-drive`, `home-barra-movil` | Portada |
-| `test-resultado`, `test-barra-movil` | Mini test |
-| `simulacro-resultado`, `simulacro-barra-movil` | Simulacro |
-| `calculadora-resultado`, `calculadora-barra-movil` | Calculadora |
-| `senal-barra-movil` | Páginas de señal |
-| `temario-quiz`, `temario-progreso`, `temario-widget` | Temario |
+| `home-hero`, `home-menu`, `home-repaso`, `home-drive`, `home-barra-movil` | Portada |
+| `examen`, `suspender` y sus variantes con `-barra-movil` | Páginas del examen |
+| `senal-{slug}-barra-movil` | Barra móvil de cada señal |
 | `autoescuelas` | Página de autoescuelas |
-| `cta-final`, `footer` | Bloques comunes de todas las páginas |
+| `{pagina}-cta-final` | Bloque final de descarga. La portada usa `home` y las señales usan `senales-{slug}` |
+| `footer` | Pie común |
 
 - **Play Console:** filtra *UTM source* = `web` y desglosa por campaña. Comprueba en tu consola si
   los informes cuentan clics o adquisiciones.

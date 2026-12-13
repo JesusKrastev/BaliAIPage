@@ -114,7 +114,7 @@
 .drive-bocadillo { position: absolute; z-index: 2; top: 6%; left: 8%; transform: rotate(-4deg); }
 .drive-texto h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.05; margin-bottom: 18px; }
 .drive-texto p:not(.etiqueta) { color: var(--texto-2); font-size: 1.12rem; font-weight: 600; margin-bottom: 14px; max-width: 520px; }
-.drive-texto .boton { margin-top: 18px; }
+.parada-texto .boton, .drive-texto .boton { margin-top: 18px; }
 
 /* ===== Autoescuelas ===== */
 .escuelas { position: relative; padding: 110px 0; background: radial-gradient(ellipse 50% 70% at 20% 50%, rgba(255, 107, 44, .18), transparent 70%), var(--noche-2); scroll-margin-top: 70px; }

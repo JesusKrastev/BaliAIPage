@@ -44,7 +44,7 @@ for (const s of senales) {
       migas.ld
     ],
     main,
-    barra: `<a class="mobile-download" href="${T.playHref('senal-barra-movil')}" target="_blank" rel="noopener"${T.iosAttrs(T.AVISO_IPHONE, 'Avísame cuando salga en iPhone')}>${T.PLAY_ICON}Practica señales en Bali AI</a>`
+    barra: `<a class="mobile-download" href="${T.playHref('senal-' + s.slug + '-barra-movil')}" target="_blank" rel="noopener"${T.iosAttrs(T.AVISO_IPHONE, 'Avísame cuando salga en iPhone')}>${T.PLAY_ICON}Practica señales en Bali AI</a>`
   });
   fs.mkdirSync(path.join(root, 'senales'), { recursive: true });
   fs.writeFileSync(path.join(root, ruta.slice(1)), html);

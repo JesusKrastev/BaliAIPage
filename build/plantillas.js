@@ -72,7 +72,7 @@ function footerHtml() {
     '        <div>\n' +
     '          <div class="footer-title">Contacto</div>\n' +
     '          <a href="mailto:appbaliai@gmail.com" class="footer-link">appbaliai@gmail.com</a>\n' +
-    '          <a href="' + playHref('footer') + '" class="footer-link" target="_blank" rel="noopener">Bali AI en Google Play</a>\n' +
+    '          <a href="' + playHref('footer') + '" class="footer-link" target="_blank" rel="noopener"' + iosAttrs(AVISO_IPHONE, 'Avísame cuando salga en iPhone') + '>Bali AI en Google Play</a>\n' +
     '        </div>\n' +
     '      </div>\n' +
     '      <div class="footer-bottom">\n' +
@@ -82,17 +82,21 @@ function footerHtml() {
     '  </footer>';
 }
 
-function ctaHtml() {
+function ctaHtml(campaign, senales = false) {
+  const titulo = senales ? 'Practica las señales del permiso B con Bali AI' : 'Prepara el teórico del permiso B con Bali AI';
+  const texto = senales
+    ? '¿Confundes dos señales? Pregunta al tutor con IA en qué se diferencian y practica con los tests de la app.'
+    : 'Haz simulacros de 30 preguntas y repasa tus fallos con preguntas reformuladas por la IA.';
   return '' +
     '<section class="cta" id="descargar">\n' +
     '    <div class="container">\n' +
     '      <div class="cta-card">\n' +
     '        <img src="../img/happy_bali.webp" alt="Bali te espera" class="cta-mascot">\n' +
-    '        <h2>Tu siguiente sesión de estudio empieza en Bali AI</h2>\n' +
-    '        <p class="cta-subtexto">Practica con tests, repasa tus fallos con IA y sigue tu progreso desde el móvil.</p>\n' +
-    '        <p class="cta-social-proof">Android hoy, iPhone muy pronto · Descarga gratuita</p>\n' +
+    '        <h2>' + titulo + '</h2>\n' +
+    '        <p class="cta-subtexto">' + texto + '</p>\n' +
+    '        <p class="cta-social-proof">Disponible en Android · Estudiar requiere suscripción</p>\n' +
     '        <div class="store-buttons">\n' +
-    '          <a href="' + playHref('cta-final') + '" class="store-btn no-ios" target="_blank" rel="noopener">\n' +
+    '          <a href="' + playHref(campaign + '-cta-final') + '" class="store-btn no-ios" target="_blank" rel="noopener">\n' +
     '            ' + PLAY_ICON + '\n' +
     '            <div class="store-btn-text">\n' +
     '              <div class="store-btn-label">Descargar en</div>\n' +
@@ -126,6 +130,7 @@ function ctaHtml() {
    Las rutas internas se escriben como en la raíz; en páginas de un nivel se les antepone "../". */
 function paginaBase(o) {
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  const campaign = o.ruta.slice(1).replace(/\.html$/, '').replace(/\//g, '-');
   var profundo = o.ruta.split('/').length > 2;
   var pre = profundo ? '../' : '';
   var url = site.url + o.ruta;
@@ -142,7 +147,7 @@ function paginaBase(o) {
     '<link rel="icon" type="image/png" sizes="48x48" href="' + pre + 'img/favicon-48.png"><link rel="apple-touch-icon" href="' + pre + 'img/apple-touch-icon.png"><link rel="stylesheet" href="' + pre + 'styles.css">\n' +
     ld + '\n</head>\n<body' + (o.bodyClass ? ' class="' + o.bodyClass + '"' : '') + '>\n' +
     '<a class="skip-link" href="#contenido">Ir al contenido</a>\n' + fix(navbarHtml(o.activo)) + '\n' +
-    '<main id="contenido">\n' + o.main + '\n' + fix(ctaHtml()) + '\n</main>\n' + fix(footerHtml()) + '\n' + (o.barra || '') +
+    '<main id="contenido">\n' + o.main + '\n' + fix(ctaHtml(campaign, o.activo === 'senales')) + '\n</main>\n' + fix(footerHtml()) + '\n' + (o.barra || '') +
     '<script src="' + pre + 'js/nav.js" defer></script>' + (o.scripts || []).map(function (s) { return '<script src="' + pre + s + '" defer></script>'; }).join('') +
     '<script defer src="/_vercel/insights/script.js"></script>\n</body>\n</html>\n';
 }
