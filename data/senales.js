@@ -1,7 +1,8 @@
 // Páginas de señales (senales/*.html, build/generar-senales.js). Solo entran señales con imagen
 // propia en img/aprendizaje/senales/ y con el significado contrastado con el Reglamento General de
 // Circulación (RD 1428/2003). El código solo se pone cuando está comprobado: si dudas, déjalo vacío.
-// Cada señal enlaza otras señales (relacionadas, por slug).
+// Cada señal enlaza otras señales (relacionadas, por slug). `tipo` decide su grupo en el índice:
+// Prioridad, Prohibición, Obligación, Peligro, Indicación o Marca vial (las pintadas en la calzada).
 // `revisado` es la fecha de la última revisión de esa señal: sale en la página, en dateModified y en el sitemap.
 module.exports = [
   {
@@ -146,5 +147,135 @@ module.exports = [
     extra: { titulo: 'Autovía y autopista, ¿qué cambia?', texto: 'Para conducir un turismo, las normas son prácticamente las mismas. La diferencia más preguntada es la de las bicicletas: en autovía pueden ir por el arcén con condiciones; en autopista, nunca.' },
     relacionadas: ['velocidad-maxima', 'sentido-obligatorio', 'prohibido-adelantar'],
     pregunta: { enunciado: '¿Cuál es el límite genérico de velocidad para un turismo en autovía?', opciones: ['100 km/h', '120 km/h', '130 km/h'], correcta: 1, explicacion: 'En autopistas y autovías, el límite genérico para turismos es de 120 km/h, salvo que una señal marque otro.' }
+  },
+  {
+    slug: 'estacionamiento', revisado: '2026-12-13', codigo: 'S-17', nombre: 'Señal de estacionamiento', tipo: 'Indicación', imagen: 'senal-aparcamiento.png',
+    titulo: 'Señal de estacionamiento (S-17): qué significa | Bali AI',
+    descripcion: 'La señal azul con la P blanca indica un lugar donde está autorizado estacionar. Qué significan sus paneles, errores típicos del examen y una pregunta de test.',
+    resumen: 'Aquí está autorizado estacionar.',
+    forma: 'Cuadrado azul con una P blanca. Al ser cuadrada y azul, es una señal de indicación: informa, no obliga.',
+    significa: 'Indica un emplazamiento donde está autorizado el estacionamiento de vehículos. Una inscripción o un símbolo pueden reservarlo a ciertas clases de vehículos, y una indicación de tiempo limita cuánto puedes dejar el coche.',
+    hacer: ['Lee el panel que la acompaña: puede reservar la zona a un tipo de vehículo o limitar el tiempo.', 'Estaciona dentro de las plazas marcadas, sin ocupar dos.', 'Deja el vehículo de forma que no estorbe la circulación ni la salida de otros.', 'Si no hay plazas libres, sigue buscando: la señal autoriza estacionar en el emplazamiento, no en sus accesos.'],
+    errores: ['Confundirla con una señal de obligación por ser azul. Las de obligación son redondas; esta es cuadrada e informa.', 'No leer el panel inferior y estacionar en una zona reservada o más tiempo del permitido.', 'Pensar que autoriza a estacionar en cualquier punto de la calle, aunque otra señal o una marca amarilla lo prohíban.'],
+    extra: { titulo: 'Parada y estacionamiento no son lo mismo', texto: 'Parada es inmovilizar el vehículo menos de dos minutos y sin que el conductor lo abandone. Si pasas de dos minutos o te alejas del coche, es estacionamiento.' },
+    relacionadas: ['prohibido-estacionar', 'linea-amarilla-continua', 'zigzag-amarillo'],
+    pregunta: { enunciado: 'Una señal cuadrada azul con una P blanca indica…', opciones: ['Que es obligatorio estacionar en ese lugar', 'Un emplazamiento donde está autorizado estacionar', 'Que está prohibido parar'], correcta: 1, explicacion: 'Es una señal de indicación: informa de que en ese emplazamiento se puede estacionar. No obliga a nada.' }
+  },
+  {
+    slug: 'cadenas-para-nieve', revisado: '2026-12-13', codigo: 'R-412', nombre: 'Señal de cadenas para nieve', tipo: 'Obligación', imagen: 'senal-cadenas-obligatorias.png',
+    titulo: 'Señal de cadenas para nieve (R-412): qué significa | Bali AI',
+    descripcion: 'La señal azul con un neumático con cadenas te obliga a no seguir sin cadenas para nieve u otro dispositivo autorizado. Qué hacer, errores típicos y test.',
+    resumen: 'No sigas sin cadenas u otro dispositivo autorizado.',
+    forma: 'Círculo azul con un neumático con cadenas en blanco. Círculo azul significa obligación.',
+    significa: 'Te obliga a no proseguir la marcha sin cadenas para nieve u otros dispositivos autorizados, que actúen al menos en una rueda a cada lado del mismo eje motor.',
+    hacer: ['Detente en un lugar seguro, fuera de la calzada si puedes, y coloca las cadenas antes de continuar.', 'Ponlas en las ruedas motrices: al menos una a cada lado del mismo eje motor.', 'Con las cadenas puestas, circula despacio y con suavidad: sin acelerones ni frenazos.', 'Si no llevas cadenas ni otro dispositivo autorizado, no puedes seguir por ese tramo.'],
+    errores: ['Creer que es una recomendación. Es una obligación: sin cadenas no se continúa.', 'Poner las cadenas en las ruedas que no son motrices.', 'Confundirla con la señal de peligro por pavimento deslizante, que es triangular y solo avisa.'],
+    extra: { titulo: '¿Dónde se encuentra esta señal?', texto: 'Es habitual en puertos de montaña y tramos con nieve o hielo. Suele ir acompañada de paneles que informan del estado de la carretera.' },
+    relacionadas: ['pavimento-deslizante', 'curvas-peligrosas', 'sentido-obligatorio'],
+    pregunta: { enunciado: 'Encuentras una señal circular azul con un neumático con cadenas. ¿Qué significa?', opciones: ['Que se recomienda usar cadenas', 'Que no puedes continuar sin cadenas para nieve u otro dispositivo autorizado', 'Que está prohibido circular con cadenas'], correcta: 1, explicacion: 'Las señales circulares azules obligan. Esta obliga a no proseguir la marcha sin cadenas u otros dispositivos autorizados.' }
+  },
+  {
+    slug: 'via-ciclista', revisado: '2026-12-13', codigo: 'R-407a', nombre: 'Señal de vía reservada para ciclos', tipo: 'Obligación', imagen: 'senal-paso-obligatorio-ciclistas.png',
+    titulo: 'Señal de vía reservada para ciclos (R-407a) | Bali AI',
+    descripcion: 'La señal azul con una bicicleta obliga a los ciclistas a usar esa vía y prohíbe a los demás utilizarla. Qué hacer como conductor, errores típicos y test.',
+    resumen: 'Los ciclos, por aquí; los demás, no.',
+    forma: 'Círculo azul con una bicicleta en blanco.',
+    significa: 'Obliga a los conductores de ciclos a circular por la vía a cuya entrada está situada y prohíbe a los demás usuarios utilizarla.',
+    hacer: ['Si conduces un coche, no circules, pares ni estaciones en esa vía.', 'Al girar o salir de un garaje cruzando una vía ciclista, mira antes y deja pasar a quien circule por ella.', 'Antes de abrir la puerta junto a un carril bici, comprueba que no viene nadie.', 'Si vas en bicicleta, estás obligado a usar esa vía en lugar de la calzada.'],
+    errores: ['Pensar que solo informa de que hay un carril bici. Es una señal de obligación para los ciclos y de prohibición para el resto.', 'Parar «un momento» sobre la vía ciclista para dejar o recoger a alguien.', 'Confundirla con la señal triangular de peligro por ciclistas, que solo avisa de que pueden aparecer.'],
+    extra: { titulo: 'Triangular o circular: la diferencia', texto: 'La señal triangular con una bicicleta avisa de un peligro: puede haber ciclistas que salgan a la vía o la crucen. La circular azul reserva la vía para ellos.' },
+    relacionadas: ['sentido-obligatorio', 'paso-de-peatones', 'entrada-prohibida'],
+    pregunta: { enunciado: 'Una señal circular azul con una bicicleta blanca, situada a la entrada de una vía, significa que…', opciones: ['Los ciclos deben circular por ella y los demás usuarios no pueden utilizarla', 'Los ciclistas tienen prohibido el paso', 'Hay un aparcamiento de bicicletas'], correcta: 0, explicacion: 'Es una señal de obligación: reserva la vía a los ciclos, que deben usarla, y prohíbe su uso a los demás usuarios.' }
+  },
+  {
+    slug: 'linea-continua', revisado: '2026-12-13', codigo: '', nombre: 'Línea continua', tipo: 'Marca vial', imagen: 'senal-linea-continua.png',
+    titulo: 'Línea continua: cuándo se puede pisar o cruzar | Bali AI',
+    descripcion: 'La línea continua no se puede atravesar ni pisar, con dos excepciones contadas. Qué significa, cuándo se puede rebasar y los errores típicos del examen.',
+    resumen: 'No la atravieses ni circules sobre ella.',
+    forma: 'Línea blanca longitudinal sin interrupciones, pintada sobre la calzada. Puede ser sencilla o doble.',
+    significa: 'Ningún conductor debe atravesarla ni circular con su vehículo sobre ella. Cuando separa los dos sentidos de circulación, tampoco puedes circular por la izquierda de ella. Una línea doble continua significa lo mismo.',
+    hacer: ['Mantente en tu carril: no la pises ni la cruces para adelantar, girar o cambiar de sentido.', 'Si quieres adelantar, espera a que la línea de tu lado pase a ser discontinua.', 'Para girar a la izquierda, hazlo solo donde la marca lo permita.', 'Si hay un obstáculo o un ciclista, aplica las dos excepciones de abajo, y solo si no creas peligro.'],
+    errores: ['Decir que no se puede cruzar «nunca». El Reglamento prevé dos excepciones.', 'Adelantar a un turismo o a un camión lentos pisando la continua: eso no está permitido.', 'Creer que una retención es un vehículo inmovilizado. La excepción vale para una avería o un accidente, no para un atasco.'],
+    extra: { titulo: 'Las dos excepciones', texto: 'Puedes rebasarla, siempre sin peligro, para pasar un vehículo inmovilizado que ocupa tu carril por avería o accidente, y para adelantar a ciclistas, peatones y animales. Fuera de esos casos, no se cruza.' },
+    relacionadas: ['linea-discontinua', 'linea-mixta', 'prohibido-adelantar'],
+    pregunta: { enunciado: 'Circulas por una carretera con línea continua y delante va un camión muy lento. ¿Puedes adelantarlo cruzando la línea?', opciones: ['Sí, si no viene nadie de frente', 'No: la línea continua no se puede atravesar para adelantar a un vehículo lento', 'Sí, si señalizo la maniobra'], correcta: 1, explicacion: 'La línea continua solo se puede rebasar para pasar un vehículo inmovilizado o para adelantar a ciclistas, peatones y animales, y siempre sin peligro.' }
+  },
+  {
+    slug: 'linea-discontinua', revisado: '2026-12-13', codigo: '', nombre: 'Línea discontinua', tipo: 'Marca vial', imagen: 'senal-linea-discontinua.png',
+    titulo: 'Línea discontinua: qué significa y cuándo cruzarla | Bali AI',
+    descripcion: 'La línea discontinua separa carriles y se puede cruzar para adelantar o cambiar de carril cuando es seguro. Qué hacer y los errores típicos del examen.',
+    resumen: 'Separa carriles; puedes cruzarla si es seguro.',
+    forma: 'Línea blanca longitudinal formada por trazos separados entre sí.',
+    significa: 'Delimita los carriles para guiar la circulación. No puedes circular sobre ella, pero sí atravesarla cuando sea necesario y la seguridad lo permita: para adelantar, cambiar de carril o girar.',
+    hacer: ['Circula centrado en tu carril, sin pisar la línea.', 'Antes de cruzarla, mira por los espejos, comprueba el ángulo muerto y señaliza.', 'Adelanta solo si tienes visibilidad y espacio suficientes para volver a tu carril sin obligar a nadie a frenar.', 'Vuelve a tu carril en cuanto termines la maniobra.'],
+    errores: ['Pensar que la discontinua da permiso para adelantar siempre. Solo permite cruzarla: la maniobra tiene que ser segura.', 'Circular un buen rato pisando la línea, a caballo entre dos carriles.', 'No fijarse en cuándo la discontinua pasa a ser continua.'],
+    extra: { titulo: 'Blanca en la calzada, amarilla en el borde', texto: 'Una línea discontinua blanca entre carriles regula por dónde circulas. Una línea discontinua amarilla junto al bordillo no tiene nada que ver: regula el estacionamiento.' },
+    relacionadas: ['linea-continua', 'linea-mixta', 'linea-amarilla-discontinua'],
+    pregunta: { enunciado: 'Una línea longitudinal discontinua en el centro de la calzada…', opciones: ['Prohíbe adelantar', 'Puede atravesarse para adelantar si la maniobra es segura', 'Obliga a circular por el arcén'], correcta: 1, explicacion: 'La línea discontinua delimita carriles y puede cruzarse cuando sea necesario y no haya peligro.' }
+  },
+  {
+    slug: 'linea-mixta', revisado: '2026-12-13', codigo: '', nombre: 'Línea continua y discontinua juntas', tipo: 'Marca vial', imagen: 'senal-linea-mixta.png',
+    titulo: 'Línea continua y discontinua juntas: quién puede cruzar | Bali AI',
+    descripcion: 'Cuando hay una línea continua pegada a una discontinua, solo cuenta la que queda en tu lado. Qué significa, qué hacer y el error típico del examen.',
+    resumen: 'Manda la línea que queda en tu lado.',
+    forma: 'Dos líneas blancas longitudinales pegadas: una continua y otra discontinua.',
+    significa: 'Cuando una línea continua está adosada a una discontinua, solo debes tener en cuenta la que está situada en el lado por el que circulas.',
+    hacer: ['Fíjate en cuál de las dos líneas queda junto a tu carril.', 'Si en tu lado está la discontinua, puedes cruzar las dos para adelantar, siempre que sea seguro.', 'Si en tu lado está la continua, no puedes cruzarlas.', 'Si has adelantado desde el lado de la discontinua, puedes volver a tu carril aunque para ello cruces la continua.'],
+    errores: ['Mirar la línea del otro lado en vez de la tuya.', 'Pensar que, con una continua en la pareja, no puede cruzar nadie.', 'Creer que quien adelantó legalmente no puede regresar a su carril.'],
+    extra: { titulo: '¿Por qué se pinta así?', texto: 'Se usa donde la visibilidad es distinta en cada sentido, por ejemplo antes de un cambio de rasante: quien sube no ve lo que viene y tiene la continua; quien baja ve bien y tiene la discontinua.' },
+    relacionadas: ['linea-continua', 'linea-discontinua', 'prohibido-adelantar'],
+    pregunta: { enunciado: 'Hay una línea continua adosada a una discontinua, y la discontinua queda en tu lado. ¿Puedes adelantar?', opciones: ['No, porque hay una línea continua', 'Sí, si la maniobra es segura: cuenta la línea de mi lado', 'Solo si el otro vehículo es una motocicleta'], correcta: 1, explicacion: 'Con una línea continua adosada a una discontinua, cada conductor atiende solo a la que tiene en su lado.' }
+  },
+  {
+    slug: 'linea-amarilla-continua', revisado: '2026-12-13', codigo: '', nombre: 'Línea amarilla continua', tipo: 'Marca vial', imagen: 'senal-linea-amarilla-continua.png',
+    titulo: 'Línea amarilla continua: prohibido parar y estacionar | Bali AI',
+    descripcion: 'La línea amarilla continua en el bordillo o junto al borde de la calzada prohíbe la parada y el estacionamiento. Diferencia con la discontinua y test.',
+    resumen: 'Ni parar ni estacionar.',
+    forma: 'Línea amarilla sin interrupciones, pintada en el bordillo o junto al borde de la calzada.',
+    significa: 'Indica que la parada y el estacionamiento están prohibidos, o sometidos a alguna restricción temporal que indican las señales, en toda la longitud de la línea y en el lado en que está pintada.',
+    hacer: ['No pares ni estaciones junto a la línea, ni siquiera un momento para que baje un pasajero.', 'Mira si hay una señal que limite la prohibición a ciertos días u horas.', 'Busca otro lugar donde la parada esté permitida.'],
+    errores: ['Confundirla con la amarilla discontinua, que sí permite parar.', 'Pensar que con las luces de emergencia puestas se puede parar.', 'Creer que la prohibición vale para los dos lados de la calle: afecta al lado en que está pintada.'],
+    extra: { titulo: 'Continua o discontinua: la diferencia', texto: 'Amarilla continua: prohibido parar y estacionar. Amarilla discontinua: prohibido estacionar, pero puedes parar. Recuerda que parar es detenerte menos de dos minutos sin abandonar el vehículo.' },
+    relacionadas: ['linea-amarilla-discontinua', 'zigzag-amarillo', 'prohibido-estacionar'],
+    pregunta: { enunciado: 'Junto al bordillo hay una línea amarilla continua. ¿Puedes parar para que baje un pasajero?', opciones: ['Sí, si es menos de dos minutos', 'No: prohíbe la parada y el estacionamiento', 'Sí, si pongo las luces de emergencia'], correcta: 1, explicacion: 'La línea amarilla continua prohíbe tanto estacionar como parar, salvo que una señal limite la prohibición a un horario.' }
+  },
+  {
+    slug: 'linea-amarilla-discontinua', revisado: '2026-12-13', codigo: '', nombre: 'Línea amarilla discontinua', tipo: 'Marca vial', imagen: 'senal-linea-amarilla-discontinua.png',
+    titulo: 'Línea amarilla discontinua: se puede parar, no estacionar | Bali AI',
+    descripcion: 'La línea amarilla discontinua en el bordillo prohíbe estacionar, pero permite parar. Diferencia con la amarilla continua, errores típicos y test.',
+    resumen: 'Puedes parar; estacionar, no.',
+    forma: 'Línea amarilla de trazos separados, pintada en el bordillo o junto al borde de la calzada.',
+    significa: 'Indica que el estacionamiento está prohibido, o sometido a alguna restricción temporal que indican las señales, en toda la longitud de la línea y en el lado en que está pintada. La parada no está prohibida.',
+    hacer: ['Puedes detenerte para que suba o baje alguien, sin abandonar el vehículo y menos de dos minutos.', 'No dejes el coche estacionado, aunque sea poco tiempo.', 'Mira si una señal limita la prohibición a ciertos días u horas: fuera de ese horario se puede estacionar.'],
+    errores: ['Confundirla con la amarilla continua y pensar que tampoco se puede parar.', 'Bajarte del coche «un minuto»: si el conductor abandona el vehículo, ya es estacionamiento.', 'Confundirla con la línea discontinua blanca que separa carriles.'],
+    extra: { titulo: 'El truco para no confundirlas', texto: 'Continua, prohibición completa: ni parar ni estacionar. Discontinua, prohibición a medias: parar sí, estacionar no.' },
+    relacionadas: ['linea-amarilla-continua', 'zigzag-amarillo', 'estacionamiento'],
+    pregunta: { enunciado: 'Una línea amarilla discontinua junto al bordillo indica que…', opciones: ['Está prohibido parar y estacionar', 'Está prohibido estacionar, pero se puede parar', 'Se puede estacionar un máximo de dos minutos'], correcta: 1, explicacion: 'La amarilla discontinua prohíbe el estacionamiento. La parada, que es detenerse menos de dos minutos sin abandonar el vehículo, está permitida.' }
+  },
+  {
+    slug: 'zigzag-amarillo', revisado: '2026-12-13', codigo: '', nombre: 'Línea amarilla en zigzag', tipo: 'Marca vial', imagen: 'senal-zigzag-amarillo.png',
+    titulo: 'Línea amarilla en zigzag: qué significa | Bali AI',
+    descripcion: 'La línea amarilla en zigzag marca una zona donde está prohibido estacionar porque está reservada, como una parada de autobús o una zona de carga y descarga.',
+    resumen: 'Zona reservada: no estaciones.',
+    forma: 'Línea amarilla en zigzag pintada sobre la calzada, junto al borde.',
+    significa: 'Indica el lugar de la calzada en que el estacionamiento está prohibido a los vehículos en general, por estar reservado para un uso especial que no implica una larga permanencia. Se usa sobre todo en paradas de autobús y en zonas de carga y descarga.',
+    hacer: ['No estaciones sobre el zigzag.', 'No ocupes la zona si con ello estorbas al autobús o a los vehículos para los que está reservada.', 'Si conduces detrás de un autobús que se detiene en su parada, espera o adelántalo solo si es seguro y está permitido.'],
+    errores: ['Pensar que es un adorno o una marca de obras. Las marcas amarillas regulan la parada y el estacionamiento.', 'Estacionar porque «no hay ningún autobús ahora».', 'Confundirla con la línea amarilla continua del bordillo, que prohíbe también parar a cualquier vehículo.'],
+    extra: { titulo: 'Las tres marcas amarillas del examen', texto: 'Amarilla continua: ni parar ni estacionar. Amarilla discontinua: parar sí, estacionar no. Zigzag amarillo: zona reservada, prohibido estacionar.' },
+    relacionadas: ['linea-amarilla-continua', 'linea-amarilla-discontinua', 'prohibido-estacionar'],
+    pregunta: { enunciado: 'Una marca amarilla en zigzag junto al borde de la calzada indica…', opciones: ['Un tramo con curvas peligrosas', 'Una zona donde está prohibido estacionar por estar reservada, como una parada de autobús', 'Una zona de estacionamiento de pago'], correcta: 1, explicacion: 'El zigzag amarillo señala un lugar reservado para un uso especial, normalmente una parada de autobús o una zona de carga y descarga, donde no se puede estacionar.' }
+  },
+  {
+    slug: 'flechas-de-carril', revisado: '2026-12-13', codigo: '', nombre: 'Flechas de selección de carril', tipo: 'Marca vial', imagen: 'senal-flecha-carril.png',
+    titulo: 'Flechas de carril en el suelo: qué significan | Bali AI',
+    descripcion: 'Una flecha pintada en tu carril te obliga a seguir la dirección, o una de las direcciones, que indica. Qué hacer si te equivocas de carril y test.',
+    resumen: 'Sigue la dirección que marca tu carril.',
+    forma: 'Flechas blancas pintadas en el suelo, dentro de un carril delimitado por líneas. Pueden apuntar de frente, a un lado o a varias direcciones.',
+    significa: 'Una flecha situada en un carril delimitado por líneas longitudinales significa que debes seguir el sentido, o uno de los sentidos, que indica la flecha del carril por el que circulas.',
+    hacer: ['Elige el carril con tiempo, según la dirección que vayas a tomar.', 'Cambia de carril antes de que la línea que lo delimita pase a ser continua.', 'Si la flecha tiene dos puntas, puedes tomar cualquiera de las dos direcciones.', 'Si te has equivocado de carril, sigue la dirección que marca y corrige más adelante.'],
+    errores: ['Seguir de frente desde un carril cuya flecha solo permite girar.', 'Cambiar de carril en el último momento cruzando una línea continua.', 'Pensar que las flechas son una recomendación. Son obligatorias.'],
+    extra: { titulo: 'Flechas de retorno', texto: 'Una flecha oblicua pintada en el eje de la calzada, apuntando hacia tu carril, avisa de que se acerca una línea continua: si estás adelantando, vuelve a tu carril cuanto antes.' },
+    relacionadas: ['sentido-obligatorio', 'linea-continua', 'linea-discontinua'],
+    pregunta: { enunciado: 'Circulas por un carril que tiene pintada una flecha que solo señala hacia la derecha. ¿Puedes seguir de frente?', opciones: ['Sí, si no hay tráfico', 'No: debo seguir la dirección que indica la flecha de mi carril', 'Sí, si lo señalizo con el intermitente'], correcta: 1, explicacion: 'La flecha de un carril delimitado por líneas obliga a seguir la dirección, o una de las direcciones, que indica.' }
   }
 ];

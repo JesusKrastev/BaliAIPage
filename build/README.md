@@ -21,18 +21,20 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
 
 1. `generar-home.js` → `index.html`
 2. `generar-autoescuelas.js` → `autoescuelas.html`
-3. `generar-senales.js` → `senales-de-trafico.html` y `senales/<slug>.html` (`data/senales.js`)
-4. `generar-seo.js` → escribe `sitemap.xml` y `robots.txt`, borra `dist/` y copia allí la publicación.
+3. `generar-examen.js` → `examen-teorico-dgt.html` y `suspender-examen-teorico.html`. Los textos van
+   en el propio archivo; la fecha «Revisado el…» es `site.lastmod[ruta]` o `site.reviewed`.
+4. `generar-senales.js` → `senales-de-trafico.html` y `senales/<slug>.html` (`data/senales.js`)
+5. `generar-seo.js` → escribe `sitemap.xml` y `robots.txt`, borra `dist/` y copia allí la publicación.
    Antes reescribe estas páginas:
    - `index.html`: `<title>`, las metas `description`/`og:*`/`twitter:*`, el JSON-LD
      `MobileApplication`, `<h4>` → `<h3>`, y la FAQ.
    - `privacidad.html`, `terminos.html` y `eliminar-cuenta.html`: navbar y footer.
-5. `optimizar-html.js` → añade `width`/`height` a cada `<img>` de `dist/**/*.html` y fuerza
+6. `optimizar-html.js` → añade `width`/`height` a cada `<img>` de `dist/**/*.html` y fuerza
    `fetchpriority="high" loading="eager"` en `.hero-mascot` y `.senal-hero`.
    A cada imagen que casa con una de sus `REGLAS` le añade `srcset` y `sizes`, con copias `.webp`
    reducidas (`<nombre>-<ancho>w.webp`, solo en `dist/`). Las `REGLAS` copian el ancho con que
    `styles.css` y `home.css` pintan cada imagen: si cambias uno en el CSS, cámbialo allí.
-6. `verificar-seo.js` → comprueba `dist/` (también como `npm run seo:check`)
+7. `verificar-seo.js` → comprueba `dist/` (también como `npm run seo:check`)
 
 Módulos compartidos:
 
@@ -92,7 +94,8 @@ Otros:
 
 ## Side Effects
 
-- Escriben en la raíz `index.html`, `autoescuelas.html`, `senales-de-trafico.html`,
+- Escriben en la raíz `index.html`, `autoescuelas.html`, `examen-teorico-dgt.html`,
+  `suspender-examen-teorico.html`, `senales-de-trafico.html`,
   `sitemap.xml`, `robots.txt` y `senales/*.html`.
 - `generar-seo.js` **borra** `dist/`, lo vuelve a crear y copia allí los archivos. En el HTML publicado sustituye
   `https://baliai.es` por `site.url`, inyecta el preload de `nunito-latin.woff2` y

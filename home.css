@@ -132,6 +132,15 @@
 .escuelas-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .chip-escuelas { font-weight: 800; font-size: .86rem; color: var(--hielo); padding: 8px 16px; border: 2px dashed rgba(108, 208, 255, .45); border-radius: 999px; }
 
+/* ===== Guías: enlaces a las páginas del examen y de señales ===== */
+.guias { padding: 110px 0 0; background: var(--noche); }
+.guias-lista { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1000px; margin: 0 auto; }
+.guias-lista a { display: block; height: 100%; background: var(--superficie); border: 2px solid var(--borde); border-radius: 20px; box-shadow: 0 4px 0 var(--sombra-tarjeta); padding: 20px 22px; transition: border-color .15s, transform .15s; }
+.guias-lista h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--texto); }
+.guias-lista h3 span { color: var(--naranja); }
+.guias-lista p { color: var(--texto-2); font-weight: 600; margin: 0; }
+.guias-lista a:hover { border-color: var(--naranja); transform: translateY(-2px); }
+@media (max-width: 860px) { .guias { padding-top: 80px; } .guias-lista { grid-template-columns: 1fr; } }
 /* Enlace secundario de la sección de autoescuelas. */
 .temas-todos { color: var(--texto-2); font-weight: 800; border-bottom: 2px solid var(--borde); padding-bottom: 3px; }
 .temas-todos:hover { color: var(--texto); border-color: var(--naranja); }

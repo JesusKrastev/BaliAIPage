@@ -16,6 +16,7 @@ si la web promete algo que la app no hace, se corrige la web.**
 - **Generadas — no editar a mano:**
   - `index.html` (`build/generar-home.js`)
   - `autoescuelas.html` (`build/generar-autoescuelas.js`)
+  - `examen-teorico-dgt.html` y `suspender-examen-teorico.html` (`build/generar-examen.js`)
   - `senales-de-trafico.html` y `senales/*.html` (`build/generar-senales.js`, que sale de `data/senales.js`)
   - `data/iconos.js` (`build/extraer-iconos.js`)
   - `sitemap.xml` y `robots.txt` (`build/generar-seo.js`). Las señales entran solas en el
@@ -30,7 +31,7 @@ si la web promete algo que la app no hace, se corrige la web.**
 
 ```powershell
 npm run prebuild   # imágenes con sharp: build/app-sources/ → img/app/ y los iconos del navegador
-npm run build      # regenera portada, autoescuelas, señales, sitemap y dist/; termina verificando el SEO
+npm run build      # regenera portada, autoescuelas, examen, señales, sitemap y dist/; termina verificando el SEO
 npm run seo:check  # solo verifica un dist/ ya generado
 python -m http.server 8899 -d dist   # servidor local con lo que se publica
 ```
@@ -47,10 +48,13 @@ python -m http.server 8899 -d dist   # servidor local con lo que se publica
   actualízala en todos. Cada botón lleva su `utm_campaign` (`site.playLink`): no enlaces a la ficha sin etiquetar.
 - No publiques cifras ni promesas que no puedas verificar en el repo de la app.
 - La app pide suscripción tras el onboarding y no tiene periodo de prueba: nada en la web dice que
-  la app sea gratis ni ofrece probarla gratis. Lo único gratis en la web son las páginas de señales.
+  la app sea gratis ni ofrece probarla gratis. Lo único gratis en la web son las páginas de señales y las dos del examen.
 - No declares en las legales ninguna herramienta que la app no tenga integrada todavía.
 - Search Console: el token de verificación va en la variable de entorno `GOOGLE_SITE_VERIFICATION`
   (en Vercel), no en el código.
+- Las páginas del examen (`build/generar-examen.js`) explican el examen, no el temario. Sus datos
+  salen de `ExamRules` de la app y de las dos páginas de la DGT enlazadas en el propio archivo: no
+  añadas cifras (tasas en euros, plazos, porcentajes de aprobados) sin contrastarlas allí.
 - En `data/senales.js` solo entran señales con el significado contrastado con el Reglamento
   General de Circulación. Si no estás seguro de un código, déjalo vacío.
 - Al revisar una señal con el Reglamento, cambia su `revisado` en `data/senales.js`: sale en la

@@ -72,6 +72,13 @@ const schoolPoints = [
   ['onboarding_gift', 'A la medida de tu autoescuela', 'Hablamos de cómo ofrecérselo a tus alumnos según cómo trabajes.']
 ];
 
+// Páginas de consulta del sitio, enlazadas desde la portada con el nombre con el que se buscan.
+const guides = [
+  ['examen-teorico-dgt.html', 'Cómo es el examen teórico', '30 preguntas, 30 minutos y 3 fallos como máximo. Convocatorias, edad y nota.'],
+  ['suspender-examen-teorico.html', 'Qué pasa si suspendes', 'La segunda convocatoria, la tasa y cómo preparar el siguiente intento.'],
+  ['senales-de-trafico.html', 'Señales y marcas viales', 'Qué significa cada una, qué hacer al verla y los errores típicos del examen.']
+];
+
 const stopHtml = (s, i) => `
 <article class="parada${i % 2 ? ' parada-invertida' : ''}" id="${s.id}">
 <div class="parada-visual reveal">
@@ -108,7 +115,7 @@ const html = `<!DOCTYPE html>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': site.url + '/#organization', name: site.name, url: site.url + '/', logo: site.url + '/img/bali.png', email: 'appbaliai@gmail.com' })}</script>
 </head><body class="home">
 <a class="skip-link" href="#contenido">Ir al contenido</a>
-${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="#como-funciona">Pregunta a Bali</a></li><li><a href="senales-de-trafico.html">Señales</a></li><li><a href="autoescuelas.html">Autoescuelas</a></li><li><a class="btn-cta" href="' + esc(site.playLink('home-menu')) + '" target="_blank" rel="noopener">Descargar</a></li></ul>')}
+${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="examen-teorico-dgt.html">El examen</a></li><li><a href="senales-de-trafico.html">Señales</a></li><li><a href="autoescuelas.html">Autoescuelas</a></li><li><a class="btn-cta" href="' + esc(site.playLink('home-menu')) + '" target="_blank" rel="noopener">Descargar</a></li></ul>')}
 <main id="contenido">
 
 <section class="inicio">
@@ -174,6 +181,13 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 <ul class="escuelas-puntos">${schoolPoints.map(([img, title, text]) => `<li>${image(img, '', true)}<div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ul>
 <div class="escuelas-cta"><a class="boton boton-naranja" href="${esc(mailto)}">Escríbeme sobre tu autoescuela <span aria-hidden="true">→</span></a><span class="chip-escuelas">Versión web, en camino</span><a class="temas-todos" href="autoescuelas.html">Qué ofrece Bali AI a tu autoescuela <span aria-hidden="true">→</span></a></div>
 </div>
+</div>
+</section>
+
+<section class="guias" aria-labelledby="guias-titulo">
+<div class="container">
+<div class="cabecera"><p class="etiqueta">Antes del examen</p><h2 id="guias-titulo">Lo que conviene saber <span>del teórico de la DGT.</span></h2></div>
+<ul class="guias-lista">${guides.map(([href, title, text]) => `<li><a href="${href}"><h3>${title} <span aria-hidden="true">→</span></h3><p>${text}</p></a></li>`).join('')}</ul>
 </div>
 </section>
 

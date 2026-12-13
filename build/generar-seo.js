@@ -46,7 +46,7 @@ for (const file of ['privacidad.html', 'terminos.html', 'eliminar-cuenta.html'])
 }
 
 const legales = ['/privacidad.html', '/terminos.html', '/eliminar-cuenta.html'];
-const routes = ['/', '/senales-de-trafico.html', ...require('../data/senales').map(x => '/senales/' + x.slug + '.html'), '/autoescuelas.html', ...legales];
+const routes = ['/', '/examen-teorico-dgt.html', '/suspender-examen-teorico.html', '/senales-de-trafico.html', ...require('../data/senales').map(x => '/senales/' + x.slug + '.html'), '/autoescuelas.html', ...legales];
 // lastmod solo donde la fecha es cierta: cada señal lleva su `revisado` (la misma fecha que
 // muestra en la página); el resto, `lastmod[ruta]` de data/site.js o, si no está, `reviewed`. Las legales
 // llevan su propia fecha de actualización en el texto y no se tocan al regenerar.

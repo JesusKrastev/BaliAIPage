@@ -23,7 +23,8 @@ La raíz no tiene código fuente propio. Contiene:
   (`build/app-sources/`, registradas en `data/app-assets.js` y `data/app-screens.js`).
 - **Escritos a mano y retocados por la build:** las legales `privacidad.html`, `terminos.html` y
   `eliminar-cuenta.html` (`build/generar-seo.js` sustituye su navbar y su footer).
-- **Generados:** `index.html`, `autoescuelas.html`, `senales-de-trafico.html`, `senales/*.html`,
+- **Generados:** `index.html`, `autoescuelas.html`, `examen-teorico-dgt.html`,
+  `suspender-examen-teorico.html`, `senales-de-trafico.html`, `senales/*.html`,
   `sitemap.xml` y `robots.txt`. Se cambian en `data/` o `build/`, no a mano.
 - `vercel.json` publica `dist/`, cachea `/img/(.*)` durante 7 días y redirige a la portada las URLs
   del antiguo blog (`/blog` y `/blog/*`), que se retiró el 2026-11-26, y las del temario web, el

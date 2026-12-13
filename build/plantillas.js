@@ -29,6 +29,7 @@ function navbarHtml(activo) {
     '      </a>\n' +
     '      <ul class="nav-links">\n' +
     '        <li><a href="/#funciones">Qué incluye</a></li>\n' +
+    '        <li><a href="../examen-teorico-dgt.html"' + clase('examen') + '>El examen</a></li>\n' +
     '        <li><a href="../senales-de-trafico.html"' + clase('senales') + '>Señales</a></li>\n' +
     '        <li><a href="../autoescuelas.html"' + clase('autoescuelas') + '>Autoescuelas</a></li>\n' +
     '        <li><a href="/#descargar" class="btn-cta">Descargar</a></li>\n' +
@@ -56,6 +57,8 @@ function footerHtml() {
     '          <div class="footer-title">App</div>\n' +
     '          <a href="/#funciones" class="footer-link">Funciones</a>\n' +
     '          <a href="/#como-funciona" class="footer-link">Cómo funciona</a>\n' +
+    '          <a href="../examen-teorico-dgt.html" class="footer-link">Cómo es el examen teórico</a>\n' +
+    '          <a href="../suspender-examen-teorico.html" class="footer-link">Si suspendes el teórico</a>\n' +
     '          <a href="../senales-de-trafico.html" class="footer-link">Señales de tráfico</a>\n' +
     '          <a href="../autoescuelas.html" class="footer-link">Para autoescuelas</a>\n' +
     '          <a href="/#descargar" class="footer-link">Descargar</a>\n' +
@@ -117,7 +120,7 @@ function ctaHtml() {
     '  </section>';
 }
 
-/* Documento completo para las páginas interiores generadas (autoescuelas, señales).
+/* Documento completo para las páginas interiores generadas (autoescuelas, examen, señales).
    o: { ruta ('/x.html' o '/senales/x.html'), title, description, ogImage?, ogType?, jsonLd: [],
         activo, bodyClass?, main (HTML dentro de <main>), scripts: ['js/x.js'], barra? (HTML de la barra fija) }
    Las rutas internas se escriben como en la raíz; en páginas de un nivel se les antepone "../". */

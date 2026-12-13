@@ -4,6 +4,11 @@
 > preparado?» se retiraron del sitio: ese contenido no se quiere regalar en la web. `vercel.json`
 > redirige sus URLs. Todo lo que este plan diga sobre «la web como capa gratuita» y sobre esas
 > páginas está desfasado; del contenido solo quedan las páginas de señales.
+>
+> Ese mismo día se añadieron 10 páginas de señales y marcas viales (21 en total) y dos páginas
+> sobre el examen (`examen-teorico-dgt.html` y `suspender-examen-teorico.html`), enlazadas desde
+> la portada, el menú y el pie. Siguen pendientes los puntos del apartado 4 (Search Console, Play
+> Console) y la página «Quién hace Bali AI» (5.2).
 
 Revisión: 4 de diciembre de 2026. Documento interno: la build no lo copia a `dist/`. Reúne el
 antiguo `estrategia-seo.md` y el plan anterior en un solo sitio.
