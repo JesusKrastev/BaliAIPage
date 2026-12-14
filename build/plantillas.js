@@ -68,6 +68,7 @@ function footerHtml() {
     '          <a href="../privacidad.html" class="footer-link">Política de privacidad</a>\n' +
     '          <a href="../eliminar-cuenta.html" class="footer-link">Eliminar cuenta</a>\n' +
     '          <a href="../terminos.html" class="footer-link">Términos de uso</a>\n' +
+    '          <a href="../soporte.html" class="footer-link">Soporte</a>\n' +
     '        </div>\n' +
     '        <div>\n' +
     '          <div class="footer-title">Contacto</div>\n' +

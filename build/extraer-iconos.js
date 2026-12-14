@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..');
 const svgs = process.argv[2];
 if (!svgs) throw new Error('Indica la carpeta svgs de @fortawesome/fontawesome-free');
 const ALIAS = { 'exclamation-triangle': 'triangle-exclamation' };
-const fuentes = [...['js', 'build', 'data'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => path.join(root, d, f))), ...['privacidad.html', 'terminos.html', 'eliminar-cuenta.html'].map(f => path.join(root, f))]
+const fuentes = [...['js', 'build', 'data'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => path.join(root, d, f))), ...['privacidad.html', 'terminos.html', 'eliminar-cuenta.html', 'soporte.html'].map(f => path.join(root, f))]
   .filter(f => !/iconos\.js$/.test(f));
 const nombres = new Set();
 for (const f of fuentes) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\bfa-([a-z0-9]+(?:-[a-z0-9]+)*)/g)) nombres.add(m[1]);

@@ -38,14 +38,14 @@ fs.writeFileSync(path.join(root, 'index.html'), home);
 const templates = require('./plantillas');
 
 // Las legales se escriben a mano, pero comparten navbar y footer con el resto del sitio.
-for (const file of ['privacidad.html', 'terminos.html', 'eliminar-cuenta.html']) {
+for (const file of ['privacidad.html', 'terminos.html', 'eliminar-cuenta.html', 'soporte.html']) {
   let legal = fs.readFileSync(path.join(root, file), 'utf8');
   legal = legal.replace(/<nav class="navbar" id="navbar">[\s\S]*?<\/nav>/, () => templates.navbarHtml('').replace(/\.\.\//g, ''));
   legal = legal.replace(/<footer>[\s\S]*?<\/footer>/, () => templates.footerHtml().replace(/\.\.\//g, ''));
   fs.writeFileSync(path.join(root, file), legal);
 }
 
-const legales = ['/privacidad.html', '/terminos.html', '/eliminar-cuenta.html'];
+const legales = ['/privacidad.html', '/terminos.html', '/eliminar-cuenta.html', '/soporte.html'];
 const routes = ['/', '/examen-teorico-dgt.html', '/suspender-examen-teorico.html', '/senales-de-trafico.html', ...require('../data/senales').map(x => '/senales/' + x.slug + '.html'), '/autoescuelas.html', ...legales];
 // lastmod solo donde la fecha es cierta: cada señal lleva su `revisado` (la misma fecha que
 // muestra en la página); el resto, `lastmod[ruta]` de data/site.js o, si no está, `reviewed`. Las legales
