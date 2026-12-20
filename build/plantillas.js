@@ -5,9 +5,9 @@
 var site = require('../data/site');
 /* Enlace etiquetado a Google Play, ya escapado para un atributo HTML. */
 function playHref(campaign) { return site.playLink(campaign).replace(/&/g, '&amp;'); }
-/* En iPhone los botones de Google Play pasan a pedir aviso por correo (js/nav.js). Sin formularios
-   de terceros: no hay ningún encargado de tratamiento nuevo que declarar en privacidad.html. */
-var AVISO_IPHONE = 'mailto:appbaliai@gmail.com?subject=' + encodeURIComponent('Avísame cuando Bali AI salga en iPhone');
+/* En iPhone los botones de Google Play pasan a llevar a la App Store (js/nav.js). */
+var APP_STORE = site.appStoreUrl;
+var TEXTO_APP_STORE = 'Descargar en App Store';
 /* Contacto de autoescuelas: la portada y autoescuelas.html usan el mismo correo prerrellenado. */
 var MAILTO_AUTOESCUELA = 'mailto:appbaliai@gmail.com?subject=' + encodeURIComponent('Bali AI para mi autoescuela') + '&body=' + encodeURIComponent('Hola, soy de la autoescuela (nombre y ciudad):\n\nNúmero aproximado de alumnos al año:\n\nQuiero saber más sobre cómo ofrecer Bali AI a mis alumnos.');
 function iosAttrs(href, texto) {
@@ -51,7 +51,7 @@ function footerHtml() {
     '            <img src="../img/bali.webp" alt="Bali AI">\n' +
     '            Bali<span>AI</span>\n' +
     '          </div>\n' +
-    '          <div class="footer-desc">Tests, repaso de fallos y temario del permiso B. Prepara el teórico DGT con Bali AI en Android. iPhone, muy pronto.</div>\n' +
+    '          <div class="footer-desc">Tests, repaso de fallos y temario del permiso B. Prepara el teórico DGT con Bali AI en Android y iPhone.</div>\n' +
     '        </div>\n' +
     '        <div>\n' +
     '          <div class="footer-title">App</div>\n' +
@@ -73,7 +73,8 @@ function footerHtml() {
     '        <div>\n' +
     '          <div class="footer-title">Contacto</div>\n' +
     '          <a href="mailto:appbaliai@gmail.com" class="footer-link">appbaliai@gmail.com</a>\n' +
-    '          <a href="' + playHref('footer') + '" class="footer-link" target="_blank" rel="noopener"' + iosAttrs(AVISO_IPHONE, 'Avísame cuando salga en iPhone') + '>Bali AI en Google Play</a>\n' +
+    '          <a href="' + playHref('footer') + '" class="footer-link no-ios" target="_blank" rel="noopener">Bali AI en Google Play</a>\n' +
+    '          <a href="' + APP_STORE + '" class="footer-link no-android" target="_blank" rel="noopener">Bali AI en App Store</a>\n' +
     '        </div>\n' +
     '      </div>\n' +
     '      <div class="footer-bottom">\n' +
@@ -95,7 +96,7 @@ function ctaHtml(campaign, senales = false) {
     '        <img src="../img/happy_bali.webp" alt="Bali te espera" class="cta-mascot">\n' +
     '        <h2>' + titulo + '</h2>\n' +
     '        <p class="cta-subtexto">' + texto + '</p>\n' +
-    '        <p class="cta-social-proof">Disponible en Android · Estudiar requiere suscripción</p>\n' +
+    '        <p class="cta-social-proof">Disponible en Android y iPhone · Estudiar requiere suscripción</p>\n' +
     '        <div class="store-buttons">\n' +
     '          <a href="' + playHref(campaign + '-cta-final') + '" class="store-btn no-ios" target="_blank" rel="noopener">\n' +
     '            ' + PLAY_ICON + '\n' +
@@ -104,18 +105,11 @@ function ctaHtml(campaign, senales = false) {
     '              <div class="store-btn-name">Google Play</div>\n' +
     '            </div>\n' +
     '          </a>\n' +
-    '          <span class="store-btn store-btn-soon" role="note" aria-label="App Store: muy pronto">\n' +
+    '          <a href="' + APP_STORE + '" class="store-btn no-android" target="_blank" rel="noopener">\n' +
     '            ' + APPLE_ICON + '\n' +
     '            <div class="store-btn-text">\n' +
-    '              <div class="store-btn-label">Muy pronto en</div>\n' +
+    '              <div class="store-btn-label">Descargar en</div>\n' +
     '              <div class="store-btn-name">App Store</div>\n' +
-    '            </div>\n' +
-    '          </span>\n' +
-    '          <a href="' + AVISO_IPHONE + '" class="store-btn solo-ios">\n' +
-    '            ' + APPLE_ICON + '\n' +
-    '            <div class="store-btn-text">\n' +
-    '              <div class="store-btn-label">¿Tienes iPhone?</div>\n' +
-    '              <div class="store-btn-name">Avísame</div>\n' +
     '            </div>\n' +
     '          </a>\n' +
     '        </div>\n' +
@@ -162,4 +156,4 @@ function migas(items, pre) {
   return { html: html, ld: ld };
 }
 
-module.exports = { paginaBase: paginaBase, migas: migas, navbarHtml: navbarHtml, footerHtml: footerHtml, ctaHtml: ctaHtml, playHref: playHref, iosAttrs: iosAttrs, AVISO_IPHONE: AVISO_IPHONE, MAILTO_AUTOESCUELA: MAILTO_AUTOESCUELA, PLAY_ICON: PLAY_ICON, APPLE_ICON: APPLE_ICON };
+module.exports = { paginaBase: paginaBase, migas: migas, navbarHtml: navbarHtml, footerHtml: footerHtml, ctaHtml: ctaHtml, playHref: playHref, iosAttrs: iosAttrs, APP_STORE: APP_STORE, TEXTO_APP_STORE: TEXTO_APP_STORE, MAILTO_AUTOESCUELA: MAILTO_AUTOESCUELA, PLAY_ICON: PLAY_ICON, APPLE_ICON: APPLE_ICON };

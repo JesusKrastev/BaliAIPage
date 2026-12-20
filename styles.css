@@ -124,8 +124,6 @@ button { font-family: inherit; }
 .store-btn-text { text-align: left; line-height: 1.15; }
 .store-btn-label { font-size: .7rem; font-weight: 800; opacity: .7; }
 .store-btn-name { font-family: var(--display); font-size: 1.2rem; font-weight: 900; }
-.store-btn-soon { background: rgba(255, 255, 255, .16); color: #fff !important; box-shadow: none; border: 2px dashed rgba(255, 255, 255, .7); cursor: default; }
-.store-btn-soon:active { transform: none; }
 .btn-compartir { margin-top: 22px; background: none; border: 2px solid rgba(255, 255, 255, .6); color: #fff; font-weight: 800; font-size: .88rem; padding: 10px 22px; border-radius: 999px; cursor: pointer; transition: background .2s; }
 .btn-compartir:hover { background: rgba(255, 255, 255, .12); }
 
@@ -141,9 +139,6 @@ footer { position: relative; background: var(--noche-2); border-top: 1px solid r
 .footer-link:hover { color: var(--naranja-claro); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .06); margin-top: 44px; padding-top: 24px; text-align: center; color: var(--texto-3); font-size: .82rem; }
 /* Según el dispositivo (clase que pone js/nav.js en <html>) */
-.solo-ios { display: none !important; }
-.es-ios .store-btn.solo-ios { display: inline-flex !important; }
-.es-ios .boton.solo-ios { display: inline-flex !important; }
 .es-ios .no-ios, .es-android .no-android { display: none !important; }
 
 /* Barra fija de descarga en móvil (portada y mini test) */

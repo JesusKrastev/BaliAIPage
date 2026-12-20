@@ -94,15 +94,15 @@ ${phone(s.screen)}
 <p class="parada-intro">${s.text}</p>
 ${s.chips ? `<ul class="chips">${s.chips.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
 ${s.steps ? `<ol class="pasos">${s.steps.map(([t, x]) => `<li><strong>${t}</strong> ${x}</li>`).join('')}</ol>` : ''}
-${s.campaign ? `<a class="boton boton-naranja no-ios" href="${templates.playHref(s.campaign)}" target="_blank" rel="noopener">${templates.PLAY_ICON}Ver Bali AI en Google Play</a>` : ''}
+${s.campaign ? `<a class="boton boton-naranja" href="${templates.playHref(s.campaign)}" target="_blank" rel="noopener"${templates.iosAttrs(templates.APP_STORE, 'Ver Bali AI en App Store')}>${templates.PLAY_ICON}Ver Bali AI en Google Play</a>` : ''}
 ${s.note ? `<p class="aviso">${s.note}</p>` : ''}
 </div>
 </article>`;
 
-// En Android sobra el botón de iPhone; en iPhone se oculta el de Google Play y el de «muy pronto»
-// pasa a pedir aviso (clases de styles.css y data-ios-* de js/nav.js).
+// En Android sobra el botón de la App Store y en iPhone el de Google Play (clases de styles.css);
+// los demás enlaces a Google Play pasan a la App Store en iPhone con data-ios-* de js/nav.js.
 const playButton = `<a class="boton boton-naranja boton-grande no-ios" href="${esc(site.playLink('home-hero'))}" target="_blank" rel="noopener">${templates.PLAY_ICON}<span>Descargar en Google Play</span></a>`;
-const appleButton = `<span class="boton boton-pizarra boton-grande boton-pronto no-android no-ios" role="note" aria-label="App Store: muy pronto">${templates.APPLE_ICON}<span>iPhone, muy pronto</span></span><a class="boton boton-pizarra boton-grande solo-ios" href="${esc(templates.AVISO_IPHONE)}">${templates.APPLE_ICON}<span>Avísame cuando salga en iPhone</span></a>`;
+const appleButton = `<a class="boton boton-pizarra boton-grande no-android" href="${esc(templates.APP_STORE)}" target="_blank" rel="noopener">${templates.APPLE_ICON}<span>Descargar en App Store</span></a>`;
 
 const html = `<!DOCTYPE html>
 <html lang="es"><head>
@@ -113,11 +113,11 @@ const html = `<!DOCTYPE html>
 <meta property="og:title" content="${esc(seo.title)}"><meta property="og:description" content="${esc(seo.description)}"><meta property="og:image" content="${site.url}/img/og-bali.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bali, la baliza naranja de Bali AI, con el texto Practica el teórico DGT con Bali de copiloto">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(seo.title)}"><meta name="twitter:description" content="${esc(seo.description)}"><meta name="twitter:image" content="${site.url}/img/og-bali.jpg">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': site.url + '/#app', name: site.name, alternateName: 'Bali AI: Test DGT 2026 con IA', url: site.url + '/', description: seo.description, operatingSystem: 'Android', applicationCategory: 'EducationalApplication', applicationSubCategory: 'Preparación del examen teórico de conducir (DGT, permiso B)', image: site.url + '/img/bali.png', screenshot: ['test', 'chat', 'resultado', 'racha-iniciada'].map(name => site.url + '/img/app/pantallas/' + name + '.webp'), installUrl: site.playUrl, downloadUrl: site.playUrl, sameAs: [site.playUrl], inLanguage: 'es-ES', countriesSupported: 'ES', publisher: { '@id': site.url + '/#organization' }, isAccessibleForFree: false, featureList: ['Tests del permiso B con explicación', 'Simulacros de 30 preguntas en 30 minutos', 'Repaso de fallos adaptado a tu historial', 'Estimación de preparación a partir de 3 simulacros', 'Tutor con IA para dudas del teórico', 'Rachas, niveles y monedas', 'Juego Bali Drive'] })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': site.url + '/#app', name: site.name, alternateName: 'Bali AI: Test DGT 2026 con IA', url: site.url + '/', description: seo.description, operatingSystem: 'Android, iOS', applicationCategory: 'EducationalApplication', applicationSubCategory: 'Preparación del examen teórico de conducir (DGT, permiso B)', image: site.url + '/img/bali.png', screenshot: ['test', 'chat', 'resultado', 'racha-iniciada'].map(name => site.url + '/img/app/pantallas/' + name + '.webp'), installUrl: site.playUrl, downloadUrl: site.playUrl, sameAs: [site.playUrl, site.appStoreUrl], inLanguage: 'es-ES', countriesSupported: 'ES', publisher: { '@id': site.url + '/#organization' }, isAccessibleForFree: false, featureList: ['Tests del permiso B con explicación', 'Simulacros de 30 preguntas en 30 minutos', 'Repaso de fallos adaptado a tu historial', 'Estimación de preparación a partir de 3 simulacros', 'Tutor con IA para dudas del teórico', 'Rachas, niveles y monedas', 'Juego Bali Drive'] })}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': site.url + '/#organization', name: site.name, url: site.url + '/', logo: site.url + '/img/bali.png', email: 'appbaliai@gmail.com' })}</script>
 </head><body class="home">
 <a class="skip-link" href="#contenido">Ir al contenido</a>
-${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="examen-teorico-dgt.html">El examen</a></li><li><a href="senales-de-trafico.html">Señales</a></li><li><a href="autoescuelas.html">Autoescuelas</a></li><li><a class="btn-cta" href="' + esc(site.playLink('home-menu')) + '" target="_blank" rel="noopener"' + templates.iosAttrs(templates.AVISO_IPHONE, 'Avísame') + '>Descargar</a></li></ul>')}
+${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links">[\s\S]*?<\/ul>/, '<ul class="nav-links"><li><a href="#funciones">Qué incluye</a></li><li><a href="examen-teorico-dgt.html">El examen</a></li><li><a href="senales-de-trafico.html">Señales</a></li><li><a href="autoescuelas.html">Autoescuelas</a></li><li><a class="btn-cta" href="' + esc(site.playLink('home-menu')) + '" target="_blank" rel="noopener"' + templates.iosAttrs(templates.APP_STORE, 'Descargar') + '>Descargar</a></li></ul>')}
 <main id="contenido">
 
 <section class="inicio">
@@ -127,7 +127,7 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 <h1>Tests DGT con IA para el <span class="fuego">permiso&nbsp;B.</span></h1>
 <p class="inicio-sub">Prepara el teórico con simulacros de 30 preguntas en 30 minutos. Repasa tus fallos con preguntas reformuladas y consulta tus dudas con el tutor de Bali AI.</p>
 <div class="inicio-botones">${playButton}${appleButton}</div>
-<p class="inicio-nota">Android · Estudiar requiere suscripción</p>
+<p class="inicio-nota">Android e iPhone · Estudiar requiere suscripción</p>
 <a class="inicio-escuelas" href="#autoescuelas"><strong>¿Tienes una autoescuela?</strong> Ofrécesela a tus alumnos <span aria-hidden="true">→</span></a>
 </div>
 <div class="inicio-escena">
@@ -167,7 +167,7 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 <h2>Bali Drive, para cuando <span>toca un descanso.</span></h2>
 <p>Controla el coche con un dedo, frena, cede el paso y esquiva obstáculos. Cambia de actividad entre tus sesiones de tests y repaso.</p>
 <p>Bali Drive forma parte de Bali AI, así que las partidas y la teoría viven en la misma app.</p>
-<a class="boton boton-naranja" href="${esc(site.playLink('home-drive'))}" target="_blank" rel="noopener"${templates.iosAttrs(templates.AVISO_IPHONE, 'Avísame cuando salga en iPhone')}>Descargar y jugar <span aria-hidden="true">↗</span></a>
+<a class="boton boton-naranja" href="${esc(site.playLink('home-drive'))}" target="_blank" rel="noopener"${templates.iosAttrs(templates.APP_STORE, templates.TEXTO_APP_STORE)}>Descargar y jugar <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -197,7 +197,7 @@ ${templates.navbarHtml('').replace(/\.\.\//g, '').replace(/<ul class="nav-links"
 ${templates.ctaHtml('home').replace(/\.\.\//g, '')}
 </main>
 ${templates.footerHtml().replace(/\.\.\//g, '')}
-<a class="mobile-download" href="${esc(site.playLink('home-barra-movil'))}" target="_blank" rel="noopener"${templates.iosAttrs(templates.AVISO_IPHONE, 'Avísame cuando salga en iPhone')}>${templates.PLAY_ICON}Descargar Bali AI en Google Play</a>
+<a class="mobile-download" href="${esc(site.playLink('home-barra-movil'))}" target="_blank" rel="noopener"${templates.iosAttrs(templates.APP_STORE, templates.TEXTO_APP_STORE)}>${templates.PLAY_ICON}Descargar Bali AI en Google Play</a>
 <script src="js/nav.js" defer></script><script src="js/home.js" defer></script><script defer src="/_vercel/insights/script.js"></script>
 </body></html>`;
 fs.writeFileSync(path.join(__dirname, '../index.html'), html);

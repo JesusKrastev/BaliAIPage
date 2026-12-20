@@ -39,12 +39,12 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
 Módulos compartidos:
 
 - `plantillas.js`: `{ paginaBase(o), migas(items, pre), navbarHtml(activo), footerHtml(), ctaHtml(campaign, senales),
-  playHref(campaign), iosAttrs(href, texto), AVISO_IPHONE, MAILTO_AUTOESCUELA, PLAY_ICON, APPLE_ICON }`.
+  playHref(campaign), iosAttrs(href, texto), APP_STORE, TEXTO_APP_STORE, MAILTO_AUTOESCUELA, PLAY_ICON, APPLE_ICON }`.
   `playHref` es `site.playLink` escapado para un atributo HTML. `paginaBase` monta el documento
   completo de las páginas interiores generadas (head, Open Graph, JSON-LD, navbar, CTA, footer, scripts) y
   `migas` devuelve las migas de pan visibles y su `BreadcrumbList`. `iosAttrs` añade
   `data-ios-href`/`data-ios-text`: en iPhone, `js/nav.js` cambia ese botón de Google Play por otro
-  destino. El CTA incluye el botón de App Store como «Muy pronto» (un `<span>`, no un enlace).
+  destino. `APP_STORE` es `site.appStoreUrl` (sin UTM). El CTA lleva los botones de Google Play (oculto en iPhone) y de App Store (oculto en Android).
 - `iconos.js`: `{ enLinea(html, archivo), svg(nombre, extra) }`. Sustituye
   Font Awesome por SVG en línea con los trazados de `data/iconos.js`: `generar-seo.js` llama a
   `enLinea` con cada HTML publicado.

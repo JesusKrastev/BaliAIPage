@@ -2,7 +2,7 @@
 
 ## System Overview
 
-Landing, páginas legales y contenido SEO de **Bali AI**, una app Android para preparar el
+Landing, páginas legales y contenido SEO de **Bali AI**, una app Android y iPhone para preparar el
 teórico de la DGT. Es un sitio estático sin framework ni runtime:
 
 ```text
@@ -50,7 +50,9 @@ La raíz no tiene código fuente propio. Contiene:
   `https://apruebaconbali.app`. `verificar-seo.js` rechaza cualquier `https://baliai.es`
   que quede en `dist/`.
 - La URL de Google Play está en `site.playUrl`, y los botones usan `site.playLink(campaign)` (o
-  `plantillas.playHref`), que añade los UTM de cada ubicación.
+  `plantillas.playHref`), que añade los UTM de cada ubicación. La de la App Store está en
+  `site.appStoreUrl` (sin UTM: la atribución de Apple exige un token de proveedor, `pt`). Si cambia,
+  actualízala allí.
 - Cada página publicada está en `sitemap.xml`, se puede alcanzar desde la portada y tiene
   un solo `<h1>`, canonical propio y un título que no se repite.
 - La portada se enlaza como `/` (o `/#sección`), nunca como `index.html`, que no es su URL canónica.

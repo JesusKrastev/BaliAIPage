@@ -34,10 +34,10 @@ ${fuente(o.ruta)}
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
     ],
     main,
-    barra: `<a class="mobile-download" href="${T.playHref(o.campana + '-barra-movil')}" target="_blank" rel="noopener"${T.iosAttrs(T.AVISO_IPHONE, 'Avísame cuando salga en iPhone')}>${T.PLAY_ICON}Prepara el teórico con Bali AI</a>`
+    barra: `<a class="mobile-download" href="${T.playHref(o.campana + '-barra-movil')}" target="_blank" rel="noopener"${T.iosAttrs(T.APP_STORE, T.TEXTO_APP_STORE)}>${T.PLAY_ICON}Prepara el teórico con Bali AI</a>`
   }));
 }
-const boton = (campana, texto) => `<a class="btn-hero-primary no-ios" href="${T.playHref(campana)}" target="_blank" rel="noopener">${texto}&nbsp;↗</a>`;
+const boton = (campana, texto) => `<a class="btn-hero-primary" href="${T.playHref(campana)}" target="_blank" rel="noopener"${T.iosAttrs(T.APP_STORE, 'Ver Bali AI en App Store&nbsp;↗')}>${texto}&nbsp;↗</a>`;
 
 // ---------- Cómo es el examen ----------
 pagina({

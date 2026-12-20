@@ -7,13 +7,14 @@ Revisión: 10 de octubre de 2026.
 ## Producto y fuentes
 
 - Nombre en Google Play: Bali AI: Test DGT 2026 con IA.
-- Identificador: `com.jesuskrastev.bali`. Plataforma confirmada: Android.
+- Identificador: `com.jesuskrastev.bali`. Plataformas: Android e iOS.
 - Ficha: https://play.google.com/store/apps/details?id=com.jesuskrastev.bali
+- Ficha App Store: https://apps.apple.com/es/app/bali-ai-test-dgt-2026-con-ia/id6842575503 (publicada el 2026-12-19; nombre «Bali AI: Test DGT 2026 con IA»).
 - Descarga gratuita; la tienda señala compras integradas.
 - Funciones descritas: tests adaptados al historial de respuestas, repaso de errores, simulacros, práctica por temas y estadísticas de progreso. El temario incluye el permiso B.
 - Aplicación independiente de la DGT.
 
-La ficha no permite verificar cifras de aprobados, usuarios activos ni valoración media. Se han retirado de la portada y del CTA compartido. No se ha confirmado una versión iOS.
+La ficha no permite verificar cifras de aprobados, usuarios activos ni valoración media. Se han retirado de la portada y del CTA compartido.
 
 Dominio principal confirmado por el propietario: `https://apruebaconbali.app`. Se configura en `data/site.js` y se aplica a canonical, schema, sitemap y tarjetas sociales del HTML publicado.
 

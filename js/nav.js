@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  // La app solo está en Google Play. <html> recibe es-ios, es-android o es-escritorio, y en iPhone
-  // cada enlace con data-ios-href cambia a su alternativa («avísame cuando salga»).
+  // La app está en Google Play y en la App Store. <html> recibe es-ios, es-android o es-escritorio, y en
+  // iPhone cada enlace con data-ios-href pasa de Google Play a la App Store.
   // BaliDispositivo.adaptar(raiz) repite el cambio en contenido que se pinta después.
   var ua = navigator.userAgent;
   var esIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

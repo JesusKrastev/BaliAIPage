@@ -14,8 +14,8 @@ Lo leen las skills de marketing y SEO de `.agents/skills/`. Solo datos verificab
   - **No hay periodo de prueba.** Nunca escribir "app gratis", "gratis" junto al botón de descarga
     ni "pruébala gratis".
   - Lo gratis es la web.
-- **iPhone:** anunciado como "muy pronto", no publicado. En iPhone, la web lleva los botones de Play
-  al test gratis o a "avísame".
+- **iPhone:** publicado en la App Store (desde el 2026-12-19). En iPhone, la web lleva los botones de
+  Play a la ficha de la App Store.
 - **Funciones confirmadas en la app:**
   - tests del permiso B;
   - preguntas de práctica generadas con Gemini en sesiones de 10 (`GeneratePracticeTestUseCase`),

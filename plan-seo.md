@@ -36,7 +36,7 @@ como éxito.
 | Los repasos salen de los fallos del alumno, reformulados | `ScopedReviewComposer` | Argumento de descarga: la web no guarda tus fallos y la app sí |
 | Simulacro: 30 preguntas, 30 minutos, máximo 3 fallos | `ExamRules.kt` | Cifras publicables. El simulacro de la web las copia |
 | Veredicto de preparación desde 3 simulacros: binomial con prior del 70 % y vida media de 10 días. «Listo» con ≥ 90 % y el último aprobado; «casi» con ≥ 60 % | `CalculateReadinessUseCase.kt` | La calculadora usa el mismo modelo (`js/preparacion.js`). Si la app lo cambia, se cambia aquí |
-| Solo Android; iOS sin publicar | `CLAUDE.md` de la app | En iPhone, los botones de Play llevan al test gratis o a «avísame» (`js/nav.js`) |
+| Android e iOS publicados (iOS desde 2026-12-19) | Ficha de la App Store | En iPhone, los botones de Play llevan a la App Store (`js/nav.js`) |
 
 ## 2. Estrategia
 
@@ -258,8 +258,7 @@ Google (test, tema, duda, señal)
 ```
 
 - La web resuelve la duda primero y vende en el resultado, no en el primer pantallazo de un tema.
-- En iPhone, los botones de Play cambian a su alternativa (`data-ios-href` en `js/nav.js`): el
-  test gratis o «avísame».
+- En iPhone, los botones de Play cambian a la ficha de la App Store (`data-ios-href` en `js/nav.js`).
 - El mini test y el simulacro se comparten por WhatsApp. Su `og:image` es un JPG de 1200×630, porque
   WhatsApp no previsualiza bien WebP.
 
