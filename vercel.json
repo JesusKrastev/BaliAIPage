@@ -1,5 +1,8 @@
 {
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/descargar", "destination": "/descargar.html" }
+  ],
   "redirects": [
     {
       "source": "/:path*",

@@ -18,6 +18,8 @@ si la web promete algo que la app no hace, se corrige la web.**
   - `autoescuelas.html` (`build/generar-autoescuelas.js`)
   - `examen-teorico-dgt.html` y `suspender-examen-teorico.html` (`build/generar-examen.js`)
   - `senales-de-trafico.html` y `senales/*.html` (`build/generar-senales.js`, que sale de `data/senales.js`)
+  - `descargar.html` (`build/generar-descargar.js`): enlaces a las dos tiendas para la bio de TikTok e
+    Instagram, servida en `/descargar`. Es oculta a propósito: no la enlaces ni la metas en el sitemap.
   - `data/iconos.js` (`build/extraer-iconos.js`)
   - `sitemap.xml` y `robots.txt` (`build/generar-seo.js`). Las señales entran solas en el
     sitemap; una página suelta nueva hay que añadirla a `routes` en `build/generar-seo.js`.

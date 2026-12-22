@@ -24,17 +24,20 @@ está en `package.json`. Las páginas se escriben con plantillas de texto, sin f
 3. `generar-examen.js` → `examen-teorico-dgt.html` y `suspender-examen-teorico.html`. Los textos van
    en el propio archivo; la fecha «Revisado el…» es `site.lastmod[ruta]` o `site.reviewed`.
 4. `generar-senales.js` → `senales-de-trafico.html` y `senales/<slug>.html` (`data/senales.js`)
-5. `generar-seo.js` → escribe `sitemap.xml` y `robots.txt`, borra `dist/` y copia allí la publicación.
+5. `generar-descargar.js` → `descargar.html`: los dos botones de tienda para la bio de TikTok e Instagram.
+   Es oculta: `noindex`, fuera del sitemap y sin enlaces desde el sitio. `vercel.json` la sirve en `/descargar`;
+   con `?de=tiktok` (o cualquier `[a-z0-9-]`) la campaña de Google Play pasa a `descargar-tiktok`.
+6. `generar-seo.js` → escribe `sitemap.xml` y `robots.txt`, borra `dist/` y copia allí la publicación.
    Antes reescribe estas páginas:
    - `index.html`: `<title>`, las metas `description`/`og:*`/`twitter:*`, el JSON-LD
      `MobileApplication`, `<h4>` → `<h3>`, y la FAQ.
    - `privacidad.html`, `terminos.html` y `eliminar-cuenta.html`: navbar y footer.
-6. `optimizar-html.js` → añade `width`/`height` a cada `<img>` de `dist/**/*.html` y fuerza
+7. `optimizar-html.js` → añade `width`/`height` a cada `<img>` de `dist/**/*.html` y fuerza
    `fetchpriority="high" loading="eager"` en `.hero-mascot` y `.senal-hero`.
    A cada imagen que casa con una de sus `REGLAS` le añade `srcset` y `sizes`, con copias `.webp`
    reducidas (`<nombre>-<ancho>w.webp`, solo en `dist/`). Las `REGLAS` copian el ancho con que
    `styles.css` y `home.css` pintan cada imagen: si cambias uno en el CSS, cámbialo allí.
-7. `verificar-seo.js` → comprueba `dist/` (también como `npm run seo:check`)
+8. `verificar-seo.js` → comprueba `dist/` (también como `npm run seo:check`)
 
 Módulos compartidos:
 
@@ -65,7 +68,7 @@ Otros:
 - `generar-seo.js` debe ir después de los generadores de contenido. Sustituye las regiones
   `<!-- SEO:<name>:start --> … <!-- SEO:<name>:end -->` (`schema`, `content`) y
   conserva las URLs publicadas.
-- `generar-seo.js` publica en `dist/` solo las rutas del sitemap, `styles.css`, `home.css`, `robots.txt`,
+- `generar-seo.js` publica en `dist/` solo las rutas del sitemap, `descargar.html`, `styles.css`, `home.css`, `robots.txt`,
   `sitemap.xml`, `img/` y `js/`. Antes borra `dist/`, para que una página retirada no siga publicada.
 - El `lastmod` del sitemap es el `revisado` de cada señal (la misma fecha que
   muestra) y, en el resto de páginas, `site.lastmod[ruta]` o `site.reviewed`. Las legales no lo
@@ -86,6 +89,7 @@ Otros:
   - el `BreadcrumbList` de cada página igual a sus migas visibles;
   - todas las páginas alcanzables desde la portada;
   - la FAQ de `seo.js` visible en la portada;
+  - `descargar.html` con `noindex`, fuera del sitemap y sin enlaces desde las páginas publicadas;
   - en `dist/` no aparece `https://baliai.es` ni se publican `.agents`, `.git`, `build`,
     `package.json`, `app.md` o `plan-seo.md`.
 - `optimizar-html.js` lanza un error si un `<img>` apunta fuera de `dist/`.
@@ -94,7 +98,7 @@ Otros:
 
 ## Side Effects
 
-- Escriben en la raíz `index.html`, `autoescuelas.html`, `examen-teorico-dgt.html`,
+- Escriben en la raíz `index.html`, `autoescuelas.html`, `descargar.html`, `examen-teorico-dgt.html`,
   `suspender-examen-teorico.html`, `senales-de-trafico.html`,
   `sitemap.xml`, `robots.txt` y `senales/*.html`.
 - `generar-seo.js` **borra** `dist/`, lo vuelve a crear y copia allí los archivos. En el HTML publicado sustituye

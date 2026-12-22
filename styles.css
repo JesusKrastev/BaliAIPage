@@ -138,6 +138,18 @@ footer { position: relative; background: var(--noche-2); border-top: 1px solid r
 .footer-link { display: block; color: var(--texto-3); font-size: .92rem; font-weight: 700; margin-bottom: 11px; transition: color .2s; }
 .footer-link:hover { color: var(--naranja-claro); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .06); margin-top: 44px; padding-top: 24px; text-align: center; color: var(--texto-3); font-size: .82rem; }
+/* ===== Página de enlaces para redes (/descargar) ===== */
+.enlaces { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; background: radial-gradient(circle at 50% 18%, rgba(255, 107, 44, .28) 0%, transparent 55%), var(--noche); }
+.enlaces-tarjeta { width: 100%; max-width: 380px; text-align: center; }
+.enlaces-bali { width: 140px; margin-bottom: 8px; animation: balanceo 4s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .4)); }
+.enlaces h1 { font-size: 2.4rem; margin-bottom: 8px; }
+.enlaces h1 span { color: var(--naranja); }
+.enlaces-texto { color: var(--texto-2); font-weight: 700; margin-bottom: 26px; }
+.enlaces-botones { display: flex; flex-direction: column; gap: 16px; }
+.enlaces-botones .store-btn { justify-content: center; padding: 16px 24px; }
+.enlaces-web { display: inline-block; margin-top: 30px; color: var(--texto-3); font-size: .85rem; font-weight: 700; }
+.enlaces-web:hover { color: var(--naranja-claro); }
+
 /* Según el dispositivo (clase que pone js/nav.js en <html>) */
 .es-ios .no-ios, .es-android .no-android { display: none !important; }
 

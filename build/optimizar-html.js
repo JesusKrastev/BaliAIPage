@@ -16,6 +16,7 @@ const REGLAS = [
   // Comunes: logo de navbar y footer, mascota del CTA y la de las cabeceras interiores (.cabecera-bali).
   { img: /src="[^"]*img\/bali\.webp"/, sizes: '42px' },
   { img: /class="[^"]*\bcta-mascot\b/, sizes: '150px' },
+  { img: /class="[^"]*\benlaces-bali\b/, sizes: '140px' },
   { img: /src="[^"]*img\/happy_bali\.webp"/, sizes: '(max-width: 768px) 100px, 200px' },
   // Portada.
   { img: /class="[^"]*\bhero-mascot\b/, sizes: '(max-width: 640px) 230px, (max-width: 900px) 280px, 400px' },

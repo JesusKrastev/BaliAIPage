@@ -67,7 +67,8 @@ const iconos = require('./iconos');
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-for (const file of [...new Set(routes.map(r => r === '/' ? 'index.html' : r.slice(1))), 'styles.css', 'home.css', 'robots.txt', 'sitemap.xml']) {
+// descargar.html (los enlaces para la bio de redes) se publica, pero no entra en el sitemap ni se enlaza.
+for (const file of [...new Set(routes.map(r => r === '/' ? 'index.html' : r.slice(1))), 'descargar.html', 'styles.css', 'home.css', 'robots.txt', 'sitemap.xml']) {
   const destination = path.join(dist, file);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   if (file.endsWith('.html')) {

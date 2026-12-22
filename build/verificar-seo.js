@@ -83,6 +83,15 @@ for (const f of seo.faq) {
   assert.ok(home.includes('<summary>' + f.pregunta + '</summary>'), 'FAQ visible: ' + f.pregunta);
   assert.ok(home.includes('<p>' + f.respuesta + '</p>'), 'Respuesta visible: ' + f.pregunta);
 }
+// La página de enlaces para redes se publica, pero oculta: con noindex, fuera del sitemap y sin enlaces hacia ella.
+const descargar = fs.readFileSync(path.join(root, 'descargar.html'), 'utf8');
+assert.ok(descargar.includes('<meta name="robots" content="noindex">'), 'descargar.html: falta noindex');
+assert.ok(!urls.some(u => u.includes('descargar')), 'descargar.html no debe estar en el sitemap');
+assert.ok(descargar.includes('utm_campaign=descargar&amp;') && descargar.includes(require('../data/site').appStoreUrl), 'descargar.html: enlaces a las tiendas');
+for (const url of urls) {
+  const file = new URL(url).pathname === '/' ? 'index.html' : new URL(url).pathname.slice(1);
+  assert.ok(!/href="(?:[^"#]*\/)?descargar(?:\.html)?["?#]/.test(fs.readFileSync(path.join(root, file), 'utf8')), file + ': enlaza la página oculta de descargar');
+}
 assert.ok(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Sitemap: ' + site + '/sitemap.xml'));
 for (const privatePath of ['.agents', '.git', 'build', 'package.json', 'app.md', 'plan-seo.md']) assert.ok(!fs.existsSync(path.join(root, privatePath)), 'Archivo interno publicado: ' + privatePath);
 console.log('SEO verificado: ' + urls.length + ' páginas con canonical, metadatos, JSON-LD y enlaces internos válidos.');
