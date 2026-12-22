@@ -138,17 +138,56 @@ footer { position: relative; background: var(--noche-2); border-top: 1px solid r
 .footer-link { display: block; color: var(--texto-3); font-size: .92rem; font-weight: 700; margin-bottom: 11px; transition: color .2s; }
 .footer-link:hover { color: var(--naranja-claro); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .06); margin-top: 44px; padding-top: 24px; text-align: center; color: var(--texto-3); font-size: .82rem; }
-/* ===== Página de enlaces para redes (/descargar) ===== */
-.enlaces { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; background: radial-gradient(circle at 50% 18%, rgba(255, 107, 44, .28) 0%, transparent 55%), var(--noche); }
-.enlaces-tarjeta { width: 100%; max-width: 380px; text-align: center; }
-.enlaces-bali { width: 140px; margin-bottom: 8px; animation: balanceo 4s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .4)); }
-.enlaces h1 { font-size: 2.4rem; margin-bottom: 8px; }
-.enlaces h1 span { color: var(--naranja); }
-.enlaces-texto { color: var(--texto-2); font-weight: 700; margin-bottom: 26px; }
-.enlaces-botones { display: flex; flex-direction: column; gap: 16px; }
-.enlaces-botones .store-btn { justify-content: center; padding: 16px 24px; }
-.enlaces-web { display: inline-block; margin-top: 30px; color: var(--texto-3); font-size: .85rem; font-weight: 700; }
-.enlaces-web:hover { color: var(--naranja-claro); }
+/* ===== Página de enlaces para redes (/descargar) =====
+   Pantalla de juego: Bali brillando, fichas de racha y monedas, y un botón 3D por tienda
+   (Google Play en verde de acierto, App Store en azul). El botón del móvil del visitante sale primero. */
+.enlaces { position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center; padding: 20px 18px 40px; overflow-x: hidden; background: radial-gradient(ellipse 80% 45% at 50% 26%, rgba(255, 107, 44, .3), transparent 70%), linear-gradient(to bottom, var(--noche), var(--noche-2)); }
+.enlaces::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url('img/confeti.svg') no-repeat 50% 12% / 720px auto; opacity: .5; pointer-events: none; }
+.enlaces-tarjeta { width: 100%; max-width: 400px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.enlaces-hud { width: 100%; display: flex; justify-content: space-between; margin-bottom: 4px; }
+.hud-ficha { display: inline-flex; align-items: center; gap: 7px; background: var(--superficie); border: 2px solid var(--borde); border-radius: 999px; padding: 6px 14px 6px 8px; box-shadow: 0 4px 0 var(--sombra-tarjeta); font-family: var(--display); font-weight: 900; font-size: .95rem; }
+.hud-ficha img { width: 26px; height: 26px; }
+.hud-racha { color: var(--ambar); }
+.hud-monedas { color: var(--oro); }
+.enlaces-escena { position: relative; width: 100%; height: 206px; display: grid; place-items: end center; }
+.enlaces-luz { position: absolute; z-index: -1; left: 50%; top: 58%; width: 460px; height: 460px; margin: -230px 0 0 -230px; pointer-events: none; }
+.enlaces-luz::before { content: ''; position: absolute; inset: 0; background: conic-gradient(from 0deg, transparent 0 30deg, rgba(255, 170, 80, .34) 62deg, transparent 94deg 210deg, rgba(255, 170, 80, .34) 242deg, transparent 274deg 360deg); -webkit-mask-image: radial-gradient(circle, #000 0, transparent 66%); mask-image: radial-gradient(circle, #000 0, transparent 66%); filter: blur(4px); animation: giro 7s linear infinite; }
+.enlaces-luz::after { content: ''; position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 150, 70, .55), rgba(255, 107, 44, .12) 55%, transparent 70%); animation: latido 3s ease-in-out infinite; }
+.enlaces-bali { width: 160px; animation: flotar 4.5s ease-in-out infinite; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .5)); }
+.enlaces-bocadillo { position: absolute; z-index: 2; top: 6px; right: 0; transform: rotate(4deg); font-size: .92rem; max-width: 150px; animation: flotar 5s ease-in-out infinite; animation-delay: -1.5s; }
+.enlaces-bocadillo::after { left: 22px; }
+.enlaces-moneda { position: absolute; width: 44px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)); animation: balanceo 4s ease-in-out infinite; }
+.enlaces-moneda-a { left: 8%; top: 46%; }
+.enlaces-moneda-b { left: 20%; top: 8%; width: 32px; animation-delay: -2s; }
+.enlaces-nivel { margin-top: 14px; display: inline-block; background: rgba(255, 201, 40, .14); border: 2px solid rgba(255, 201, 40, .45); color: var(--oro); border-radius: 999px; padding: 4px 14px; font-family: var(--display); font-weight: 900; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.enlaces h1 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.02; letter-spacing: -0.03em; margin: 12px 0 8px; }
+.enlaces h1 .fuego { display: block; }
+.enlaces-texto { color: var(--texto-2); font-weight: 700; line-height: 1.45; margin-bottom: 22px; max-width: 330px; }
+.enlaces-botones { width: 100%; display: flex; flex-direction: column; gap: 18px; }
+.es-ios .enlaces-botones { flex-direction: column-reverse; }
+.tienda { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 18px 14px 14px; border-radius: 22px; color: #fff; text-align: left; transition: transform .12s, box-shadow .12s, filter .2s; }
+.tienda:hover { filter: brightness(1.08); }
+.tienda-play { background: linear-gradient(to bottom, #3be07c, var(--verde)); box-shadow: 0 7px 0 var(--verde-fondo), 0 18px 34px rgba(47, 211, 111, .28); }
+.tienda-apple { background: linear-gradient(to bottom, #48b4ff, #1e8ff0); box-shadow: 0 7px 0 #0b5db0, 0 18px 34px rgba(30, 143, 240, .3); }
+.tienda-play:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--verde-fondo); }
+.tienda-apple:active { transform: translateY(6px); box-shadow: 0 1px 0 #0b5db0; }
+/* Destello que cruza el botón, como los premios de la app */
+.tienda::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-20deg); animation: destello 3.2s ease-in-out infinite; pointer-events: none; }
+.tienda-apple::after { animation-delay: 1.6s; }
+.tienda-icono { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.tienda-icono svg { width: 28px; height: 28px; fill: currentColor; }
+.tienda-play .tienda-icono { color: var(--verde-fondo); }
+.tienda-apple .tienda-icono { color: #111; }
+.tienda-texto { flex: 1; display: grid; line-height: 1.1; text-shadow: 0 2px 0 rgba(0, 0, 0, .15); }
+.tienda-texto small { font-size: .78rem; font-weight: 800; opacity: .9; text-transform: uppercase; letter-spacing: .06em; }
+.tienda-texto b { font-family: var(--display); font-size: 1.55rem; font-weight: 900; }
+.tienda-flecha { font-family: var(--display); font-size: 2.2rem; font-weight: 900; line-height: 1; opacity: .9; }
+.tienda-tuyo { display: none; position: absolute; top: 0; right: 16px; background: var(--oro); color: var(--noche); font-family: var(--display); font-weight: 900; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; padding: 2px 9px 3px; border-radius: 0 0 10px 10px; }
+.es-android .tienda-play .tienda-tuyo, .es-ios .tienda-apple .tienda-tuyo { display: block; }
+.es-android .tienda-play, .es-ios .tienda-apple { animation: llamar 2.4s ease-in-out infinite; }
+@keyframes destello { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+@keyframes llamar { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.04); } 90% { transform: scale(.99); } }
+@media (max-width: 360px) { .enlaces-bocadillo { max-width: 120px; font-size: .8rem; } .tienda-texto b { font-size: 1.3rem; } }
 
 /* Según el dispositivo (clase que pone js/nav.js en <html>) */
 .es-ios .no-ios, .es-android .no-android { display: none !important; }
